@@ -60,7 +60,7 @@ table order_items_category_features
 
 	column price
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: bf790022-2d37-4dcd-ad49-437b3e9357ad
 		summarizeBy: sum
 		sourceColumn: price
@@ -69,7 +69,7 @@ table order_items_category_features
 
 	column freight_value
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 5b2753e5-e45c-4ecb-8a33-83491993746d
 		summarizeBy: sum
 		sourceColumn: freight_value
@@ -96,7 +96,7 @@ table order_items_category_features
 
 	column item_total_value
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 17677049-485c-4c54-a87d-bab786b3854c
 		summarizeBy: sum
 		sourceColumn: item_total_value

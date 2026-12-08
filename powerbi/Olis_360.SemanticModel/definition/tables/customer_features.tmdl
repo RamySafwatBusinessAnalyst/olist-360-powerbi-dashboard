@@ -52,7 +52,7 @@ table customer_features
 
 	column total_revenue
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: c6a1b405-e10d-4cb8-b5e7-d6ca7e0ba0fd
 		summarizeBy: sum
 		sourceColumn: total_revenue
@@ -61,7 +61,7 @@ table customer_features
 
 	column average_order_value
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 3f0a2958-6897-41bc-815f-0a57918e5c9b
 		summarizeBy: sum
 		sourceColumn: average_order_value
@@ -142,7 +142,7 @@ table customer_features
 
 	column monetary
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: b62a3b14-1caa-408e-ac38-497d4de54ac7
 		summarizeBy: sum
 		sourceColumn: monetary

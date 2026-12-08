@@ -37,7 +37,7 @@ table core_payments_clean
 
 	column payment_value
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: b090184b-6256-4799-9688-3c2f9c8b613f
 		summarizeBy: sum
 		sourceColumn: payment_value

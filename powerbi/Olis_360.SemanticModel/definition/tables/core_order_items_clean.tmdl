@@ -57,7 +57,7 @@ table core_order_items_clean
 
 	column price
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 97ab9112-10b4-4362-8dc1-d758f3a3cfc1
 		summarizeBy: sum
 		sourceColumn: price
@@ -66,7 +66,7 @@ table core_order_items_clean
 
 	column freight_value
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 7d0d9978-6328-41a8-babc-156be061c2c1
 		summarizeBy: sum
 		sourceColumn: freight_value

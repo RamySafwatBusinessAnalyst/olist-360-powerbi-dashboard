@@ -221,6 +221,27 @@
           "selector": {
             "metadata": "Dax_Measures.AOV"
           }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(customer_features.rfm_segment)"
+          }
         }
       ],
       "fillCustom": [

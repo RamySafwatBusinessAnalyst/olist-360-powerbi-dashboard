@@ -2,7 +2,7 @@ table Dax_Measures
 	lineageTag: 825de732-c036-4688-9ba1-493a54564b01
 
 	measure AOV = DIVIDE ( [Category_Revenue], [Category_Orders] )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: d03f1e3f-bbfe-4f83-bfd0-3398f7671847
 
 	measure 'Late Delivery Rate' = ```
@@ -63,7 +63,7 @@ table Dax_Measures
 			)
 			
 			```
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 4296134b-5404-4430-8fe0-fe2c05a8b0ce
 
 	measure 'Category Revenue Prev Month' =
@@ -79,9 +79,8 @@ table Dax_Measures
 			    )
 			RETURN
 			IF( ISBLANK(Prev), BLANK(), Prev )
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 9f599111-50e4-4c54-9955-cedc1516e2d9
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Category Revenue Prev Year' =
 			
@@ -93,9 +92,8 @@ table Dax_Measures
 			        orders_features[order_id]
 			    )
 			)
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 24b97161-d72b-47d7-b296-79adc9e085cd
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Category Orders Prev Month' =
 			
@@ -137,9 +135,8 @@ table Dax_Measures
 			        Prev
 			    )
 			)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 631ec6c0-9b58-43a8-8c6a-19655f9197c0
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Late Delivery Prev Month' = ```
 			
@@ -149,9 +146,8 @@ table Dax_Measures
 			)
 			
 			```
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: ae758036-ab01-49e9-8a6d-46122c9aa7af
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Late Delivery Prev Year' =
 			
@@ -159,27 +155,24 @@ table Dax_Measures
 			    [Late Delivery Rate],
 			    SAMEPERIODLASTYEAR(Calendar[Date])
 			)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 3e83b1e4-1b05-4430-8e9b-6c7e5bdf76b2
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Late Delivery YoY %' =
 			
 			VAR Prev = [Late Delivery Prev Year]
 			RETURN
 			DIVIDE([Late Delivery Rate] - Prev, Prev)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 52d30506-183a-4e5d-a515-faa17365e91a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Late Delivery MoM %' =
 			
 			VAR Prev = [Late Delivery Prev Month]
 			RETURN
 			DIVIDE([Late Delivery Rate] - Prev, Prev)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: be74b219-23a0-41a5-8bcc-c5c98fce3eb0
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure Category_Revenue =
 			
@@ -190,9 +183,8 @@ table Dax_Measures
 			        orders_features[order_id]
 			    )
 			)
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 6d094603-88b8-4b1e-b78b-326b4a51319a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure Category_Orders =
 			
@@ -216,9 +208,8 @@ table Dax_Measures
 	measure 'Total Revenue' =
 			
 			SUM ( orders_features[payment_revenue] )
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: ae9cb378-564c-411a-9111-da85e6f8df52
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Total Orders' = ```
 			
@@ -247,9 +238,8 @@ table Dax_Measures
 			        Prev
 			    )
 			)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 80e99677-8d0b-4964-bc29-48c474e76b49
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Category Orders YTD' =
 			
@@ -273,9 +263,8 @@ table Dax_Measures
 			    [Category_Revenue],
 			    DATEADD(Calendar[Date], -1, QUARTER)
 			)
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: c83f51a1-5edf-4a67-8d36-6689f7fb36d2
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Category_Revenue QoQ %' =
 			
@@ -286,9 +275,8 @@ table Dax_Measures
 			    BLANK(),
 			    DIVIDE([Category_Revenue] - Prev, Prev)
 			)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: afae6854-69e0-4dcb-9b88-eba5d8ab06f8
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Category_Revenue QTD' =
 			
@@ -296,9 +284,8 @@ table Dax_Measures
 			    [Category_Revenue],
 			    Calendar[Date]
 			)
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 2f31f962-ea4d-4898-ac6b-be4f1c97d2be
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Category_Revenue QTD Prev Year' = ```
 			
@@ -308,9 +295,8 @@ table Dax_Measures
 			)
 			
 			```
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 8831a104-8659-4d18-bee5-5e98adc86790
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Category_Revenue QTD YoY %' =
 			
@@ -321,9 +307,8 @@ table Dax_Measures
 			    BLANK(),
 			    DIVIDE([Category_Revenue QTD] - Prev, Prev)
 			)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: da781acb-6839-44d0-99a6-f32748e49cfd
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'AOV Prev Month' =
 			
@@ -334,9 +319,8 @@ table Dax_Measures
 			    )
 			RETURN
 			IF( ISBLANK(Prev), BLANK(), Prev )
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 85cb7235-7e95-4ece-8bf9-d6e42e170ce8
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'AOV Prev Year' =
 			
@@ -347,9 +331,8 @@ table Dax_Measures
 			    )
 			RETURN
 			IF( ISBLANK(Prev), BLANK(), Prev )
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: e7adf634-b669-4d8f-8376-c454e7fdce8e
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Revenue Growth % (Auto)' =
 			
@@ -382,9 +365,8 @@ table Dax_Measures
 			    BLANK(),
 			    DIVIDE( CurrentValue - PrevValue, PrevValue )
 			)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: c273edb7-982e-45cd-b347-f6111196eb0d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Revenue Moving Avg (Auto)' =
 			
@@ -430,9 +412,8 @@ table Dax_Measures
 			    /* Default fallback */
 			    BLANK()
 			)
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: c4f84241-c09a-4428-81cb-d81d3a2b1cdd
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Category Rank' = ```
 			
@@ -461,9 +442,8 @@ table Dax_Measures
 			)
 			
 			```
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 2c9ff418-2d34-4dbc-9d6a-fc9f0f835cb6
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Cumulative Revenue %' =
 			
@@ -474,9 +454,8 @@ table Dax_Measures
 			        ALL( order_items_category_features[product_category_name_english] )
 			    )
 			)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 10af48b2-940f-4c1f-ad64-2f6406aa4ac4
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Late Orders' = ```
 			
@@ -506,9 +485,8 @@ table Dax_Measures
 			)
 			
 			```
+		formatString: 0.00
 		lineageTag: 818f9ab1-ae9f-4251-b4fb-79f5de11d3c3
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Late Orders Prev Month' = ```
 			
@@ -632,9 +610,8 @@ table Dax_Measures
 			LiftVal * ConfVal * SuppVal
 			
 			```
+		formatString: 0.000
 		lineageTag: c5ff8e1a-4f3f-4c3d-98b2-f2b49054b70b
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Dummy
 		isHidden

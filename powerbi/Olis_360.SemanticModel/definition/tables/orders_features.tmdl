@@ -208,7 +208,7 @@ table orders_features
 
 	column order_items_total_price
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 6d97b7d8-6864-4295-bbab-a8e99f5328d0
 		summarizeBy: sum
 		sourceColumn: order_items_total_price
@@ -217,7 +217,7 @@ table orders_features
 
 	column order_items_total_freight
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 994bfacb-6807-4f1a-b436-419ae2d80741
 		summarizeBy: sum
 		sourceColumn: order_items_total_freight
@@ -226,7 +226,7 @@ table orders_features
 
 	column order_items_total_value
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 07620850-99b7-49b7-91e5-48bd5fc42546
 		summarizeBy: sum
 		sourceColumn: order_items_total_value
@@ -262,7 +262,7 @@ table orders_features
 
 	column payment_revenue
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: 27434d44-7515-4fb2-a9e0-3822a3e66443
 		summarizeBy: sum
 		sourceColumn: payment_revenue
@@ -399,7 +399,7 @@ table orders_features
 
 	column item_based_revenue
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: d7a246cb-5fda-4cb3-b22e-97e3e7b4885f
 		summarizeBy: sum
 		sourceColumn: item_based_revenue
@@ -408,7 +408,7 @@ table orders_features
 
 	column payment_vs_item_revenue_diff
 		dataType: double
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: d705011a-f377-4838-8e16-80831b0001b1
 		summarizeBy: sum
 		sourceColumn: payment_vs_item_revenue_diff
