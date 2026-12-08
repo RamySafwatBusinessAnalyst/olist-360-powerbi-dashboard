@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "order_items_category_features.product_category_name_english",
-              "nativeQueryRef": "product_category_name_english"
+              "nativeQueryRef": "product_category_name_english",
+              "displayName": "Category"
             }
           ]
         },
@@ -64,7 +65,8 @@
               },
               "queryRef": "Dax_Measures.Category_Orders",
               "nativeQueryRef": "Category_Orders",
-              "active": true
+              "active": true,
+              "displayName": "Orders"
             }
           ]
         },
@@ -82,7 +84,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Revenue",
-              "nativeQueryRef": "Category_Revenue"
+              "nativeQueryRef": "Category_Revenue",
+              "displayName": "Revenue"
             }
           ]
         }

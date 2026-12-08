@@ -28,7 +28,8 @@
               },
               "queryRef": "cohort_retention.cohort_index",
               "nativeQueryRef": "cohort_index",
-              "active": true
+              "active": true,
+              "displayName": "Months Since First Purchase"
             }
           ]
         },
@@ -58,7 +59,8 @@
               },
               "queryRef": "cohort_retention.cohort_period.Variation.Date Hierarchy.Year",
               "nativeQueryRef": "cohort_period Year",
-              "active": true
+              "active": true,
+              "displayName": "Year"
             },
             {
               "field": {
@@ -84,7 +86,8 @@
               },
               "queryRef": "cohort_retention.cohort_period.Variation.Date Hierarchy.Month",
               "nativeQueryRef": "cohort_period Month",
-              "active": true
+              "active": true,
+              "displayName": "Month"
             }
           ]
         },

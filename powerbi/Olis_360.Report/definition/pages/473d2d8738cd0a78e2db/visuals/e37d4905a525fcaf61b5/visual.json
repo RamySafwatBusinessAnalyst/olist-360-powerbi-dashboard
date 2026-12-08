@@ -28,7 +28,8 @@
               },
               "queryRef": "customer_features.customer_state",
               "nativeQueryRef": "customer_state",
-              "active": true
+              "active": true,
+              "displayName": "State"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "customer_features.customer_state",
-              "nativeQueryRef": "customer_state"
+              "nativeQueryRef": "customer_state",
+              "displayName": "State"
             }
           ]
         },
@@ -64,7 +66,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Orders",
-              "nativeQueryRef": "Category_Orders"
+              "nativeQueryRef": "Category_Orders",
+              "displayName": "Orders"
             }
           ]
         },
@@ -101,7 +104,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Revenue",
-              "nativeQueryRef": "Category_Revenue"
+              "nativeQueryRef": "Category_Revenue",
+              "displayName": "Revenue"
             }
           ]
         }

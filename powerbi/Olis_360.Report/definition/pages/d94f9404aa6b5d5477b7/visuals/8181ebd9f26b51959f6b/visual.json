@@ -28,7 +28,8 @@
               },
               "queryRef": "Geo_Customer.geolocation_city",
               "nativeQueryRef": "geolocation_city",
-              "active": true
+              "active": true,
+              "displayName": "City"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "Geo_Customer.geolocation_state",
-              "nativeQueryRef": "geolocation_state"
+              "nativeQueryRef": "geolocation_state",
+              "displayName": "State"
             }
           ]
         },
@@ -64,7 +66,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Revenue",
-              "nativeQueryRef": "Category_Revenue"
+              "nativeQueryRef": "Category_Revenue",
+              "displayName": "Revenue"
             }
           ]
         },
@@ -82,7 +85,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Orders",
-              "nativeQueryRef": "Category_Orders"
+              "nativeQueryRef": "Category_Orders",
+              "displayName": "Orders"
             },
             {
               "field": {

@@ -33,7 +33,7 @@
               },
               "queryRef": "Min(customer_features.rfm_segment)",
               "nativeQueryRef": "Total_Customers",
-              "displayName": "Total_Customers"
+              "displayName": "Total Customers"
             },
             {
               "field": {

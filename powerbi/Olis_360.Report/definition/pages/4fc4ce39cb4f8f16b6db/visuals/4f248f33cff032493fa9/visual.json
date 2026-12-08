@@ -53,7 +53,7 @@
               },
               "queryRef": "Min(customer_features.rfm_segment)",
               "nativeQueryRef": "Total_No_Of_Segment",
-              "displayName": "Total_No_Of_Segment"
+              "displayName": "Customers"
             },
             {
               "field": {
@@ -101,7 +101,7 @@
               },
               "queryRef": "Dax_Measures.Category_Revenue",
               "nativeQueryRef": "Total_Revenue",
-              "displayName": "Total_Revenue"
+              "displayName": "Total Revenue"
             }
           ]
         }

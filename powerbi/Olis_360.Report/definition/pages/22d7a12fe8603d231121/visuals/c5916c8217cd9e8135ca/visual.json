@@ -76,7 +76,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Revenue",
-              "nativeQueryRef": "Category_Revenue"
+              "nativeQueryRef": "Category_Revenue",
+              "displayName": "Revenue"
             }
           ]
         },
@@ -94,7 +95,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Orders",
-              "nativeQueryRef": "Category_Orders"
+              "nativeQueryRef": "Category_Orders",
+              "displayName": "Orders"
             }
           ]
         }

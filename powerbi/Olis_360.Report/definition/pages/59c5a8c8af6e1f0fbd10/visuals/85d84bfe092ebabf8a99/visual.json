@@ -28,7 +28,8 @@
               },
               "queryRef": "customer_features.customer_state",
               "nativeQueryRef": "customer_state",
-              "active": true
+              "active": true,
+              "displayName": "State"
             },
             {
               "field": {
@@ -43,7 +44,8 @@
               },
               "queryRef": "customer_features.customer_city",
               "nativeQueryRef": "customer_city",
-              "active": false
+              "active": false,
+              "displayName": "City"
             }
           ]
         }

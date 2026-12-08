@@ -28,7 +28,8 @@
               },
               "queryRef": "cohort_retention.cohort_index",
               "nativeQueryRef": "cohort_index",
-              "active": true
+              "active": true,
+              "displayName": "Months Since First Purchase"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "cohort_retention.cohort_period",
-              "nativeQueryRef": "cohort_period"
+              "nativeQueryRef": "cohort_period",
+              "displayName": "Cohort Month"
             }
           ]
         },
@@ -69,7 +71,8 @@
                 }
               },
               "queryRef": "Sum(cohort_retention.retention_rate)",
-              "nativeQueryRef": "Average of retention_rate"
+              "nativeQueryRef": "Average of retention_rate",
+              "displayName": "Retention Rate"
             }
           ]
         }

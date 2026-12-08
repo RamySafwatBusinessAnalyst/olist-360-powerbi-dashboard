@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "customer_features.rfm_segment",
-              "nativeQueryRef": "rfm_segment"
+              "nativeQueryRef": "rfm_segment",
+              "displayName": "Segment"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Revenue",
-              "nativeQueryRef": "Category_Revenue"
+              "nativeQueryRef": "Category_Revenue",
+              "displayName": "Revenue"
             }
           ]
         }

@@ -28,7 +28,8 @@
               },
               "queryRef": "Geo_Customer.geolocation_state",
               "nativeQueryRef": "geolocation_state",
-              "active": true
+              "active": true,
+              "displayName": "State"
             },
             {
               "field": {
@@ -43,7 +44,8 @@
               },
               "queryRef": "Geo_Customer.geolocation_city",
               "nativeQueryRef": "geolocation_city",
-              "active": false
+              "active": false,
+              "displayName": "City"
             }
           ]
         },
@@ -113,7 +115,8 @@
                 }
               },
               "queryRef": "Dax_Measures.Category_Revenue",
-              "nativeQueryRef": "Category_Revenue"
+              "nativeQueryRef": "Category_Revenue",
+              "displayName": "Revenue"
             }
           ]
         }

@@ -43,7 +43,8 @@
               },
               "queryRef": "cohort_retention.cohort_period",
               "nativeQueryRef": "cohort_period",
-              "active": true
+              "active": true,
+              "displayName": "Cohort Month"
             }
           ]
         }

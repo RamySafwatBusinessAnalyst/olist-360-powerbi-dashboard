@@ -47,7 +47,7 @@
               },
               "queryRef": "Dax_Measures.Revenue Prev Year",
               "nativeQueryRef": "Prior_ Year",
-              "displayName": "Prior_ Year"
+              "displayName": "Prior Year"
             }
           ]
         },
@@ -66,7 +66,7 @@
               },
               "queryRef": "Dax_Measures.Category_Revenue",
               "nativeQueryRef": "Total_Revenue",
-              "displayName": "Total_Revenue"
+              "displayName": "Total Revenue"
             }
           ]
         }

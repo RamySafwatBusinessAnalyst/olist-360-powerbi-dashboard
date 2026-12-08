@@ -28,7 +28,7 @@
               },
               "queryRef": "Dax_Measures.Category_Revenue",
               "nativeQueryRef": "Category_Revenue",
-              "displayName": "Total_Revenue"
+              "displayName": "Total Revenue"
             }
           ]
         }

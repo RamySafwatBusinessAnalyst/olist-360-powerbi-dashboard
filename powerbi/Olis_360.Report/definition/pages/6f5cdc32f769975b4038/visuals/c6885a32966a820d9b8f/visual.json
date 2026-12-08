@@ -28,7 +28,8 @@
               },
               "queryRef": "ref_category_translation.product_category_name_english",
               "nativeQueryRef": "product_category_name_english",
-              "active": true
+              "active": true,
+              "displayName": "Category"
             }
           ]
         }

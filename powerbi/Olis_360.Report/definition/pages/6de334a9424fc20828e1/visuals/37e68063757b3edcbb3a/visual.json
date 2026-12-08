@@ -28,7 +28,8 @@
               },
               "queryRef": "strong_basket_rules.category_B",
               "nativeQueryRef": "category_B",
-              "active": true
+              "active": true,
+              "displayName": "Category B"
             }
           ]
         },
