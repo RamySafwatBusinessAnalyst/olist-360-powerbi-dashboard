@@ -1,13 +1,29 @@
-# Data Folder Notice
+# Data
 
-Files in this folder are **not licensed under the repository MIT License** unless explicitly stated.
+The dataset files are **not stored in this repository**. They are licensed by Olist under CC BY-NC-SA 4.0 (see [DATA_NOTICE.md](../DATA_NOTICE.md)).
 
-These files are related to the **Brazilian E-Commerce Public Dataset by Olist**:
-https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+## How to get the data
 
-Original data credit belongs to **Olist**.
+1. Download the **Brazilian E-Commerce Public Dataset by Olist** from Kaggle:
+   https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+2. Unzip it and place the 9 CSV files in `data/raw/`:
 
-If the original source license is **CC BY-NC-SA 4.0**, then these files remain subject to that license:
-https://creativecommons.org/licenses/by-nc-sa/4.0/
+```text
+data/raw/
+├── olist_customers_dataset.csv
+├── olist_geolocation_dataset.csv
+├── olist_order_items_dataset.csv
+├── olist_order_payments_dataset.csv
+├── olist_order_reviews_dataset.csv
+├── olist_orders_dataset.csv
+├── olist_products_dataset.csv
+├── olist_sellers_dataset.csv
+└── product_category_name_translation.csv
+```
 
-Please review `../DATA_LICENSE.md` before using or redistributing any file in this folder.
+`data/raw/` is listed in `.gitignore`, so these files are never committed.
+
+## Tables used in the project
+
+Customers, orders, order items, payments, products, reviews, sellers, category translation and ZIP-level geolocation.
+The cleaned versions are produced by the notebooks in `notebooks/`.

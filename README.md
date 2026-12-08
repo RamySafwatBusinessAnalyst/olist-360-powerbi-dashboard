@@ -1,12 +1,8 @@
 # Olist 360: Sales, Retention, Delivery & Customer Intelligence Dashboard
 
-An end-to-end **Data Analyst / Business Intelligence project** built using **SQL, Python, and Power BI** on the **Olist Brazilian E-Commerce Public Dataset**.
+An end-to-end **Business Analyst / Business Intelligence project** built using **SQL, Python, and Power BI** on the **Olist Brazilian E-Commerce Public Dataset**.
 
 This project was designed to provide a unified analytical view of marketplace performance across **sales trends, customer retention, delivery operations, product/category performance, customer satisfaction, and basket cross-sell opportunities**.
-
-> **Important License Scope Notice:** The **MIT License** in this repository applies **only** to the original code, notebooks, SQL scripts, documentation, and other original project materials created by the repository owner. It **does not apply** to any third-party dataset files included in this repository, whether raw, cleaned, transformed, merged, or exported. All such dataset files remain subject to their **original source license terms**, attribution requirements, and any applicable usage restrictions. In the case of the **Brazilian E-Commerce Public Dataset by Olist**, all rights in the original data remain with the original rights holder(s), and nothing in this repository should be interpreted as relicensing that dataset under MIT or as implying any endorsement by the original source. Users are solely responsible for reviewing and complying with the dataset’s original license and source terms before reusing, redistributing, modifying, or using any dataset-related files from this repository. 
-
-> **Important:** Any third-party dataset files contained in this repository are **excluded** from the scope of the repository’s MIT License. Such files remain governed exclusively by their **original source license terms**, including any attribution, non-commercial, share-alike, or other applicable restrictions. Inclusion of such files in this repository does **not** transfer ownership, does **not** relicense them under MIT, and does **not** imply endorsement by the original rights holder(s). 
 
 ---
 
@@ -160,112 +156,48 @@ The Power BI solution includes the following dashboard pages:
 
 For additional visuals, see the full screenshots inside the **dashboards/screenshots/** folder.
 
---------
+---
 
+## Business Value
 
-##  Business Value
-This project demonstrates how a Data Analyst can move from raw transactional data to:
+This project demonstrates how a Business Analyst can move from raw transactional data to:
 
-executive KPI design
-structured analytical modeling
-business-focused dashboards
-strategic recommendations
+- executive KPI design
+- structured analytical modeling
+- business-focused dashboards
+- strategic recommendations
 
 The project highlights three major business opportunities:
 
-improving delivery reliability
-strengthening customer retention
-expanding baskets through cross-sell strategies
+- improving delivery reliability
+- strengthening customer retention
+- expanding baskets through cross-sell strategies
 
 ---
-----
 
-## Data Source
+## Data Source & License
 
-This project uses the **Brazilian E-Commerce Public Dataset by Olist**.
+- **Dataset:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle) – about 100k anonymized orders from 2016–2018.
+- **Data license:** CC BY-NC-SA 4.0, owned by Olist. The data is not redistributed in this repository; see [DATA_NOTICE.md](DATA_NOTICE.md) and [data/README.md](data/README.md).
+- **Code & documentation:** [MIT License](LICENSE).
 
-- **Source / Provider:** Olist
-- **Original dataset page:** https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
-- **Dataset summary:** Public Brazilian e-commerce dataset containing approximately 100k orders from 2016 to 2018, including orders, customers, sellers, products, payments, reviews, and geolocation data.
-- **Anonymization notice:** According to the original source, the dataset is anonymized and identifying references in review text were replaced.
+This is an independent portfolio project, not affiliated with or endorsed by Olist.
 
-## Important License Scope Notice
-
-**The MIT License in this repository applies only to the original code, notebooks, SQL scripts, documentation, and other original project materials created by the repository owner.**
-
-**It does NOT apply to third-party dataset files, including the Olist dataset, whether raw, cleaned, transformed, or exported.**
-
-All dataset files remain subject to the **original dataset source terms and license conditions**.
-
-## Dataset Attribution
-
-Original dataset credit belongs to **Olist**.  
-Original dataset page: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
-
-This repository does **not** claim ownership of the original dataset.
-
-## Dataset License Notice
-
-If the original dataset page specifies the dataset license as **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**, then any dataset files included in this repository are intended to remain subject to that license and not to the MIT License.
-
-CC BY-NC-SA 4.0:
-https://creativecommons.org/licenses/by-nc-sa/4.0/
-
-Under that license:
-- Attribution to the original source must be preserved.
-- Commercial use is not permitted.
-- Adaptations or derivative versions must be shared under the same license.
-- Changes made to the original material should be indicated.
-- No endorsement by Olist is implied.
-
-## Changes Made to the Data
-
-For analysis purposes, this project may include one or more of the following transformations:
-- data cleaning
-- missing value handling
-- data type standardization
-- column renaming
-- feature engineering
-- aggregation
-- analytical exports
-- data quality flags
-- derived tables for reporting or modeling
-
-Any such modifications are analytical transformations for educational and portfolio purposes only.
-
-## Non-Commercial Data Use Notice
-
-Dataset files included in this repository, if any, are shared only for **educational, reproducibility, and portfolio purposes**.
-
-They are **not** provided under the MIT License and are **not** intended for unrestricted commercial reuse.
-
-Anyone reusing dataset files from this repository is responsible for reviewing and complying with the original dataset license and source terms.
-
-## No Ownership / No Endorsement
-
-This repository does not claim any ownership in the original Olist dataset.
-
-Nothing in this repository should be interpreted as suggesting that **Olist** endorses the repository owner, this project, or any derived analysis, dashboards, conclusions, or models.
-
-## Disclaimer
-
-This repository is provided "as is", without warranties of any kind.
-
-The repository owner makes no representation that inclusion of third-party data is sufficient for every downstream use case. Users are responsible for independently verifying the original source terms, applicable license conditions, and any other rights or restrictions that may apply.
-----
-
-
-##  Author
-**Ramy Safwat**
-**Role:** Business Analyst / Business Intelligence Portfolio Project
 ---
+
 ## Repository Structure
 
 ```text
-report/                  -> final project report
-dashboards/screenshots/  -> dashboard screenshots
-notebooks/               -> Jupyter notebooks
-sql/                     -> SQL scripts
-data/                    -> data notes / cleaned data references
+report/                  -> final project report (PDF)
+dashboards/screenshots/  -> Power BI dashboard screenshots
+notebooks/               -> Jupyter notebooks (data quality, feature engineering, EDA, hypothesis tests)
+sql/                     -> MySQL scripts (schema, import, data-quality checks, keys)
+data/                    -> instructions for downloading the dataset
 assets/                  -> additional supporting files
+```
 
+---
+
+## Author
+
+**Ramy Safwat** – Business Analyst
