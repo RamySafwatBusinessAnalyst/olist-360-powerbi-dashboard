@@ -1,7 +1,21 @@
+/* ============================================================================
+   Olist 360 - Load raw CSV files into MySQL
+   Database: olist360
+
+   Before running:
+   1) Download the dataset from Kaggle:
+      https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+   2) Put the 9 CSV files in data/raw/ inside this repository.
+   3) Run this script from the repository root with local-infile enabled:
+        mysql --local-infile=1 -u <user> -p < "sql/4. importing data.sql"
+      (In MySQL Workbench, relative paths depend on the working folder.
+       If a file is not found, replace data/raw/ with the full path to
+       your data/raw folder.)
+   ============================================================================ */
+
 CREATE DATABASE IF NOT EXISTS olist360
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-USE olist360;
 
 USE olist360;
 
@@ -93,8 +107,7 @@ CREATE TABLE IF NOT EXISTS raw_category_translation (
   product_category_name_english VARCHAR(80)
 );
 
-USE olist360;
--- (اختياري) لو هتعيد الاستيراد من الصفر:
+-- Optional: uncomment to clear the tables before re-importing from scratch
 -- TRUNCATE TABLE raw_customers;
 -- TRUNCATE TABLE raw_geolocation;
 -- TRUNCATE TABLE raw_order_items;
