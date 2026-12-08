@@ -1,0 +1,139 @@
+table core_products_clean
+	lineageTag: 066c06c7-bb52-4557-9f5b-e0f5dece0795
+
+	column product_id
+		dataType: string
+		lineageTag: f36227b4-28c1-4bd8-b2b7-348db6bd9f83
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: 96137a2e-de9b-49e0-b7fa-d4ed2b571f13
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name_lenght
+		dataType: int64
+		formatString: 0
+		lineageTag: 94627cbf-a2cf-4bee-95d0-a81cacf755ef
+		summarizeBy: average
+		sourceColumn: product_name_lenght
+
+		annotation SummarizationSetBy = User
+
+	column product_description_lenght
+		dataType: int64
+		formatString: 0
+		lineageTag: ee5a7d89-29cc-4159-8cfa-ea89dc323aff
+		summarizeBy: average
+		sourceColumn: product_description_lenght
+
+		annotation SummarizationSetBy = User
+
+	column product_photos_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f3f5387-76eb-454e-99df-ccc55336dbc7
+		summarizeBy: average
+		sourceColumn: product_photos_qty
+
+		annotation SummarizationSetBy = User
+
+	column product_weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: d3409aa1-3513-4f69-ae1d-4d0e7aec8d21
+		summarizeBy: average
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = User
+
+	column product_length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 045fa18b-0000-4286-b942-76201e4d0dab
+		summarizeBy: average
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = User
+
+	column product_height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: d510c634-ddb4-4cbe-9938-3c75beeddd3b
+		summarizeBy: average
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = User
+
+	column product_width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ecbd99e-3f25-48ad-8c11-6f4536336177
+		summarizeBy: average
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = User
+
+	column dq_product_weight_non_positive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ebec3a61-3c4b-4087-8b4e-a224811f4c3b
+		summarizeBy: none
+		sourceColumn: dq_product_weight_non_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_product_length_non_positive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3b1ba7e1-1c3c-45b9-a5b5-94309dd93c37
+		summarizeBy: none
+		sourceColumn: dq_product_length_non_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_product_height_non_positive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0e99fa7c-045a-4051-befb-5759669d168e
+		summarizeBy: none
+		sourceColumn: dq_product_height_non_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_product_width_non_positive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3881f744-3f14-4363-b620-d51fef721203
+		summarizeBy: none
+		sourceColumn: dq_product_width_non_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_product_photos_negative
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d2171bf0-26cd-4c8f-8209-b26c7da822e9
+		summarizeBy: none
+		sourceColumn: dq_product_photos_negative
+
+		annotation SummarizationSetBy = Automatic
+
+	partition core_products_clean = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\safwatr\OneDrive - Organon\Desktop\FWD\Projects\1. Brazilian E-Commerce Public Dataset by Olist\olist-360\Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\core_products_clean.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_id", type text}, {"product_category_name", type text}, {"product_name_lenght", Int64.Type}, {"product_description_lenght", Int64.Type}, {"product_photos_qty", Int64.Type}, {"product_weight_g", Int64.Type}, {"product_length_cm", Int64.Type}, {"product_height_cm", Int64.Type}, {"product_width_cm", Int64.Type}, {"dq_product_weight_non_positive", type logical}, {"dq_product_length_non_positive", type logical}, {"dq_product_height_non_positive", type logical}, {"dq_product_width_non_positive", type logical}, {"dq_product_photos_negative", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

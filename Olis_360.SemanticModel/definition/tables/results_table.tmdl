@@ -1,0 +1,60 @@
+table results_table
+	lineageTag: 7402b4e0-e1ab-4075-b705-36f2adcce61f
+
+	column test
+		dataType: string
+		lineageTag: 25192fb3-a952-491c-bb95-f96ea306e42f
+		summarizeBy: none
+		sourceColumn: test
+
+		annotation SummarizationSetBy = Automatic
+
+	column hypothesis
+		dataType: string
+		lineageTag: d15e448e-3150-4579-8376-c73c93ee3913
+		summarizeBy: none
+		sourceColumn: hypothesis
+
+		annotation SummarizationSetBy = Automatic
+
+	column statistic
+		dataType: double
+		formatString: 0.00
+		lineageTag: de031701-ddeb-47d8-9b65-4415d89ff6f7
+		summarizeBy: none
+		sourceColumn: statistic
+
+		annotation SummarizationSetBy = User
+
+	column p_value
+		dataType: double
+		formatString: 0.00
+		lineageTag: 361fe422-d1f3-4c2d-a3e7-10645a442578
+		summarizeBy: none
+		sourceColumn: p_value
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column alpha
+		dataType: double
+		formatString: 0.00
+		lineageTag: 025aec8a-4c31-4d72-92bb-863b3deb53e6
+		summarizeBy: none
+		sourceColumn: alpha
+
+		annotation SummarizationSetBy = User
+
+	partition results_table = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\safwatr\OneDrive - Organon\Desktop\FWD\Projects\1. Brazilian E-Commerce Public Dataset by Olist\olist-360\Data_Processed\Python_Output\2. Output _EDA\Results_Validation(python_output)\results_table.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"test", type text}, {"hypothesis", type text}, {"statistic", type number}, {"p_value", Int64.Type}, {"alpha", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

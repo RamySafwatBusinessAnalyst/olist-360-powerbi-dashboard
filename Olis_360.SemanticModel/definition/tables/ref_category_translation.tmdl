@@ -1,0 +1,32 @@
+table ref_category_translation
+	lineageTag: 299af5ac-b7f9-4d5c-9f02-ec784d572f22
+
+	column product_category_name
+		dataType: string
+		lineageTag: 3872a098-c9a7-45fc-9115-826a04008e8d
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: b7ce3965-7cff-4ecf-b7c5-6ce0d238377d
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ref_category_translation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\safwatr\OneDrive - Organon\Desktop\FWD\Projects\1. Brazilian E-Commerce Public Dataset by Olist\olist-360\Data_Processed\Python_Output\2. Output _EDA\Raw_clean Python_output)\ref_category_translation.xls"),[Delimiter=","]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_category_name", type text}, {"product_category_name_english", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+

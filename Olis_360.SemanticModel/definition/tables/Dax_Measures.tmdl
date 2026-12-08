@@ -1,0 +1,646 @@
+table Dax_Measures
+	lineageTag: 825de732-c036-4688-9ba1-493a54564b01
+
+	measure AOV = DIVIDE ( [Category_Revenue], [Category_Orders] )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d03f1e3f-bbfe-4f83-bfd0-3398f7671847
+
+	measure 'Late Delivery Rate' = ```
+			
+			DIVIDE (
+			    CALCULATE ( [Total Orders], orders_features[is_late_delivery] = TRUE() ),
+			    [Total Orders]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fa96ee1e-9122-4e47-a6cc-be63ea4e8f1d
+
+	measure 'On-Time Rate' = 1 - [Late Delivery Rate]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bec2c2e5-ec68-48e3-b707-63ba27366d1e
+
+	measure 'Category_Revenue MoM %' = ```
+			
+			VAR Prev = [Category Revenue Prev Month]
+			RETURN
+			IF(
+			    ISBLANK(Prev),
+			    BLANK(),
+			    DIVIDE([Total Revenue] - Prev, Prev)
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: aba2914a-5b2f-424b-8570-33703cf52079
+
+	measure 'Category Revenue YoY %' = ```
+			
+			VAR Prev = [Category Revenue Prev Year]
+			RETURN
+			IF(
+			    ISBLANK(Prev),
+			    BLANK(),
+			    DIVIDE(
+			        [Category_Revenue] - Prev,
+			        Prev
+			    )
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ab8523eb-8254-4c88-9440-921af2a6e0e6
+
+	measure 'Category_Revenue YTD' = ```
+			
+			VAR YTD_Value =
+			    TOTALYTD ( [Total Revenue], Calendar[Date] )
+			RETURN
+			IF(
+			    ISBLANK(YTD_Value),
+			    BLANK(),
+			    YTD_Value
+			)
+			
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4296134b-5404-4430-8fe0-fe2c05a8b0ce
+
+	measure 'Category Revenue Prev Month' =
+			
+			VAR Prev =
+			    CALCULATE(
+			        [Total Revenue],
+			        DATEADD(Calendar[Date], -1, MONTH),
+			        TREATAS(
+			            ALL(order_items_category_features[order_id]),
+			            orders_features[order_id]
+			        )
+			    )
+			RETURN
+			IF( ISBLANK(Prev), BLANK(), Prev )
+		lineageTag: 9f599111-50e4-4c54-9955-cedc1516e2d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Revenue Prev Year' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(Calendar[Date], -1, YEAR),
+			    TREATAS(
+			        ALL(order_items_category_features[order_id]),
+			        orders_features[order_id]
+			    )
+			)
+		lineageTag: 24b97161-d72b-47d7-b296-79adc9e085cd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Orders Prev Month' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    DATEADD(Calendar[Date], -1, MONTH),
+			    TREATAS(
+			        ALL(order_items_category_features[order_id]),
+			        orders_features[order_id]
+			    )
+			)
+		formatString: 0
+		lineageTag: 194718bf-6e8f-4c77-86bc-5760e165cc89
+
+	measure 'Category Orders Prev Year' = ```
+			
+			CALCULATE(
+			    [Total Orders],
+			    DATEADD(Calendar[Date], -1, YEAR),
+			    TREATAS(
+			        ALL(order_items_category_features[order_id]),
+			        orders_features[order_id]
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 7168be8a-8959-4090-8657-54a0d76ddc6a
+
+	measure 'Category Orders YoY %' =
+			
+			VAR Prev = [Category Orders Prev Year]
+			RETURN
+			IF(
+			    ISBLANK(Prev),
+			    BLANK(),
+			    DIVIDE(
+			        [Category_Orders] - Prev,
+			        Prev
+			    )
+			)
+		lineageTag: 631ec6c0-9b58-43a8-8c6a-19655f9197c0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Delivery Prev Month' = ```
+			
+			CALCULATE(
+			    [Late Delivery Rate],
+			    DATEADD(Calendar[Date], -1, MONTH)
+			)
+			
+			```
+		lineageTag: ae758036-ab01-49e9-8a6d-46122c9aa7af
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Delivery Prev Year' =
+			
+			CALCULATE(
+			    [Late Delivery Rate],
+			    SAMEPERIODLASTYEAR(Calendar[Date])
+			)
+		lineageTag: 3e83b1e4-1b05-4430-8e9b-6c7e5bdf76b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Delivery YoY %' =
+			
+			VAR Prev = [Late Delivery Prev Year]
+			RETURN
+			DIVIDE([Late Delivery Rate] - Prev, Prev)
+		lineageTag: 52d30506-183a-4e5d-a515-faa17365e91a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Delivery MoM %' =
+			
+			VAR Prev = [Late Delivery Prev Month]
+			RETURN
+			DIVIDE([Late Delivery Rate] - Prev, Prev)
+		lineageTag: be74b219-23a0-41a5-8bcc-c5c98fce3eb0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Category_Revenue =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    TREATAS(
+			        VALUES(order_items_category_features[order_id]),
+			        orders_features[order_id]
+			    )
+			)
+		lineageTag: 6d094603-88b8-4b1e-b78b-326b4a51319a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Category_Orders =
+			
+			VAR Result =
+			    CALCULATE(
+			        [Total Orders],
+			        TREATAS(
+			            VALUES(order_items_category_features[order_id]),
+			            orders_features[order_id]
+			        )
+			    )
+			RETURN
+			IF(
+			    ISBLANK(Result),
+			    BLANK(),
+			    Result
+			)
+		formatString: 0
+		lineageTag: d8b91fe4-657f-408e-8499-189e055466c8
+
+	measure 'Total Revenue' =
+			
+			SUM ( orders_features[payment_revenue] )
+		lineageTag: ae9cb378-564c-411a-9111-da85e6f8df52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Orders' = ```
+			
+			VAR Result =
+			    DISTINCTCOUNT ( orders_features[order_id] )
+			RETURN
+			IF(
+			    ISBLANK(Result),
+			    BLANK(),
+			    Result
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 47a299fc-1834-41d1-b22f-3afdaa751f9d
+
+	measure 'Category Orders MoM %' =
+			
+			VAR Prev = [Category Orders Prev Month]
+			RETURN
+			IF(
+			    ISBLANK(Prev),
+			    BLANK(),
+			    DIVIDE(
+			        [Category_Orders] - Prev,
+			        Prev
+			    )
+			)
+		lineageTag: 80e99677-8d0b-4964-bc29-48c474e76b49
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Orders YTD' =
+			
+			VAR Result =
+			    CALCULATE(
+			        [Category_Orders],
+			        DATESYTD( Calendar[Date] )
+			    )
+			RETURN
+			IF(
+			    ISBLANK(Result),
+			    BLANK(),
+			    Result
+			)
+		formatString: 0
+		lineageTag: e66ade27-46ea-4d1d-bfb5-44c5928c0ccb
+
+	measure 'Category_Revenue Prev Quarter' =
+			
+			CALCULATE(
+			    [Category_Revenue],
+			    DATEADD(Calendar[Date], -1, QUARTER)
+			)
+		lineageTag: c83f51a1-5edf-4a67-8d36-6689f7fb36d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category_Revenue QoQ %' =
+			
+			VAR Prev = [Category_Revenue Prev Quarter]
+			RETURN
+			IF(
+			    ISBLANK(Prev),
+			    BLANK(),
+			    DIVIDE([Category_Revenue] - Prev, Prev)
+			)
+		lineageTag: afae6854-69e0-4dcb-9b88-eba5d8ab06f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category_Revenue QTD' =
+			
+			TOTALQTD(
+			    [Category_Revenue],
+			    Calendar[Date]
+			)
+		lineageTag: 2f31f962-ea4d-4898-ac6b-be4f1c97d2be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category_Revenue QTD Prev Year' = ```
+			
+			CALCULATE(
+			    [Category_Revenue QTD],
+			    DATEADD(Calendar[Date], -1, YEAR)
+			)
+			
+			```
+		lineageTag: 8831a104-8659-4d18-bee5-5e98adc86790
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category_Revenue QTD YoY %' =
+			
+			VAR Prev = [Category_Revenue QTD Prev Year]
+			RETURN
+			IF(
+			    ISBLANK(Prev),
+			    BLANK(),
+			    DIVIDE([Category_Revenue QTD] - Prev, Prev)
+			)
+		lineageTag: da781acb-6839-44d0-99a6-f32748e49cfd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AOV Prev Month' =
+			
+			VAR Prev =
+			    CALCULATE(
+			        [AOV],
+			        DATEADD( Calendar[Date], -1, MONTH )
+			    )
+			RETURN
+			IF( ISBLANK(Prev), BLANK(), Prev )
+		lineageTag: 85cb7235-7e95-4ece-8bf9-d6e42e170ce8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AOV Prev Year' =
+			
+			VAR Prev =
+			    CALCULATE(
+			        [AOV],
+			        DATEADD( Calendar[Date], -1, YEAR )
+			    )
+			RETURN
+			IF( ISBLANK(Prev), BLANK(), Prev )
+		lineageTag: e7adf634-b669-4d8f-8376-c454e7fdce8e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Growth % (Auto)' =
+			
+			VAR CurrentValue =
+			    [Total Revenue]
+			
+			VAR PrevValue =
+			    SWITCH(
+			        TRUE(),
+			
+			        /* لو أنت واقف على مستوى Month */
+			        ISINSCOPE( Calendar[YearMonth] ),
+			            CALCULATE( [Total Revenue], DATEADD( Calendar[Date], -1, MONTH ) ),
+			
+			        /* لو أنت واقف على مستوى Quarter */
+			        ISINSCOPE( 'Calendar'[Quarter] ),
+			            CALCULATE( [Total Revenue], DATEADD( Calendar[Date], -1, QUARTER ) ),
+			
+			        /* لو أنت واقف على مستوى Year */
+			        ISINSCOPE( Calendar[Year] ),
+			            CALCULATE( [Total Revenue], DATEADD( Calendar[Date], -1, YEAR ) ),
+			
+			        /* Default fallback */
+			        CALCULATE( [Total Revenue], DATEADD( Calendar[Date], -1, YEAR ) )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(PrevValue) || PrevValue = 0,
+			    BLANK(),
+			    DIVIDE( CurrentValue - PrevValue, PrevValue )
+			)
+		lineageTag: c273edb7-982e-45cd-b347-f6111196eb0d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Moving Avg (Auto)' =
+			
+			SWITCH(
+			    TRUE(),
+			
+			    /* Month level: average of last 3 months (monthly totals) */
+			    ISINSCOPE(Calendar[YearMonth]),
+			    VAR LastM = MAX(Calendar[MonthStart])
+			    VAR Months =
+			        TOPN(
+			            3,
+			            FILTER(ALL(Calendar[MonthStart]), Calendar[MonthStart] <= LastM),
+			            Calendar[MonthStart], DESC
+			        )
+			    RETURN
+			        AVERAGEX(Months, CALCULATE([Total Revenue])),
+			
+			    /* Quarter level: average of last 2 quarters (quarter totals) */
+			    ISINSCOPE(Calendar[Quarter]),
+			    VAR LastQ = MAX(Calendar[Quarter_Start])
+			    VAR Quarters =
+			        TOPN(
+			            2,
+			            FILTER(ALL('Calendar'[Quarter_Start]), 'Calendar'[Quarter_Start] <= LastQ),
+			            Calendar[Quarter_Start], DESC
+			        )
+			    RETURN
+			        AVERAGEX(Quarters, CALCULATE([Total Revenue])),
+			
+			    /* Year level: average of last 2 years (year totals) */
+			    ISINSCOPE(Calendar[Year]),
+			    VAR LastY = MAX(Calendar[Year])
+			    VAR Years =
+			        TOPN(
+			            2,
+			            FILTER(ALL(Calendar[Year]), Calendar[Year] <= LastY),
+			            Calendar[Year], DESC
+			        )
+			    RETURN
+			        AVERAGEX(Years, CALCULATE([Total Revenue])),
+			
+			    /* Default fallback */
+			    BLANK()
+			)
+		lineageTag: c4f84241-c09a-4428-81cb-d81d3a2b1cdd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Rank' = ```
+			
+			RANKX(
+			    ALL( order_items_category_features[product_category_name_english] ),
+			    [Category_Revenue],
+			    ,
+			    DESC,
+			    DENSE
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 4bc01f53-61fd-45a0-ab60-5148cb72a608
+
+	measure 'Cumulative Category Revenue' = ```
+			
+			VAR r = [Category Rank]
+			RETURN
+			CALCULATE(
+			    [Category_Revenue],
+			    FILTER(
+			        ALL( order_items_category_features[product_category_name_english] ),
+			        [Category Rank] <= r
+			    )
+			)
+			
+			```
+		lineageTag: 2c9ff418-2d34-4dbc-9d6a-fc9f0f835cb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cumulative Revenue %' =
+			
+			DIVIDE(
+			    [Cumulative Category Revenue],
+			    CALCULATE(
+			        [Category_Revenue],
+			        ALL( order_items_category_features[product_category_name_english] )
+			    )
+			)
+		lineageTag: 10af48b2-940f-4c1f-ad64-2f6406aa4ac4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Orders' = ```
+			
+			CALCULATE(
+			    [Total Orders],
+			    orders_features[is_late_delivery] = TRUE()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 3d7b656e-9430-4986-86bc-f9cc0b8911cf
+
+	measure 'On Time Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    orders_features[is_late_delivery] = FALSE()
+			)
+		formatString: 0
+		lineageTag: 1fd079cc-d9c2-4dfb-b135-6a09193e5b20
+
+	measure 'Avg Review Score (Order Level)' = ```
+			
+			AVERAGEX(
+			    VALUES( core_reviews_clean[order_id] ),
+			    CALCULATE( AVERAGE( core_reviews_clean[review_score] ) )
+			)
+			
+			```
+		lineageTag: 818f9ab1-ae9f-4251-b4fb-79f5de11d3c3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Orders Prev Month' = ```
+			
+			CALCULATE(
+			    CALCULATE(
+			        [Total Orders],
+			        orders_features[is_late_delivery] = TRUE()
+			    ),
+			    DATEADD( Calendar[Date], -1, MONTH )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 689f2617-105c-48f1-b89c-64e354de5498
+
+	measure 'Late Orders Prev Year' =
+			
+			CALCULATE(
+			    CALCULATE(
+			        [Total Orders],
+			        orders_features[is_late_delivery] = TRUE()
+			    ),
+			    DATEADD( Calendar[Date], -1, YEAR )
+			)
+		formatString: 0
+		lineageTag: c349977a-a403-49e5-8873-c84b62fd45f2
+
+	measure 'Total Cohort Size' =
+			
+			SUMX(
+			    FILTER(cohort_retention, cohort_retention[cohort_index] = 0),
+			    cohort_retention[cohort_size]
+			)
+		formatString: #,0
+		lineageTag: bf7929f5-6053-4db8-9d52-fb6046b176ed
+
+	measure 'Retention M1 %' = ```
+			
+			VAR Den =
+			    CALCULATE(
+			        SUM(cohort_retention[cohort_size]),
+			        REMOVEFILTERS(cohort_retention[cohort_index]),
+			        cohort_retention[cohort_index] = 0
+			    )
+			VAR Num =
+			    CALCULATE(
+			        SUM(cohort_retention[active_customers]),
+			        REMOVEFILTERS(cohort_retention[cohort_index]),
+			        cohort_retention[cohort_index] = 1
+			    )
+			RETURN
+			DIVIDE(Num, Den)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3e9b935f-32b2-4ef4-85d7-9a2f58c1d0a0
+
+	measure 'Retention M3 %' = ```
+			
+			VAR Den =
+			    CALCULATE(
+			        SUM(cohort_retention[cohort_size]),
+			        REMOVEFILTERS(cohort_retention[cohort_index]),
+			        cohort_retention[cohort_index] = 0
+			    )
+			VAR Num =
+			    CALCULATE(
+			        SUM(cohort_retention[active_customers]),
+			        REMOVEFILTERS(cohort_retention[cohort_index]),
+			        cohort_retention[cohort_index] = 3
+			    )
+			RETURN
+			DIVIDE(Num, Den)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 317d0bf5-b333-4537-87f8-504c8890fd45
+
+	measure 'Avg Retention (M1-M3)' =
+			
+			VAR Den =
+			    CALCULATE(
+			        SUM(cohort_retention[cohort_size]),
+			        REMOVEFILTERS(cohort_retention[cohort_index]),
+			        cohort_retention[cohort_index] = 0
+			    )
+			VAR Num =
+			    CALCULATE(
+			        SUM(cohort_retention[active_customers]),
+			        REMOVEFILTERS(cohort_retention[cohort_index]),
+			        cohort_retention[cohort_index] IN {1,2,3}
+			    )
+			RETURN
+			DIVIDE(Num, Den)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f9d9c2a7-7227-4fac-af7b-e552846fbba6
+
+	measure 'Churn M1 %' =
+			
+			1 - [Retention M1 %]
+		lineageTag: a9650d98-10ca-40c6-ac84-96177324ec04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CrossSell Score' = ```
+			
+			VAR LiftVal = MAX(strong_basket_rules[lift])
+			VAR ConfVal = MAX(strong_basket_rules[confidence_A_to_B])
+			VAR SuppVal = MAX(strong_basket_rules[support])
+			RETURN
+			LiftVal * ConfVal * SuppVal
+			
+			```
+		lineageTag: c5ff8e1a-4f3f-4c3d-98b2-f2b49054b70b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dummy
+		isHidden
+		formatString: 0
+		lineageTag: 7465ed13-083b-4a00-b14c-f96c8efec1ca
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dummy]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dax_Measures = calculated
+		mode: import
+		source =
+				
+				DATATABLE("Dummy", INTEGER, {{1}})
+
+	annotation PBI_Id = 8331707deef94b70bc8fb422ee2141ef
+

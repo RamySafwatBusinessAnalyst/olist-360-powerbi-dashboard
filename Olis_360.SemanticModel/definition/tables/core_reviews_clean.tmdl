@@ -1,0 +1,142 @@
+table core_reviews_clean
+	lineageTag: 085cb168-131a-4331-ba43-db0cd0e00073
+
+	column review_id
+		dataType: string
+		lineageTag: 7906912f-bd36-4533-9cb3-14bb2b33a093
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 6a859bc6-acac-4790-8db6-41465e46c2c6
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: e3db2f0c-1923-4444-b614-936d8c7af3d6
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_title
+		dataType: string
+		lineageTag: aa146054-be4d-4e4b-9b46-99e28cb79503
+		summarizeBy: none
+		sourceColumn: review_comment_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_message
+		dataType: string
+		lineageTag: b4ea8a81-880f-4472-b476-1770c76ec69f
+		summarizeBy: none
+		sourceColumn: review_comment_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: e008d08c-541f-4e08-bdc7-4d2e6792bf3f
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		variation Variation
+			isDefault
+			relationship: 0996decc-6a4e-40c2-a573-760c9e91d017
+			defaultHierarchy: LocalDateTable_f7e2248e-2a3e-4afc-a10d-1e21fcdcb04e.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: da2df01c-d500-4670-ae13-e0ce017b55c3
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 8fb69c8c-903b-4155-847e-9655fc239214
+			defaultHierarchy: LocalDateTable_3cf8504c-b2c3-47b9-8376-4b4be8296b11.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column review_row_id
+		dataType: string
+		lineageTag: 0ea8e672-f65a-4562-b03a-3279e50d8dcb
+		summarizeBy: none
+		sourceColumn: review_row_id
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_review_comment_title
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ea369131-2a98-4dcd-a3a8-2b18a1498ea2
+		summarizeBy: none
+		sourceColumn: has_review_comment_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_review_comment_message
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: de3134d6-adcf-4b27-9984-8bb89b4c7d7c
+		summarizeBy: none
+		sourceColumn: has_review_comment_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_any_review_text
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e7834119-e8f3-49e2-b8b6-3052ed1eaa38
+		summarizeBy: none
+		sourceColumn: has_any_review_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_review_creation_after_answer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3e6bd7e8-ca33-4041-adfd-c0cc581d16ca
+		summarizeBy: none
+		sourceColumn: dq_review_creation_after_answer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition core_reviews_clean = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\safwatr\OneDrive - Organon\Desktop\FWD\Projects\1. Brazilian E-Commerce Public Dataset by Olist\olist-360\Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\core_reviews_clean.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"review_id", type text}, {"order_id", type text}, {"review_score", Int64.Type}, {"review_comment_title", type text}, {"review_comment_message", type text}, {"review_creation_date", type datetime}, {"review_answer_timestamp", type datetime}, {"review_row_id", Int64.Type}, {"has_review_comment_title", type logical}, {"has_review_comment_message", type logical}, {"has_any_review_text", type logical}, {"dq_review_creation_after_answer", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

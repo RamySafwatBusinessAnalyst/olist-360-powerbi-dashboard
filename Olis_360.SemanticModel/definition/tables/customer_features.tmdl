@@ -1,0 +1,216 @@
+table customer_features
+	lineageTag: 2750aada-fc24-477e-989a-e83b5bafcd3f
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: f9495b82-97e2-42d3-baef-02eb082de9b2
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_purchase_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: b7eb278b-0c1e-4964-a105-74a3cc948cfd
+		summarizeBy: none
+		sourceColumn: first_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: 04accae3-9445-43a8-b375-83f7d5da6f2b
+			defaultHierarchy: LocalDateTable_0fb8a026-912e-4b9c-9b70-2d337b99554f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: c17f2f72-69f8-4a70-aac3-bced5fdce605
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: b3c9bb23-1e76-4fc4-a655-bb1771b73950
+			defaultHierarchy: LocalDateTable_4f13fb81-1a28-4dfc-b736-eff24410e202.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 16c9c6c4-6fb6-4c37-b634-0cf49f355717
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c6a1b405-e10d-4cb8-b5e7-d6ca7e0ba0fd
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_order_value
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 3f0a2958-6897-41bc-815f-0a57918e5c9b
+		summarizeBy: sum
+		sourceColumn: average_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: a9fcfe60-dfd5-4fa7-bb66-551131f02e6c
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 00d463c5-e076-4ff9-b7d9-ba4027a3ca97
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_repeat_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 842b3ddf-dc02-40c3-b5c8-c70196f65226
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_tenure_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e65ee7b-3185-4887-a27f-7c2d5853e14c
+		summarizeBy: average
+		sourceColumn: customer_tenure_days
+
+		annotation SummarizationSetBy = User
+
+	column cohort_month
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 3bcf0ee3-2f6c-4f9b-8a95-b4c2439c2dbe
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation Variation
+			isDefault
+			relationship: 02ac1fe9-1496-4659-8c09-5a679ec7f2ba
+			defaultHierarchy: LocalDateTable_8c2b385d-991c-4514-b3f3-f79441b23281.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column recency
+		dataType: int64
+		formatString: 0
+		lineageTag: b70f205a-c610-47cb-8292-6a2b5124fe1e
+		summarizeBy: none
+		sourceColumn: recency
+
+		annotation SummarizationSetBy = User
+
+	column frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d0e00eb-e785-4a53-9bf9-4881f55b17f3
+		summarizeBy: average
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = User
+
+	column monetary
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b62a3b14-1caa-408e-ac38-497d4de54ac7
+		summarizeBy: sum
+		sourceColumn: monetary
+
+		annotation SummarizationSetBy = Automatic
+
+	column recency_score
+		dataType: int64
+		formatString: 0
+		lineageTag: f03985a2-2edd-49cc-be08-a1ca4490ed24
+		summarizeBy: average
+		sourceColumn: recency_score
+
+		annotation SummarizationSetBy = User
+
+	column frequency_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 875d3199-33a5-4308-8218-784846bba8cd
+		summarizeBy: average
+		sourceColumn: frequency_score
+
+		annotation SummarizationSetBy = User
+
+	column monetary_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bf2df0c-0ff6-4453-866d-790dc87da118
+		summarizeBy: average
+		sourceColumn: monetary_score
+
+		annotation SummarizationSetBy = User
+
+	column rfm_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c4fdf58-d696-4f68-80f7-180b1f5a9f6a
+		summarizeBy: none
+		sourceColumn: rfm_score
+
+		annotation SummarizationSetBy = User
+
+	column rfm_total_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 1821be1b-779a-45f4-8e4b-146ef591aaa7
+		summarizeBy: average
+		sourceColumn: rfm_total_score
+
+		annotation SummarizationSetBy = User
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 132174e5-364d-479e-ae7d-29831e8de088
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer_features = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\safwatr\OneDrive - Organon\Desktop\FWD\Projects\1. Brazilian E-Commerce Public Dataset by Olist\olist-360\Data_Processed\Python_Output\2. Output _EDA\Feature_metrics(Python_output)\customer_features.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_unique_id", type text}, {"first_purchase_date", type datetime}, {"last_purchase_date", type datetime}, {"total_orders", Int64.Type}, {"total_revenue", type number}, {"average_order_value", type number}, {"customer_state", type text}, {"customer_city", type text}, {"is_repeat_customer", type logical}, {"customer_tenure_days", Int64.Type}, {"cohort_month", type date}, {"recency", Int64.Type}, {"frequency", Int64.Type}, {"monetary", type number}, {"recency_score", Int64.Type}, {"frequency_score", Int64.Type}, {"monetary_score", Int64.Type}, {"rfm_score", Int64.Type}, {"rfm_total_score", Int64.Type}, {"rfm_segment", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

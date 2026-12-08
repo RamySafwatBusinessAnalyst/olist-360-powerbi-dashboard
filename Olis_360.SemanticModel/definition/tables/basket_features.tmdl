@@ -1,0 +1,58 @@
+table basket_features
+	lineageTag: 23c8929a-65c2-470d-80b2-0492eb99b6fd
+
+	column order_id
+		dataType: string
+		lineageTag: 77f4b0a7-488c-45b7-a98a-1ca8a35eee38
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column basket_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fbd41cb-93fc-4233-a5d2-dafbddb99254
+		summarizeBy: sum
+		sourceColumn: basket_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_products
+		dataType: int64
+		formatString: 0
+		lineageTag: 45f617fc-ca1f-4051-ba8b-6c27f5d80924
+		summarizeBy: sum
+		sourceColumn: unique_products
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_categories
+		dataType: int64
+		formatString: 0
+		lineageTag: acae62d6-fded-473e-802f-0dda0bad4926
+		summarizeBy: sum
+		sourceColumn: unique_categories
+
+		annotation SummarizationSetBy = Automatic
+
+	column categories_in_order
+		dataType: string
+		lineageTag: 2a6864dd-2e25-4c1f-8080-c1f540279355
+		summarizeBy: none
+		sourceColumn: categories_in_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition basket_features = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\safwatr\OneDrive - Organon\Desktop\FWD\Projects\1. Brazilian E-Commerce Public Dataset by Olist\olist-360\Python\EDA\Feature_metrics(Python_output)\basket_features.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"basket_size", Int64.Type}, {"unique_products", Int64.Type}, {"unique_categories", Int64.Type}, {"categories_in_order", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
