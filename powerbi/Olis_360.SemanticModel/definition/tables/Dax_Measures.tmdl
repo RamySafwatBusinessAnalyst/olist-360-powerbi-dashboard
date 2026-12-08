@@ -609,9 +609,19 @@ table Dax_Measures
 	measure 'Churn M1 %' =
 			
 			1 - [Retention M1 %]
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: a9650d98-10ca-40c6-ac84-96177324ec04
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+	/// Share of the cohort still active at a given month index; totals are weighted averages instead of summed percentages
+	measure 'Retention Rate %' =
+			
+			DIVIDE (
+			    SUM ( cohort_retention[active_customers] ),
+			    SUM ( cohort_retention[cohort_size] )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Cohort
+		lineageTag: 1fa12f3e-894c-4256-a392-7fd3ac2a79be
 
 	measure 'CrossSell Score' = ```
 			

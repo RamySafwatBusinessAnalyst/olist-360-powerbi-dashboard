@@ -23,11 +23,11 @@
                       "Entity": "Dax_Measures"
                     }
                   },
-                  "Property": "Retention M3 %"
+                  "Property": "Avg Retention (M1-M3)"
                 }
               },
-              "queryRef": "Dax_Measures.Retention M3 %",
-              "nativeQueryRef": "Retention M3 %"
+              "queryRef": "Dax_Measures.Avg Retention (M1-M3)",
+              "nativeQueryRef": "Avg Retention (M1-M3)"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "Dax_Measures"
                   }
                 },
-                "Property": "Retention M3 %"
+                "Property": "Avg Retention (M1-M3)"
               }
             },
             "direction": "Descending"

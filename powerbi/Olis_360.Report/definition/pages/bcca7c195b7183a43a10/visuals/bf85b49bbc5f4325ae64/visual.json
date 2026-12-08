@@ -92,22 +92,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "cohort_retention"
-                        }
-                      },
-                      "Property": "retention_rate"
+                    "SourceRef": {
+                      "Entity": "Dax_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Retention Rate %"
                 }
               },
-              "queryRef": "Sum(cohort_retention.retention_rate)",
-              "nativeQueryRef": "Sum of retention_rate"
+              "queryRef": "Dax_Measures.Retention Rate %",
+              "nativeQueryRef": "Retention Rate %"
             }
           ]
         }
@@ -183,7 +178,7 @@
                     "FillRule": {
                       "Input": {
                         "SelectRef": {
-                          "ExpressionName": "Sum(cohort_retention.retention_rate)"
+                          "ExpressionName": "Dax_Measures.Retention Rate %"
                         }
                       },
                       "FillRule": {
@@ -225,7 +220,7 @@
                 }
               }
             ],
-            "metadata": "Sum(cohort_retention.retention_rate)"
+            "metadata": "Dax_Measures.Retention Rate %"
           }
         },
         {
