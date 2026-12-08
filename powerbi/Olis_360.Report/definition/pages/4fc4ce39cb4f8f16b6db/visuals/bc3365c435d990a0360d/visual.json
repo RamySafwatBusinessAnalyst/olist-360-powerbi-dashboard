@@ -237,7 +237,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customers_Sates'"
+                  "Value": "'Customer State'"
                 }
               }
             },
@@ -1480,7 +1480,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top_10_States_(Split by Segment)'"
+                  "Value": "'Top 10 States (by Segment)'"
                 }
               }
             },

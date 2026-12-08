@@ -68,7 +68,7 @@
               },
               "queryRef": "Dax_Measures.Category_Orders",
               "nativeQueryRef": "Total_Orders",
-              "displayName": "Total_Orders"
+              "displayName": "Total Orders"
             },
             {
               "field": {
@@ -358,7 +358,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue_Per_Segment'"
+                  "Value": "'Revenue per Segment'"
                 }
               }
             },

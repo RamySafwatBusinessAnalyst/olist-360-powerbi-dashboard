@@ -277,7 +277,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Late Orders Counts'"
+                  "Value": "'Late Orders'"
                 }
               }
             },

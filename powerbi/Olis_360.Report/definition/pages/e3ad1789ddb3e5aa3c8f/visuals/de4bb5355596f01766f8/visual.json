@@ -52,7 +52,7 @@
               },
               "queryRef": "CountNonNull(order_items_category_features.order_id)",
               "nativeQueryRef": "Total_Orders",
-              "displayName": "Total_Orders"
+              "displayName": "Total Orders"
             },
             {
               "field": {
@@ -1182,7 +1182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top_10_States_(Split by Segment)'"
+                  "Value": "'Top 10 States (by Segment)'"
                 }
               }
             },

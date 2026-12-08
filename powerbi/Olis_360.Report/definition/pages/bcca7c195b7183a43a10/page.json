@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "bcca7c195b7183a43a10",
-  "displayName": "Cohort Retension",
+  "displayName": "Cohort Retention",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,

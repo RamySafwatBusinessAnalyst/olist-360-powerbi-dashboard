@@ -63,7 +63,7 @@
               },
               "queryRef": "Dax_Measures.Category_Orders",
               "nativeQueryRef": "Total_Orders",
-              "displayName": "Total_Orders"
+              "displayName": "Total Orders"
             },
             {
               "field": {

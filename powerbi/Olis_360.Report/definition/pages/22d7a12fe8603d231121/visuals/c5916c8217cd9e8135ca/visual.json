@@ -415,7 +415,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales_Trend'"
+                  "Value": "'Sales Trend'"
                 }
               }
             },

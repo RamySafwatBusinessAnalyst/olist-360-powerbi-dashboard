@@ -28,7 +28,7 @@
               },
               "queryRef": "Dax_Measures.Revenue Prev Month",
               "nativeQueryRef": "Prior_Month",
-              "displayName": "Prior_Month"
+              "displayName": "Prior Month"
             }
           ]
         },
@@ -175,7 +175,7 @@
             "budgetName": {
               "expr": {
                 "Literal": {
-                  "Value": "'Prior_Month'"
+                  "Value": "'Prior Month'"
                 }
               }
             }
@@ -202,7 +202,7 @@
             "planName": {
               "expr": {
                 "Literal": {
-                  "Value": "'Prior_Year'"
+                  "Value": "'Prior Year'"
                 }
               }
             }

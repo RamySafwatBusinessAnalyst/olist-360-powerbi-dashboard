@@ -223,7 +223,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue_ Distribution_Across_Cities'"
+                  "Value": "'Revenue Distribution Across Cities'"
                 }
               }
             },

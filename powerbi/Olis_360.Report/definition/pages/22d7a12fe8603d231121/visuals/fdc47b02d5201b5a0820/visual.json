@@ -198,7 +198,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category_Name'"
+                  "Value": "'Category'"
                 }
               }
             },
@@ -1331,7 +1331,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top_10_categories'"
+                  "Value": "'Top 10 Categories'"
                 }
               }
             },

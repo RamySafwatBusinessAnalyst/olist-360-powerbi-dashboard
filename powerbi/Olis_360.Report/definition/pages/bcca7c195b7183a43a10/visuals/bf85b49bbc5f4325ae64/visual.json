@@ -423,7 +423,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chohort Heatmap'"
+                  "Value": "'Cohort Heatmap'"
                 }
               }
             },

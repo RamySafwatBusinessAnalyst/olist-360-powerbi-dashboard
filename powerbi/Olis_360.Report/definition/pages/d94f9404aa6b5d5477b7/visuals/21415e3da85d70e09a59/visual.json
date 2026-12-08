@@ -96,7 +96,7 @@
             "valueName": {
               "expr": {
                 "Literal": {
-                  "Value": "'AVG_Order_value'"
+                  "Value": "'Avg. Order Value'"
                 }
               }
             },

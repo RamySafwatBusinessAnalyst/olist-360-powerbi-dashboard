@@ -240,7 +240,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sates_Cities'"
+                  "Value": "'States & Cities'"
                 }
               }
             },
@@ -1373,7 +1373,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top_10_states '"
+                  "Value": "'Top 10 States'"
                 }
               }
             },

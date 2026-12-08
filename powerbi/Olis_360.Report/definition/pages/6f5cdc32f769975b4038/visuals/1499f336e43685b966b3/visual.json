@@ -469,7 +469,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales Trend V.s Order Volume'"
+                  "Value": "'Sales Trend vs Order Volume'"
                 }
               }
             },
