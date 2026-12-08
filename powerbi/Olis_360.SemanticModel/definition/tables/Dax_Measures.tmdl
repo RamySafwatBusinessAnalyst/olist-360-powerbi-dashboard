@@ -343,15 +343,15 @@ table Dax_Measures
 			    SWITCH(
 			        TRUE(),
 			
-			        /* لو أنت واقف على مستوى Month */
+			        /* At Month level: compare with the previous month */
 			        ISINSCOPE( Calendar[YearMonth] ),
 			            CALCULATE( [Total Revenue], DATEADD( Calendar[Date], -1, MONTH ) ),
 			
-			        /* لو أنت واقف على مستوى Quarter */
+			        /* At Quarter level: compare with the previous quarter */
 			        ISINSCOPE( 'Calendar'[Quarter] ),
 			            CALCULATE( [Total Revenue], DATEADD( Calendar[Date], -1, QUARTER ) ),
 			
-			        /* لو أنت واقف على مستوى Year */
+			        /* At Year level: compare with the previous year */
 			        ISINSCOPE( Calendar[Year] ),
 			            CALCULATE( [Total Revenue], DATEADD( Calendar[Date], -1, YEAR ) ),
 			
