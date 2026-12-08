@@ -1,6 +1,6 @@
 # Data
 
-The dataset files are **not stored in this repository**. They are licensed by Olist under CC BY-NC-SA 4.0 (see [DATA_LICENSE.md](../DATA_LICENSE.md)).
+The dataset files are **not stored in this repository**. They are licensed by Olist under CC BY-NC-SA 4.0 (see [DATA_NOTICE.md](../DATA_NOTICE.md)).
 
 ## How to get the data
 

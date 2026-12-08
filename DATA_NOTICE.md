@@ -1,4 +1,4 @@
-# Data License & Attribution
+# Data Notice: License & Attribution
 
 This repository contains two kinds of material, under two different licenses.
 
