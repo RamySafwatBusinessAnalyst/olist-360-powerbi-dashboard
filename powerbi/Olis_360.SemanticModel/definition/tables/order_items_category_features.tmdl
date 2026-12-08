@@ -1,0 +1,172 @@
+table order_items_category_features
+	lineageTag: c75c5eec-5927-4096-9ff5-87995417c07e
+
+	column order_id
+		dataType: string
+		lineageTag: 7f5483e1-bd69-4f4d-a525-d927d264cb2a
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: string
+		lineageTag: 90f03cc8-31f4-4794-923d-60edbca7a813
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: cf495bc2-8f38-47d8-834e-21ed3ed9fd34
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: f7d70a69-1f52-41e4-b535-02cf907daa24
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		isHidden
+		formatString: mm/dd/yyyy
+		lineageTag: 8f3fa24d-8c86-4a7f-afe3-54f085be28e3
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		variation Variation
+			isDefault
+			relationship: ac44078a-acc3-475e-b457-1a25a5feb788
+			defaultHierarchy: LocalDateTable_c836d7df-9533-455d-ae43-513900a9c903.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column price
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: bf790022-2d37-4dcd-ad49-437b3e9357ad
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_value
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 5b2753e5-e45c-4ecb-8a33-83491993746d
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_price_non_positive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 250af977-a7bc-47e5-a62c-4dfda7d7a040
+		summarizeBy: none
+		sourceColumn: dq_price_non_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_freight_negative
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 61e3c1dd-495a-4cda-a2a3-e1eac09af61f
+		summarizeBy: none
+		sourceColumn: dq_freight_negative
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_total_value
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 17677049-485c-4c54-a87d-bab786b3854c
+		summarizeBy: sum
+		sourceColumn: item_total_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: 8718edc9-49ad-4a6e-a870-ccabb6c54167
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a587fdb-38dd-4761-a02f-08b7178772fe
+		summarizeBy: average
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = User
+
+	column product_length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b021eea-ab40-4188-81ab-a6a55a34ae6a
+		summarizeBy: average
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = User
+
+	column product_height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 551d8eb0-8efb-4452-a829-f6be389ec37c
+		summarizeBy: average
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = User
+
+	column product_width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 98858a31-da1c-43c9-8b93-45127469200b
+		summarizeBy: average
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = User
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: 66fdc1ed-43b7-4f0b-a6e1-b82b3dc19094
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	partition order_items_category_features = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "Data_Processed\Python_Output\2. Output _EDA\Feature_metrics(Python_output)\order_items_category_features.xls"),[Delimiter=","]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Changed Type", "Column1", Splitter.SplitTextByDelimiter("#(tab)", QuoteStyle.Csv), {"Column1.1", "Column1.2", "Column1.3", "Column1.4", "Column1.5", "Column1.6", "Column1.7", "Column1.8", "Column1.9", "Column1.10", "Column1.11", "Column1.12", "Column1.13", "Column1.14", "Column1.15", "Column1.16"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Column1.1", type text}, {"Column1.2", type text}, {"Column1.3", type text}, {"Column1.4", type text}, {"Column1.5", type text}, {"Column1.6", type text}, {"Column1.7", type text}, {"Column1.8", type text}, {"Column1.9", type text}, {"Column1.10", type text}, {"Column1.11", type text}, {"Column1.12", type text}, {"Column1.13", type text}, {"Column1.14", type text}, {"Column1.15", type text}, {"Column1.16", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type1", [PromoteAllScalars=true]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"shipping_limit_date", type text}, {"price", type number}, {"freight_value", type number}, {"dq_price_non_positive", type logical}, {"dq_freight_negative", type logical}, {"item_total_value", type number}, {"product_category_name", type text}, {"product_weight_g", Int64.Type}, {"product_length_cm", Int64.Type}, {"product_height_cm", Int64.Type}, {"product_width_cm", Int64.Type}, {"product_category_name_english", type text}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_ResultType = Table
+

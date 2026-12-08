@@ -1,0 +1,527 @@
+table orders_features
+	lineageTag: cfff957e-f0c0-4f73-afb7-8b4d7035e7dd
+
+	column order_id
+		dataType: string
+		lineageTag: 0f5ee59f-78db-4e36-8c57-dc6861432012
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 6b428a91-ed1a-43c4-9929-7a1c3faedcb5
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 7f88f24a-6049-421b-8402-b548c1e9b6af
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 1d7b47df-e59b-4162-b341-a40c24a948a6
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: bc62b15d-bad5-4073-a7c3-81d6dd236de1
+			defaultHierarchy: LocalDateTable_f1a017b4-5b45-462c-aba8-ac2f46349f64.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 311f86fc-fc86-40f0-a70e-82793778f6d3
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: defc7401-a80f-498e-aa96-a0cef66cd233
+			defaultHierarchy: LocalDateTable_521c502d-b1bf-4cf2-accf-5e54b4b48962.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: f4df8c8d-2cbf-4dee-8a54-8e8810875e91
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 68fc294e-fdea-4e15-bfda-8c8a6887b1fa
+			defaultHierarchy: LocalDateTable_84dcedd8-f179-4b7c-89f2-6a990e59d191.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: eee773bf-de39-43ba-bf45-5e535103a138
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: e40462b2-4f7e-41e2-94de-d2f562a33390
+			defaultHierarchy: LocalDateTable_b4b3e1de-edc4-4dc0-9081-ed23d6796bb1.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 8a20ada8-9641-4b4b-8cac-8347183c9350
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 7cc98554-8750-409e-87a7-1efa13050ec0
+			defaultHierarchy: LocalDateTable_c6003803-9af6-431e-9cc7-78cb4497cc22.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column dq_delivered_missing_approved_at
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c45d4fb0-6fa4-4f95-a593-86c144f879b0
+		summarizeBy: none
+		sourceColumn: dq_delivered_missing_approved_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_delivered_missing_carrier_date
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1262aa65-0538-4b68-a1fe-562bf54d2f18
+		summarizeBy: none
+		sourceColumn: dq_delivered_missing_carrier_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_delivered_missing_customer_date
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a4c585a6-a1d4-476e-a5b0-adc3cc612ac8
+		summarizeBy: none
+		sourceColumn: dq_delivered_missing_customer_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_delivered_any_missing_critical_date
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5662bbf3-7b2b-4a25-ab75-28e5edccd6b3
+		summarizeBy: none
+		sourceColumn: dq_delivered_any_missing_critical_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_purchase_after_approval
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6b67e69a-46d7-4b01-83ca-30d598eaefd0
+		summarizeBy: none
+		sourceColumn: dq_purchase_after_approval
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_approval_after_carrier
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d9897c70-5c7d-4c19-b4a2-bbe6a8c5ebac
+		summarizeBy: none
+		sourceColumn: dq_approval_after_carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_carrier_after_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7e998596-102d-4ebe-8cb5-61cf47e22758
+		summarizeBy: none
+		sourceColumn: dq_carrier_after_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_purchase_after_customer_delivery
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4f24e932-8825-4630-9da1-9bdc0aeb9f9d
+		summarizeBy: none
+		sourceColumn: dq_purchase_after_customer_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_purchase_after_estimated_delivery
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 05b61e84-39ad-4e77-adb3-3720b34efea4
+		summarizeBy: none
+		sourceColumn: dq_purchase_after_estimated_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_items_total_price
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 6d97b7d8-6864-4295-bbab-a8e99f5328d0
+		summarizeBy: sum
+		sourceColumn: order_items_total_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_items_total_freight
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 994bfacb-6807-4f1a-b436-419ae2d80741
+		summarizeBy: sum
+		sourceColumn: order_items_total_freight
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_items_total_value
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 07620850-99b7-49b7-91e5-48bd5fc42546
+		summarizeBy: sum
+		sourceColumn: order_items_total_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column basket_size
+		dataType: int64
+		formatString: 0
+		lineageTag: d5fec4d6-4376-4e00-a179-7569f3f79fe7
+		summarizeBy: sum
+		sourceColumn: basket_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_products_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2488c93e-0d53-47cc-8dde-4d7abfae31a7
+		summarizeBy: sum
+		sourceColumn: unique_products_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_sellers_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 920e9116-d967-4dcc-a4a6-2de311237c52
+		summarizeBy: sum
+		sourceColumn: unique_sellers_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_revenue
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 27434d44-7515-4fb2-a9e0-3822a3e66443
+		summarizeBy: sum
+		sourceColumn: payment_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_rows_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a2551c-e907-4c9a-b772-984b909ddc78
+		summarizeBy: sum
+		sourceColumn: payment_rows_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: e99fc245-1e6a-45d4-8aa2-6babd5384a6a
+		summarizeBy: sum
+		sourceColumn: max_payment_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_types_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 968f104b-2e7f-4baa-a10f-9a3078511e77
+		summarizeBy: sum
+		sourceColumn: payment_types_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: f4fa917c-60ad-4134-81ed-db6af9e80c7f
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 48f90289-860c-4899-a5bd-b90137b9f14d
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 2c5a2354-5b65-41e4-b0af-b2c7158da0b1
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_geolocation_match
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 927bd628-cead-40b4-bec6-94ef21c993aa
+		summarizeBy: none
+		sourceColumn: has_geolocation_match
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 0c6a7be5-635a-4416-ba80-9e69b6022c72
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column purchase_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5993baf1-f718-4a08-8e4f-53a4b780c352
+		summarizeBy: none
+		sourceColumn: purchase_year
+
+		annotation SummarizationSetBy = User
+
+	column purchase_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 4895d012-a659-4dad-bd2a-93e4254aab87
+		summarizeBy: none
+		sourceColumn: purchase_month
+
+		annotation SummarizationSetBy = User
+
+	column purchase_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bbfdaef-301c-48e5-bc0b-655bed3c8c91
+		summarizeBy: none
+		sourceColumn: purchase_quarter
+
+		annotation SummarizationSetBy = User
+
+	column purchase_weekday
+		dataType: string
+		lineageTag: c9aedb3a-1b91-4878-9518-3b4a1b59438b
+		summarizeBy: none
+		sourceColumn: purchase_weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_year_month
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 22b5df37-29af-42dd-833c-d3fd1e7f6289
+		summarizeBy: none
+		sourceColumn: purchase_year_month
+
+		variation Variation
+			isDefault
+			relationship: 82f6e064-0bd5-4a27-8fb7-05fdbbc0101c
+			defaultHierarchy: LocalDateTable_4aa19375-2d58-4b94-88ad-0525f0e9a5d3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column item_based_revenue
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d7a246cb-5fda-4cb3-b22e-97e3e7b4885f
+		summarizeBy: sum
+		sourceColumn: item_based_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_vs_item_revenue_diff
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d705011a-f377-4838-8e16-80831b0001b1
+		summarizeBy: sum
+		sourceColumn: payment_vs_item_revenue_diff
+
+		annotation SummarizationSetBy = User
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dc474f7-ff3f-46eb-8df0-ac787b33abd5
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b8cbfd4-a005-4f8a-bc18-d97618ccf5e2
+		summarizeBy: sum
+		sourceColumn: estimated_delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 313f0514-d2f4-4bc2-98d6-029f2ce17ec6
+		summarizeBy: sum
+		sourceColumn: delivery_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late_delivery
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 55b6b063-ec54-4650-bd3d-66252393e02e
+		summarizeBy: none
+		sourceColumn: is_late_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 2a9029d3-b6f7-48de-bcaf-d46f6e047d07
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation Variation
+			isDefault
+			relationship: ebd080de-8000-42f7-8088-95faf27e8d74
+			defaultHierarchy: LocalDateTable_b3019bd7-09dd-41f0-a172-bd48ca0906bc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column is_repeat_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6b3fd09b-c76c-4367-a296-e8918211d625
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseDate = ```
+			DATE ( YEAR ( orders_features[order_purchase_timestamp] ),
+			                      MONTH ( orders_features[order_purchase_timestamp] ),
+			                      DAY ( orders_features[order_purchase_timestamp] ) )
+			
+			```
+		formatString: dd/mm/yyyy
+		lineageTag: d78b266e-180d-4490-8459-ab5fe94785fc
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: b04fd2ad-c46f-4072-b202-e2aabcd7532b
+			defaultHierarchy: LocalDateTable_1271ffd8-c208-47a8-bf11-aa35a7e31b21.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Delay Bucket' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    orders_features[delivery_delay_days] <= 0, "On Time",
+			    orders_features[delivery_delay_days] <= 1, "1 Day",
+			    orders_features[delivery_delay_days] <= 3, "2-3 Days",
+			    "3+ Days"
+			)
+			
+			```
+		lineageTag: bd71d03a-d5fa-4a43-8355-14d5616ba9a1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition orders_features = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "Data_Processed\Python_Output\2. Output _EDA\Feature_metrics(Python_output)\orders_features.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_approved_at", type datetime}, {"order_delivered_carrier_date", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}, {"dq_delivered_missing_approved_at", type logical}, {"dq_delivered_missing_carrier_date", type logical}, {"dq_delivered_missing_customer_date", type logical}, {"dq_delivered_any_missing_critical_date", type logical}, {"dq_purchase_after_approval", type logical}, {"dq_approval_after_carrier", type logical}, {"dq_carrier_after_customer", type logical}, {"dq_purchase_after_customer_delivery", type logical}, {"dq_purchase_after_estimated_delivery", type logical}, {"order_items_total_price", type number}, {"order_items_total_freight", type number}, {"order_items_total_value", type number}, {"basket_size", Int64.Type}, {"unique_products_count", Int64.Type}, {"unique_sellers_count", Int64.Type}, {"payment_revenue", type number}, {"payment_rows_count", Int64.Type}, {"max_payment_installments", Int64.Type}, {"payment_types_count", Int64.Type}, {"customer_unique_id", type text}, {"customer_city", type text}, {"customer_state", type text}, {"has_geolocation_match", type logical}, {"purchase_date", type date}, {"purchase_year", Int64.Type}, {"purchase_month", Int64.Type}, {"purchase_quarter", Int64.Type}, {"purchase_weekday", type text}, {"purchase_year_month", type date}, {"item_based_revenue", type number}, {"payment_vs_item_revenue_diff", type number}, {"delivery_days", Int64.Type}, {"estimated_delivery_days", Int64.Type}, {"delivery_delay_days", Int64.Type}, {"is_late_delivery", type logical}, {"cohort_month", type date}, {"is_repeat_customer", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

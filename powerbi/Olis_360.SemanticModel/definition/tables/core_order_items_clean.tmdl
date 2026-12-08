@@ -1,0 +1,105 @@
+table core_order_items_clean
+	lineageTag: 26fb263f-150d-4ed4-bb60-f19423759340
+
+	column order_id
+		dataType: string
+		lineageTag: 61abd488-91e5-43da-80eb-bfcd130c1891
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: string
+		lineageTag: ad0c7948-7dcf-448e-b4d9-46c1d8e064c1
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 5db67469-2694-4db2-865a-dc90bb8ec124
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: d8e7523b-e1d9-4cb0-826a-d94aa3a50000
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: dbd9a1e1-dfff-4720-b90d-a0b406e4cdf5
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		variation Variation
+			isDefault
+			relationship: f2bd8bc1-31af-471a-bc35-6ef186583336
+			defaultHierarchy: LocalDateTable_5ce30d94-b29f-407e-bd79-72fcd5fa12aa.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column price
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 97ab9112-10b4-4362-8dc1-d758f3a3cfc1
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_value
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7d0d9978-6328-41a8-babc-156be061c2c1
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_price_non_positive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e2cf0ac-e4a0-4539-8c7a-ba0d50139444
+		summarizeBy: none
+		sourceColumn: dq_price_non_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_freight_negative
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4f002c29-30d9-41ea-a7b2-302289384e3c
+		summarizeBy: none
+		sourceColumn: dq_freight_negative
+
+		annotation SummarizationSetBy = Automatic
+
+	partition core_order_items_clean = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\core_order_items_clean.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"shipping_limit_date", type datetime}, {"price", type number}, {"freight_value", type number}, {"dq_price_non_positive", type logical}, {"dq_freight_negative", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

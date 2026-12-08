@@ -1,0 +1,79 @@
+table results_table_5
+	lineageTag: 79ddfcda-c9c5-46cb-9da7-f1452b9414e6
+
+	column test
+		dataType: string
+		lineageTag: 2401b9fa-fba6-46cd-84fb-96f8006a631b
+		summarizeBy: none
+		sourceColumn: test
+
+		annotation SummarizationSetBy = Automatic
+
+	column hypothesis
+		dataType: string
+		lineageTag: 96eebdde-9648-4028-afcd-c9ee49033e91
+		summarizeBy: none
+		sourceColumn: hypothesis
+
+		annotation SummarizationSetBy = Automatic
+
+	column statistic
+		dataType: double
+		lineageTag: cf89fa95-5540-4df7-bbe4-0948602cd0d3
+		summarizeBy: none
+		sourceColumn: statistic
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_value
+		dataType: int64
+		lineageTag: 52b1b28b-a472-4ca5-bc35-b3a530dec472
+		summarizeBy: none
+		sourceColumn: p_value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column alpha
+		dataType: double
+		lineageTag: 116563cb-955d-4432-8dfd-d26a06205b06
+		summarizeBy: none
+		sourceColumn: alpha
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column effect_size_epsilon_sq
+		dataType: double
+		lineageTag: cb478765-f9f9-4f8b-9e23-d41acd4c7f3a
+		summarizeBy: none
+		sourceColumn: effect_size_epsilon_sq
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column effect_magnitude
+		dataType: string
+		lineageTag: c655871e-3e05-4b4b-8a0b-feab5204b7d5
+		summarizeBy: none
+		sourceColumn: effect_magnitude
+
+		annotation SummarizationSetBy = Automatic
+
+	partition results_table_5 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "Data_Processed\Python_Output\2. Output _EDA\Results_Validation(python_output)\results_table_5.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"test", type text}, {"hypothesis", type text}, {"statistic", type number}, {"p_value", Int64.Type}, {"alpha", type number}, {"effect_size_epsilon_sq", type number}, {"effect_magnitude", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,2 +1,15 @@
+# Raw Olist CSV files (download from Kaggle; not redistributed in this repo)
+data/raw/
+
+# Power BI local files (user settings and cached data)
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+~$*
