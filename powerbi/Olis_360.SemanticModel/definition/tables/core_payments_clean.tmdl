@@ -1,0 +1,76 @@
+table core_payments_clean
+	lineageTag: 0bdd9a0d-84ee-471e-b23c-c1668cd08776
+
+	column order_id
+		dataType: string
+		lineageTag: 08b079b0-1cd3-4607-8f45-7b71ad2109c7
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_sequential
+		dataType: int64
+		formatString: 0
+		lineageTag: f7ffaa17-4ca8-4dc4-8a69-de1bab09a7f7
+		summarizeBy: sum
+		sourceColumn: payment_sequential
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 9e624269-0716-425f-af0c-5358a2f484b3
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: c234b9b5-09da-4f74-921b-dffa13e8e391
+		summarizeBy: sum
+		sourceColumn: payment_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_value
+		dataType: double
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
+		lineageTag: b090184b-6256-4799-9688-3c2f9c8b613f
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_payment_value_non_positive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c851ce7b-bda2-449b-900a-9db6b2600288
+		summarizeBy: none
+		sourceColumn: dq_payment_value_non_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_payment_installments_non_positive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b2a684b4-aad2-48c6-9172-7d7178eb77d9
+		summarizeBy: none
+		sourceColumn: dq_payment_installments_non_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition core_payments_clean = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\core_payments_clean.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"payment_sequential", Int64.Type}, {"payment_type", type text}, {"payment_installments", Int64.Type}, {"payment_value", type number}, {"dq_payment_value_non_positive", type logical}, {"dq_payment_installments_non_positive", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

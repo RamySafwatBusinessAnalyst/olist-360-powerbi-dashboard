@@ -1,0 +1,210 @@
+table core_orders_clean
+	lineageTag: ab1f3226-2bdf-41ca-86e1-8b4ea0339692
+
+	column order_id
+		dataType: string
+		lineageTag: 9c45a207-4efa-4423-82fa-590de8d660ce
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 22f38f04-3616-40ba-ad5a-c70f305f18b9
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 0d156a3c-8560-4289-969a-d190ba6e800d
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: c4c194ce-b5b2-460f-b06a-822af6766563
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: c4b1a71b-de1e-49f5-9710-55e215665c62
+			defaultHierarchy: LocalDateTable_902f3239-37be-4bb4-b901-a8f99d58072c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: 24176d5a-01f8-4c0a-930d-7c8b2bec2cc0
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: bdede6e0-2cf1-4edb-9579-3ef2038f0201
+			defaultHierarchy: LocalDateTable_4f1a53ae-f871-446b-a070-abf8b2219f9a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: fbc97933-073d-4b3a-8803-96d2fe31649a
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: c27b579b-bba7-4f3e-ae62-78953a6e2b80
+			defaultHierarchy: LocalDateTable_16774a8c-2ed9-4850-a226-af713a2fbd77.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: 013fd3c2-788c-4f0e-86e8-90d5e2828ee7
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: f4b6cf27-ba77-4eca-be16-25b6dfedbcc8
+			defaultHierarchy: LocalDateTable_6402691a-f3d3-45c2-91a1-3007ae30f75a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: 7dca4833-ea7b-4f28-bf3f-ef0f81650f94
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: ad9da18d-647e-4605-b235-33ba6eb27853
+			defaultHierarchy: LocalDateTable_bbb79e30-8630-4c2e-82a7-5ffe93a24476.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column dq_delivered_missing_approved_at
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ac2e7ebb-4b03-4a0e-b37e-1f1d102c4a26
+		summarizeBy: none
+		sourceColumn: dq_delivered_missing_approved_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_delivered_missing_carrier_date
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f5ab2bd6-449d-4310-aca3-6d0aac052bc9
+		summarizeBy: none
+		sourceColumn: dq_delivered_missing_carrier_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_delivered_missing_customer_date
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ca281e15-778d-4ae5-8eae-8e6173a9958c
+		summarizeBy: none
+		sourceColumn: dq_delivered_missing_customer_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_delivered_any_missing_critical_date
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9bc8eb52-2d4a-494a-a735-32f62f303d74
+		summarizeBy: none
+		sourceColumn: dq_delivered_any_missing_critical_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_purchase_after_approval
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e556698b-29eb-45af-aa37-1096004dbed1
+		summarizeBy: none
+		sourceColumn: dq_purchase_after_approval
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_approval_after_carrier
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c80b35c4-0fed-4f4b-abfb-d2eb4579f9e7
+		summarizeBy: none
+		sourceColumn: dq_approval_after_carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_carrier_after_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c9f8b34b-ec84-4a6c-b0a6-b9f22dbf98fc
+		summarizeBy: none
+		sourceColumn: dq_carrier_after_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_purchase_after_customer_delivery
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1ff292da-995c-4b71-93a8-8765eb3f8aed
+		summarizeBy: none
+		sourceColumn: dq_purchase_after_customer_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_purchase_after_estimated_delivery
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 127c09b0-2c2b-496a-9c15-37233761bf52
+		summarizeBy: none
+		sourceColumn: dq_purchase_after_estimated_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	partition core_orders_clean = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\core_orders_clean.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type date}, {"order_approved_at", type date}, {"order_delivered_carrier_date", type date}, {"order_delivered_customer_date", type date}, {"order_estimated_delivery_date", type date}, {"dq_delivered_missing_approved_at", type logical}, {"dq_delivered_missing_carrier_date", type logical}, {"dq_delivered_missing_customer_date", type logical}, {"dq_delivered_any_missing_critical_date", type logical}, {"dq_purchase_after_approval", type logical}, {"dq_approval_after_carrier", type logical}, {"dq_carrier_after_customer", type logical}, {"dq_purchase_after_customer_delivery", type logical}, {"dq_purchase_after_estimated_delivery", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

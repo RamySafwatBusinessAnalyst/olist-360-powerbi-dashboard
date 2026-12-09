@@ -1,0 +1,86 @@
+table cohort_retention
+	lineageTag: 22cd63c5-b0af-4448-95ef-6392e8a5213c
+
+	column cohort_period
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 28379467-655c-4fd0-95f3-ad5d99b5554a
+		summarizeBy: none
+		sourceColumn: cohort_period
+
+		variation Variation
+			isDefault
+			relationship: 48e60304-b5bb-4d8b-8568-7931780d9357
+			defaultHierarchy: LocalDateTable_eace87ce-e38f-4a56-bac8-afe4d414eac0.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column cohort_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 26a0ce74-4e55-4b4f-a42c-0dfcd2e3ff50
+		summarizeBy: sum
+		sourceColumn: cohort_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: a346401d-4cbf-47c4-b148-8d07464b6bad
+		summarizeBy: sum
+		sourceColumn: active_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column cohort_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 196a32e5-2b66-45ac-91b1-ab055b26d6b7
+		summarizeBy: sum
+		sourceColumn: cohort_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9d068f3c-df9a-4079-a97e-0013bc65a0ab
+		summarizeBy: sum
+		sourceColumn: retention_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cohort_Date =
+			
+			DATEVALUE(cohort_retention[cohort_period])
+		formatString: mm/dd/yy
+		lineageTag: e28b020c-9d24-4e8e-9317-202f33a15d16
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition cohort_retention = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "Data_Processed\Python_Output\2. Output _EDA\Feature_metrics(Python_output)\cohort_retention.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"cohort_period", type datetime}, {"cohort_index", Int64.Type}, {"active_customers", Int64.Type}, {"cohort_size", Int64.Type}, {"retention_rate", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

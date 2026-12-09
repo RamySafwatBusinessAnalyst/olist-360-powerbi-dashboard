@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "bcca7c195b7183a43a10",
+  "displayName": "Cohort Retention",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "ad571c071ab32b06634d",
+      "target": "066864a6f33da7b24fdf",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ad571c071ab32b06634d",
+      "target": "9cd13b93c1dcb1fc31b4",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+table strong_basket_rules
+	lineageTag: e17049e3-8c46-45bc-8457-2370a2fe3cf7
+
+	column category_A
+		dataType: string
+		lineageTag: ef9b9f2c-dc8d-4380-a90c-4a3e77730fb6
+		summarizeBy: none
+		sourceColumn: category_A
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_B
+		dataType: string
+		lineageTag: 3bfee7e7-26e2-43d7-8de8-560be9e55b63
+		summarizeBy: none
+		sourceColumn: category_B
+
+		annotation SummarizationSetBy = Automatic
+
+	column pair_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 46a58dc1-2421-4e1c-8378-3b90e1e43748
+		summarizeBy: none
+		sourceColumn: pair_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column support
+		dataType: double
+		lineageTag: 87ba4707-bb07-42e9-9d0f-b9abaa1aaed7
+		summarizeBy: none
+		sourceColumn: support
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column count_A
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d303acc-44af-4fff-905a-de32f876e675
+		summarizeBy: none
+		sourceColumn: count_A
+
+		annotation SummarizationSetBy = Automatic
+
+	column count_B
+		dataType: int64
+		formatString: 0
+		lineageTag: fbb242d2-adcc-40dc-a244-f67c934f21e2
+		summarizeBy: none
+		sourceColumn: count_B
+
+		annotation SummarizationSetBy = Automatic
+
+	column confidence_A_to_B
+		dataType: double
+		lineageTag: 28ec55a8-41b7-40a0-a88b-ca526956bbc1
+		summarizeBy: none
+		sourceColumn: confidence_A_to_B
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column confidence_B_to_A
+		dataType: double
+		lineageTag: 00577ab9-daed-4245-9cbc-48bd0e899a7e
+		summarizeBy: none
+		sourceColumn: confidence_B_to_A
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lift
+		dataType: double
+		lineageTag: 1f089d0b-e0ea-46e2-ba6b-936ebbc3c34f
+		summarizeBy: none
+		sourceColumn: lift
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition strong_basket_rules = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "Data_Processed\Python_Output\2. Output _EDA\Feature_metrics(Python_output)\strong_basket_rules.xls"),[Delimiter=","]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"category_A", type text}, {"category_B", type text}, {"pair_count", Int64.Type}, {"support", type number}, {"count_A", Int64.Type}, {"count_B", Int64.Type}, {"confidence_A_to_B", type number}, {"confidence_B_to_A", type number}, {"lift", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
