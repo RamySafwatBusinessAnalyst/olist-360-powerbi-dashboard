@@ -25,6 +25,20 @@ VALUES (@run_id, @stage, @notes);
    - Create index only if missing
 */
 
+-- core_orders.order_id (parent key: needed so the orphan check below is fast;
+-- the primary key is only added later in step 15)
+SET @idx := (
+  SELECT COUNT(*) FROM information_schema.statistics
+  WHERE table_schema='olist360'
+    AND table_name='core_orders'
+    AND index_name='idx_orders_order_id'
+);
+SET @sql := IF(@idx=0,
+  'CREATE INDEX idx_orders_order_id ON core_orders(order_id);',
+  'SELECT ''idx_orders_order_id already exists'';'
+);
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
 -- core_orders.customer_id
 SET @idx := (
   SELECT COUNT(*) FROM information_schema.statistics
@@ -104,7 +118,7 @@ SET @sql := IF(@idx=0,
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
 -- ------------------------------------------------------------
--- 2) Orphan Checks (BINARY-safe, fast)
+-- 2) Orphan Checks (plain = comparison so the indexes above are used)
 -- ------------------------------------------------------------
 
 CREATE TABLE IF NOT EXISTS results_orphan_checks (
@@ -128,7 +142,7 @@ FROM core_payments p
 WHERE p.order_id IS NOT NULL
   AND NOT EXISTS (
     SELECT 1 FROM core_orders o
-    WHERE BINARY o.order_id = BINARY p.order_id
+    WHERE o.order_id = p.order_id
   );
 
 -- ------------------------------------------------------------
