@@ -1,5 +1,5 @@
 /* ============================================================================
-   Olist 360 - Load raw CSV files into MySQL
+   Olist 360 - Step 01: Create the raw_ tables and load the CSV files
    Database: olist360
 
    Before running:
@@ -7,10 +7,15 @@
       https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
    2) Put the 9 CSV files in data/raw/ inside this repository.
    3) Run this script from the repository root with local-infile enabled:
-        mysql --local-infile=1 -u <user> -p < "sql/4. importing data.sql"
+        mysql --local-infile=1 -u <user> -p < sql/01_create_and_load_raw_tables.sql
       (In MySQL Workbench, relative paths depend on the working folder.
        If a file is not found, replace data/raw/ with the full path to
        your data/raw folder.)
+   Notes:
+   - ESCAPED BY '' : the CSV files use "" for quotes, not backslashes.
+     Without it, a backslash inside a review comment breaks the row
+     (1-2 reviews were lost before this fix; now all 99,224 load).
+   - Empty numeric cells in products are loaded as NULL, not 0.
    ============================================================================ */
 
 CREATE DATABASE IF NOT EXISTS olist360
@@ -125,6 +130,7 @@ INTO TABLE raw_customers
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;
 
@@ -135,6 +141,7 @@ INTO TABLE raw_geolocation
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;
 
@@ -145,6 +152,7 @@ INTO TABLE raw_order_items
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;
 
@@ -155,6 +163,7 @@ INTO TABLE raw_order_payments
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;
 
@@ -165,6 +174,7 @@ INTO TABLE raw_order_reviews
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;
 
@@ -175,6 +185,7 @@ INTO TABLE raw_orders
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;
 
@@ -185,8 +196,20 @@ INTO TABLE raw_products
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
-IGNORE 1 LINES;
+IGNORE 1 LINES
+(product_id, product_category_name,
+ @name_len, @desc_len, @photos, @weight, @length, @height, @width)
+SET
+  -- empty cells stay missing (NULL) instead of silently becoming 0
+  product_name_lenght        = NULLIF(@name_len, ''),
+  product_description_lenght = NULLIF(@desc_len, ''),
+  product_photos_qty         = NULLIF(@photos, ''),
+  product_weight_g           = NULLIF(@weight, ''),
+  product_length_cm          = NULLIF(@length, ''),
+  product_height_cm          = NULLIF(@height, ''),
+  product_width_cm           = NULLIF(@width, '');
 
 
 -- 8) sellers -> raw_sellers
@@ -195,6 +218,7 @@ INTO TABLE raw_sellers
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;
 
@@ -205,5 +229,6 @@ INTO TABLE raw_category_translation
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
+ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;

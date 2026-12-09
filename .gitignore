@@ -13,3 +13,12 @@ __pycache__/
 .DS_Store
 Thumbs.db
 ~$*
+
+# Notebook inputs and outputs (rebuilt from the data; not committed)
+notebooks/*.csv
+notebooks/clean_exports/
+notebooks/powerbi_exports/
+
+# Python virtual environments
+.venv/
+venv/

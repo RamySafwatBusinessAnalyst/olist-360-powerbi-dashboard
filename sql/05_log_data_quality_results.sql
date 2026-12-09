@@ -1,8 +1,9 @@
-/* ============================================================================/* ========================================================================= 360 - Step 3: Data Quality Logging (Store results in MySQL)
+/* ============================================================================
+   Olist 360 - Step 05: Data Quality Logging (store results in MySQL)
    Database: olist360
 
    What this script does:
-   1) Creates DQ logging tables (dq_runs, dq_results) if not exist
+   1) Creates DQ logging tables (results_dq_runs, results_dq_results) if not exist
    2) Generates a unique run_id for this execution
    3) Stores:
       - Row counts for all raw tables
@@ -14,7 +15,7 @@
       - Heavy full-row duplicates for big tables are OPTIONAL (commented)
 
    How to use:
-   - Run this script AFTER Step 2 (after loading all 9 tables)
+   - Run this script AFTER 01_create_and_load_raw_tables.sql (all 9 raw tables loaded)
    - Re-run after cleaning to compare runs (each run has its own run_id)
 
    ============================================================================ */
@@ -30,14 +31,14 @@ SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 -- 1) Create logging tables (run registry + results)
 -- ============================================================
 
-CREATE TABLE IF NOT EXISTS dq_runs (
+CREATE TABLE IF NOT EXISTS results_dq_runs (
   run_id      VARCHAR(40) PRIMARY KEY,
   run_stage   VARCHAR(100) NOT NULL,        -- e.g., 'raw_load', 'post_clean'
   notes       VARCHAR(255) NULL,
   started_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS dq_results (
+CREATE TABLE IF NOT EXISTS results_dq_results (
   id          BIGINT AUTO_INCREMENT PRIMARY KEY,
   run_id      VARCHAR(40) NOT NULL,
   check_group VARCHAR(50) NOT NULL,         -- e.g., 'row_count','missing','dup_unique','dup_composite','dup_fullrow'
@@ -47,7 +48,7 @@ CREATE TABLE IF NOT EXISTS dq_results (
   created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_run (run_id),
   INDEX idx_run_table (run_id, table_name),
-  CONSTRAINT fk_dq_run FOREIGN KEY (run_id) REFERENCES dq_runs(run_id)
+  CONSTRAINT fk_dq_run FOREIGN KEY (run_id) REFERENCES results_dq_runs(run_id)
 );
 
 -- ============================================================
@@ -63,14 +64,14 @@ SET @run_id =
 SET @run_stage = 'raw_load';   -- change later to 'post_clean', 'post_fix', etc.
 SET @run_notes = 'Step 3 DQ checks after loading raw tables';
 
-INSERT INTO dq_runs (run_id, run_stage, notes)
+INSERT INTO results_dq_runs (run_id, run_stage, notes)
 VALUES (@run_id, @run_stage, @run_notes);
 
 -- ============================================================
 -- 3) Store Row Counts (Import confirmation)
 -- ============================================================
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'row_count', 'raw_orders', 'row_count', COUNT(*) FROM raw_orders
 UNION ALL SELECT @run_id, 'row_count', 'raw_customers', 'row_count', COUNT(*) FROM raw_customers
 UNION ALL SELECT @run_id, 'row_count', 'raw_order_items', 'row_count', COUNT(*) FROM raw_order_items
@@ -86,185 +87,185 @@ UNION ALL SELECT @run_id, 'row_count', 'raw_category_translation', 'row_count', 
 -- ============================================================
 
 /* ---- raw_orders ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_orders', 'missing_order_id',
        SUM(order_id IS NULL OR order_id = '')
 FROM raw_orders;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_orders', 'missing_customer_id',
        SUM(customer_id IS NULL OR customer_id = '')
 FROM raw_orders;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_orders', 'missing_order_status',
        SUM(order_status IS NULL OR order_status = '')
 FROM raw_orders;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_orders', 'missing_purchase_ts',
        SUM(order_purchase_timestamp IS NULL OR order_purchase_timestamp = '')
 FROM raw_orders;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_orders', 'missing_estimated_delivery_ts',
        SUM(order_estimated_delivery_date IS NULL OR order_estimated_delivery_date = '')
 FROM raw_orders;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_orders', 'missing_delivered_customer_ts',
        SUM(order_delivered_customer_date IS NULL OR order_delivered_customer_date = '')
 FROM raw_orders;
 
 /* ---- raw_customers (numeric zip prefix) ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_customers', 'missing_customer_id',
        SUM(customer_id IS NULL OR customer_id = '')
 FROM raw_customers;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_customers', 'missing_customer_unique_id',
        SUM(customer_unique_id IS NULL OR customer_unique_id = '')
 FROM raw_customers;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_customers', 'missing_customer_city',
        SUM(customer_city IS NULL OR customer_city = '')
 FROM raw_customers;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_customers', 'missing_customer_state',
        SUM(customer_state IS NULL OR customer_state = '')
 FROM raw_customers;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_customers', 'missing_customer_zip_prefix',
        SUM(customer_zip_code_prefix IS NULL)
 FROM raw_customers;
 
 /* ---- raw_order_items (numeric: order_item_id, price, freight_value) ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_items', 'missing_order_id',
        SUM(order_id IS NULL OR order_id = '')
 FROM raw_order_items;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_items', 'missing_product_id',
        SUM(product_id IS NULL OR product_id = '')
 FROM raw_order_items;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_items', 'missing_seller_id',
        SUM(seller_id IS NULL OR seller_id = '')
 FROM raw_order_items;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_items', 'missing_order_item_id',
        SUM(order_item_id IS NULL)
 FROM raw_order_items;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_items', 'missing_price',
        SUM(price IS NULL)
 FROM raw_order_items;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_items', 'missing_freight_value',
        SUM(freight_value IS NULL)
 FROM raw_order_items;
 
 /* ---- raw_order_payments (numeric: sequential, installments, value) ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_payments', 'missing_order_id',
        SUM(order_id IS NULL OR order_id = '')
 FROM raw_order_payments;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_payments', 'missing_payment_type',
        SUM(payment_type IS NULL OR payment_type = '')
 FROM raw_order_payments;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_payments', 'missing_payment_sequential',
        SUM(payment_sequential IS NULL)
 FROM raw_order_payments;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_payments', 'missing_payment_installments',
        SUM(payment_installments IS NULL)
 FROM raw_order_payments;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_payments', 'missing_payment_value',
        SUM(payment_value IS NULL)
 FROM raw_order_payments;
 
 /* ---- raw_order_reviews (numeric review_score) ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_reviews', 'missing_review_id',
        SUM(review_id IS NULL OR review_id = '')
 FROM raw_order_reviews;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_reviews', 'missing_order_id',
        SUM(order_id IS NULL OR order_id = '')
 FROM raw_order_reviews;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_order_reviews', 'missing_review_score',
        SUM(review_score IS NULL)
 FROM raw_order_reviews;
 
 /* ---- raw_products (numeric attributes) ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_products', 'missing_product_id',
        SUM(product_id IS NULL OR product_id = '')
 FROM raw_products;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_products', 'missing_product_category_name',
        SUM(product_category_name IS NULL OR product_category_name = '')
 FROM raw_products;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_products', 'missing_product_weight_g',
        SUM(product_weight_g IS NULL)
 FROM raw_products;
 
 /* ---- raw_sellers (numeric zip prefix) ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_sellers', 'missing_seller_id',
        SUM(seller_id IS NULL OR seller_id = '')
 FROM raw_sellers;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_sellers', 'missing_seller_zip_prefix',
        SUM(seller_zip_code_prefix IS NULL)
 FROM raw_sellers;
 
 /* ---- raw_geolocation (numeric lat/lng + zip prefix) ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_geolocation', 'missing_geo_zip_prefix',
        SUM(geolocation_zip_code_prefix IS NULL)
 FROM raw_geolocation;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_geolocation', 'missing_geo_lat',
        SUM(geolocation_lat IS NULL)
 FROM raw_geolocation;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_geolocation', 'missing_geo_lng',
        SUM(geolocation_lng IS NULL)
 FROM raw_geolocation;
 
 /* ---- raw_category_translation ---- */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_category_translation', 'missing_pt_category',
        SUM(product_category_name IS NULL OR product_category_name = '')
 FROM raw_category_translation;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'missing', 'raw_category_translation', 'missing_en_category',
        SUM(product_category_name_english IS NULL OR product_category_name_english = '')
 FROM raw_category_translation;
@@ -275,7 +276,7 @@ FROM raw_category_translation;
 -- ============================================================
 
 /* 5.1 Unique-key duplicates: raw_orders.order_id */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_unique', 'raw_orders', 'duplicate_order_id_groups',
        COUNT(*)
 FROM (
@@ -285,7 +286,7 @@ FROM (
   HAVING COUNT(*) > 1
 ) d;
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_unique', 'raw_orders', 'duplicate_order_id_extra_rows',
        COALESCE(SUM(cnt - 1), 0)
 FROM (
@@ -296,7 +297,7 @@ FROM (
 ) d;
 
 /* 5.2 Unique-key duplicates: raw_products.product_id */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_unique', 'raw_products', 'duplicate_product_id_groups',
        COUNT(*)
 FROM (
@@ -307,7 +308,7 @@ FROM (
 ) d;
 
 /* 5.3 Composite duplicates: raw_order_items(order_id, order_item_id) */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_composite', 'raw_order_items', 'duplicate_order_item_key_groups',
        COUNT(*)
 FROM (
@@ -318,7 +319,7 @@ FROM (
 ) d;
 
 /* 5.4 Composite duplicates: raw_order_payments(order_id, payment_sequential) */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_composite', 'raw_order_payments', 'duplicate_payment_key_groups',
        COUNT(*)
 FROM (
@@ -333,7 +334,7 @@ FROM (
 -- ============================================================
 
 /* Full-row duplicates: raw_customers */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_fullrow', 'raw_customers', 'duplicate_full_row_groups',
        COUNT(*)
 FROM (
@@ -348,7 +349,7 @@ FROM (
 ) d;
 
 /* Full-row duplicates: raw_orders */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_fullrow', 'raw_orders', 'duplicate_full_row_groups',
        COUNT(*)
 FROM (
@@ -367,7 +368,7 @@ FROM (
 ) d;
 
 /* Full-row duplicates: raw_order_payments */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_fullrow', 'raw_order_payments', 'duplicate_full_row_groups',
        COUNT(*)
 FROM (
@@ -382,7 +383,7 @@ FROM (
 ) d;
 
 /* Full-row duplicates: raw_products */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_fullrow', 'raw_products', 'duplicate_full_row_groups',
        COUNT(*)
 FROM (
@@ -401,7 +402,7 @@ FROM (
 ) d;
 
 /* Full-row duplicates: raw_sellers */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_fullrow', 'raw_sellers', 'duplicate_full_row_groups',
        COUNT(*)
 FROM (
@@ -414,7 +415,7 @@ FROM (
 ) d;
 
 /* Full-row duplicates: raw_category_translation */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_fullrow', 'raw_category_translation', 'duplicate_full_row_groups',
        COUNT(*)
 FROM (
@@ -431,7 +432,7 @@ FROM (
 -- ============================================================
 
 /* Geolocation: zip prefix repeats are expected, so we store only informational metrics. */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'geo_info', 'raw_geolocation', 'zip_prefix_with_multiple_rows',
        COUNT(*)
 FROM (
@@ -442,7 +443,7 @@ FROM (
 ) d;
 
 /* Geolocation: city/state inconsistency per zip prefix (quality signal). */
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'geo_info', 'raw_geolocation', 'zip_prefix_city_state_inconsistency',
        COUNT(*)
 FROM (
@@ -461,7 +462,7 @@ OPTIONAL (HEAVY): Full-row duplicate groups for raw_geolocation
 CREATE INDEX idx_geo_full
 ON raw_geolocation(geolocation_zip_code_prefix, geolocation_lat, geolocation_lng, geolocation_city, geolocation_state);
 
-INSERT INTO dq_results (run_id, check_group, table_name, metric_name, metric_value)
+INSERT INTO results_dq_results (run_id, check_group, table_name, metric_name, metric_value)
 SELECT @run_id, 'dup_fullrow', 'raw_geolocation', 'duplicate_full_row_groups',
        COUNT(*)
 FROM (
@@ -481,10 +482,10 @@ FROM (
 -- ============================================================
 
 SELECT run_id, run_stage, notes, started_at
-FROM dq_runs
+FROM results_dq_runs
 WHERE run_id = (@run_id COLLATE utf8mb4_unicode_ci);
 
 SELECT check_group, table_name, metric_name, metric_value, created_at
-FROM dq_results
+FROM results_dq_results
 WHERE run_id = (@run_id COLLATE utf8mb4_unicode_ci)
 ORDER BY check_group, table_name, metric_name;

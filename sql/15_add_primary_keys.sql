@@ -17,12 +17,22 @@
 
    TABLES ALREADY HAVING PK (SKIPPED):
    -----------------------------------
-   - core_customers
-   - core_reviews
+   - core_reviews (surrogate key added in step 12)
    - results_* tables
    ============================================================ */
 
 USE olist360;
+
+-- ============================================================
+-- 0) core_customers
+-- ============================================================
+/*
+   core_customers:
+   - Each row represents ONE customer_id (one per order)
+   - customer_id is unique (checked in step 11)
+*/
+ALTER TABLE core_customers
+ADD PRIMARY KEY (customer_id);
 
 -- ============================================================
 -- 1) core_orders
@@ -98,8 +108,8 @@ ADD PRIMARY KEY (order_id, payment_sequential);
 -- ============================================================
 /*
    ref_geolocation:
-   - as there is no column inthis tabels to make as PK, 
-   - we will add  Surrogate Primary Key لـ ref_geolocation
+   - No column in this table is unique (zip codes repeat),
+   - so we add a surrogate primary key to ref_geolocation
 */
 ALTER TABLE ref_geolocation
 ADD COLUMN geolocation_row_id BIGINT NOT NULL AUTO_INCREMENT,

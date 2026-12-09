@@ -5,7 +5,7 @@
      - Error 1253 (Collation not valid for character set 'utf8')
    Approach:
      - Use BINARY comparisons in joins against INFORMATION_SCHEMA
-       to avoid collation/charset conflicts entirely. [4](https://www.kaggle.com/datasets/yashrajbargal/brazilian-e-commerce-customers-dataset-by-olist)[2](https://www.youtube.com/watch?v=Ce5lW5hcjxk)
+       to avoid collation/charset conflicts entirely.
 
    Schema: olist360
    Logging tables (your schema):
@@ -72,7 +72,7 @@ INSERT INTO tmp_fk_plan (child_table, child_col, parent_table, parent_col) VALUE
 
 -- ------------------------------------------------------------
 -- 4) Validate plan -> tmp_fk_validation
---    KEY FIX: Use BINARY comparisons instead of COLLATE. [4](https://www.kaggle.com/datasets/yashrajbargal/brazilian-e-commerce-customers-dataset-by-olist)[2](https://www.youtube.com/watch?v=Ce5lW5hcjxk)
+--    KEY FIX: Use BINARY comparisons instead of COLLATE.
 -- ------------------------------------------------------------
 DROP TEMPORARY TABLE IF EXISTS tmp_fk_validation;
 
