@@ -1,78 +1,65 @@
-# Olist 360: Sales, Retention, Delivery & Customer Intelligence Dashboard
+# Olist 360 – E-Commerce Sales, Delivery & Retention Analysis
 
-An end-to-end **Business Analyst / Business Intelligence project** built using **SQL, Python, and Power BI** on the **Olist Brazilian E-Commerce Public Dataset**.
+**An end-to-end Business Analyst project: MySQL → Python → Power BI** on ~100,000 real orders from Olist, a Brazilian e-commerce marketplace platform.
+It finds what drives revenue, why customers leave unhappy, and what to fix first – with numbers, statistical tests and a recommended action for each finding.
 
-This project was designed to provide a unified analytical view of marketplace performance across **sales trends, customer retention, delivery operations, product/category performance, customer satisfaction, and basket cross-sell opportunities**.
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+| 99,441 orders | 96,096 customers | R$ 15.9M revenue | 18 SQL scripts | 6 hypothesis tests | 8 dashboard pages |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+
+![Executive Overview dashboard](dashboards/screenshots/executive-overview.png)
+
+**Short on time?** Read the [2-page executive summary (PDF)](report/executive-summary.pdf).
 
 ---
 
-## Project Overview
+## Key Results
 
-Olist 360 is a business intelligence and customer analytics project created to help business users move from fragmented operational reporting to a more strategic understanding of:
-
-- what drives revenue
-- where operational gaps exist
-- which customers and categories create the most value
-- which business levers can improve long-term performance
-
-The project combines:
-
-- data cleaning and validation
-- analytical feature engineering
-- exploratory data analysis (EDA)
-- Power BI dashboard design
-
-into one decision-support framework.
+- **Late delivery is the biggest problem:** late orders score **2.27★ vs 4.21★**, a gap that holds after controlling for state, category, freight and basket size – and a late *first* order means **~21% fewer repeat buyers**.
+- **The business runs on new customers:** only **3.1%** of customers buy again; month-1 retention is **0.5%**.
+- **Revenue is concentrated:** SP, RJ and MG bring **63%** of revenue; the top 10 categories bring **62%** of item sales.
+- **Top recommendation:** cut late deliveries in the worst states (AL, MA, SE) – about **2,700 fewer late orders** and better reviews.
 
 ---
 
 ## Business Problem
 
-The business lacks a unified analytical view connecting:
+Olist's data was spread across orders, payments, reviews, products and customers, with no single view linking **sales, delivery, satisfaction and loyalty**.
+This project answers seven business questions:
 
-- sales performance
-- customer loyalty
-- delivery operations
-- customer satisfaction
-
-Without this integration, it becomes difficult to identify the true drivers of growth, detect operational bottlenecks, and understand retention behavior.
-
----
-
-## Project Objectives
-
-This project was built to answer the following business questions:
-
-1. How have revenue and order volume changed over time?
-2. Which geographies drive revenue growth?
-3. Which categories generate the highest revenue and which underperform?
+1. How have revenue and orders changed over time?
+2. Which states drive revenue?
+3. Which categories perform best and worst?
 4. How do delivery delays affect customer satisfaction?
-5. Which customer segments are the most valuable?
-6. How strong is customer retention over time?
-7. Which basket and cross-sell opportunities can increase value per order?
+5. Which customer segments are most valuable (RFM)?
+6. How strong is retention over time (cohorts)?
+7. Which cross-sell opportunities can raise order value?
 
 ---
 
-## Tools & Technologies
+## How It Works
 
-- **SQL (MySQL 8)** → 18 tested scripts: loading, data-quality checks, primary/foreign keys, relational model
-- **Python (pandas, SciPy, statsmodels)** → cleaning, feature engineering, EDA, hypothesis tests
-- **Power BI** → data model, DAX KPIs, 8 dashboard pages
-- **Jupyter Notebook** → documented, reproducible analysis (runs top to bottom)
+```mermaid
+flowchart LR
+    A["Kaggle<br/>9 CSV files"] --> B[("MySQL 8<br/>raw → core / ref tables<br/>quality checks, keys<br/>18 SQL scripts")]
+    B --> C["Python – notebook 01<br/>data quality<br/>(flags, not deletes)"]
+    C --> D["Python – notebook 02<br/>features, EDA,<br/>6 hypothesis tests"]
+    D --> E["Power BI<br/>data model, 45 DAX measures,<br/>8 dashboard pages"]
+    D --> F["Insights &<br/>recommendations"]
+    E --> F
+```
 
----
-
-## Analytical Scope
-
-The project covers the following analytical themes:
-
-- **Sales & Trends**
-- **Geography Performance**
-- **Category Performance**
-- **Delivery & Customer Satisfaction**
-- **Customer Segmentation (RFM)**
-- **Cohort Retention**
-- **Basket & Cross-Sell Analysis**
+| Step | What happens | Where |
+|---|---|---|
+| 1. SQL | Load the CSV files, check data quality, build clean tables with real dates, add primary and foreign keys | [`sql/`](sql/README.md) |
+| 2. Data quality | Check dates, missing values, duplicates, links between tables and business rules; flag problems | [`01_data_quality.ipynb`](notebooks/01_data_quality.ipynb) |
+| 3. Analysis | Order, customer, RFM, cohort and basket features; EDA; 6 hypothesis tests with effect sizes and robustness checks | [`02_feature_engineering_eda.ipynb`](notebooks/02_feature_engineering_eda.ipynb) |
+| 4. Dashboard | Data model, 45 DAX measures ([list](powerbi/measures.md)), 8 interactive pages | [`powerbi/`](powerbi/) |
+| 5. Report | 2-page executive summary and full write-up of findings | [`report/`](report/) |
 
 ---
 
@@ -85,7 +72,7 @@ Each insight follows the pattern **number → what it means → action**.
 | 1 | Jan–Aug 2018 revenue **+137%** vs 2017, orders **+135%**; monthly AOV stayed between **R$147–174**. Peak month: **Nov 2017** (R$1.19M). | Growth came from more orders, not bigger orders. | Plan capacity for Q4 peaks; use basket tactics (insight 6) to lift AOV. |
 | 2 | **SP = 37.5%** of revenue; top 3 states (SP, RJ, MG) = **62.6%**; top 10 = **87.4%**. | Revenue depends heavily on the South-East. | Protect service levels in SP/RJ/MG first; test growth in the next 5 states. |
 | 3 | Top 10 categories = **62.4%** of item sales; top 3 (health & beauty, watches & gifts, bed/bath/table) = **25.8%**. | A small set of categories drives the business. | Focus stock, seller and marketing effort on these categories. |
-| 4 | **6.8%** of delivered orders arrive late. Late orders score **2.27★ vs 4.21★** on time; the gap stays **−1.93★** after controlling for state, category, freight and basket size, and holds in **26 of 27 states**. Worst states: **AL 21.4%**, **MA 17.4%**, **SE 15.2%** late. | Late delivery is the biggest driver of bad reviews. Delays of more than 3 days average **1.86★**. | Fix delivery in the worst states first (see recommendation 1). |
+| 4 | **6.6%** of orders arrive late (6.8% of delivered orders). Late orders score **2.27★ vs 4.21★** on time; the gap stays **−1.93★** after controlling for state, category, freight and basket size, and holds in **26 of 27 states**. Worst states: **AL 21.4%**, **MA 17.4%**, **SE 15.2%** late. | Late delivery is the biggest driver of bad reviews. Delays of more than 3 days average **1.86★**. | Fix delivery in the worst states first (see recommendation 1). |
 | 5 | Only **3.1%** of 96,096 customers buy again, and they bring **5.9%** of revenue. Cohort retention averages **0.5%** in month 1. A **late first delivery** lowers the repeat rate from **4.23% to 3.32%** (−21%). | The business runs on new customers; a bad first delivery makes them even less likely to return. | Build a second-order programme and protect the first delivery (see recommendation 2). |
 | 6 | Orders with 2+ categories have a higher median value (R$207 vs R$105), but mostly because they have more items: per item they are **not** more valuable (R$86 vs R$96). Only **0.8%** of orders mix categories. | Cross-sell works by adding items, not premium items. The upside is real but modest. | Test "frequently bought together" bundles (see recommendation 3). |
 
@@ -104,7 +91,9 @@ Each insight follows the pattern **number → what it means → action**.
 </tr>
 </table>
 
-> Method: hypothesis tests (Mann–Whitney U, chi-square) plus a regression robustness check in [`notebooks/02_feature_engineering_eda.ipynb`](notebooks/02_feature_engineering_eda.ipynb). Results show strong associations, not proven cause and effect.
+> Method: hypothesis tests (Mann–Whitney U, Kruskal–Wallis, chi-square) with effect sizes, plus a regression robustness check, in [`02_feature_engineering_eda.ipynb`](notebooks/02_feature_engineering_eda.ipynb). Results show strong associations, not proven cause and effect.
+
+---
 
 ## Top 3 Recommendations
 
@@ -118,64 +107,29 @@ Each insight follows the pattern **number → what it means → action**.
 
 ---
 
-## Dashboard Pages
+## Dashboard
 
-The Power BI solution includes the following dashboard pages:
+Built in Power BI with page navigation, slicers (period, state, category, segment), month/quarter/year comparisons and drill-downs.
 
-- **Executive Overview**
-- **Sales & Trends**
-- **Geography**
-- **Category Performance**
-- **Delivery & Satisfaction**
-- **Customers / RFM**
-- **Cohort Retention**
-- **Basket & Cross-Sell**
+| | |
+|---|---|
+| **Executive Overview**<br/><img src="dashboards/screenshots/executive-overview.png" alt="Executive Overview" width="100%"> | **Sales & Trends**<br/><img src="dashboards/screenshots/sales-trends.png" alt="Sales & Trends" width="100%"> |
+| **Geography**<br/><img src="dashboards/screenshots/geography.png" alt="Geography" width="100%"> | **Category**<br/><img src="dashboards/screenshots/category.png" alt="Category" width="100%"> |
+| **Delivery & Satisfaction**<br/><img src="dashboards/screenshots/delivery.png" alt="Delivery & Satisfaction" width="100%"> | **Customers / RFM**<br/><img src="dashboards/screenshots/customers-rfm.png" alt="Customers / RFM" width="100%"> |
+| **Cohort Retention**<br/><img src="dashboards/screenshots/cohort-retention.png" alt="Cohort Retention" width="100%"> | **Basket & Cross-Sell**<br/><img src="dashboards/screenshots/basket-cross-sell.png" alt="Basket & Cross-Sell" width="100%"> |
 
 ---
 
-## Project Workflow
+## Skills Demonstrated
 
-| Step | Tool | What happens | Where |
-|---|---|---|---|
-| 1 | MySQL | Load the 9 CSV files, check data quality, build `core_`/`ref_` tables with real dates, add primary and foreign keys | [`sql/`](sql/README.md) (18 scripts, run in order) |
-| 2 | Python | Clean the tables and flag data-quality issues | [`notebooks/01_data_quality.ipynb`](notebooks/01_data_quality.ipynb) |
-| 3 | Python | Build features, run EDA and 6 hypothesis tests, export tables for Power BI | [`notebooks/02_feature_engineering_eda.ipynb`](notebooks/02_feature_engineering_eda.ipynb) |
-| 4 | Power BI | Data model, DAX measures and 8 dashboard pages | [`powerbi/Olis_360.pbip`](powerbi/) |
-| 5 | Report | Findings and recommendations | [`report/project-report.pdf`](report/project-report.pdf) |
-
----
-
-## Dashboard Preview
-
-![Executive Overview](dashboards/screenshots/executive-overview.png)
-
-### Sales & Trends
-![Sales & Trends](dashboards/screenshots/sales-trends.png)
-
-### Delivery & Satisfaction
-![Delivery & Satisfaction](dashboards/screenshots/delivery.png)
-
-### Customers / RFM
-![Customers / RFM](dashboards/screenshots/customers-rfm.png)
-
-For additional visuals, see the full screenshots inside the **dashboards/screenshots/** folder.
-
----
-
-## Business Value
-
-This project demonstrates how a Business Analyst can move from raw transactional data to:
-
-- executive KPI design
-- structured analytical modeling
-- business-focused dashboards
-- strategic recommendations
-
-The project highlights three major business opportunities:
-
-- improving delivery reliability (the biggest driver of low reviews)
-- strengthening customer retention (winning the second order)
-- modest basket growth through bundles and cross-sell
+| Area | What this project shows |
+|---|---|
+| Business analysis | Business questions → KPIs → insights → prioritised recommendations with impact, owner and KPI |
+| SQL (MySQL) | Bulk loading, layered tables (`raw_` / `core_` / `ref_`), data-quality logging, primary & foreign keys |
+| Data quality | Missing values, duplicates, orphan records, date and numeric business rules – issues flagged and documented |
+| Statistics | Mann–Whitney U, Kruskal–Wallis, chi-square, effect sizes (Cliff's delta, Cramér's V), regression with controls |
+| Analytics | RFM segmentation, cohort retention, market-basket analysis (support, confidence, lift) |
+| Power BI | Data modelling, 45 DAX measures (time intelligence, Pareto, cohorts), interactive design |
 
 ---
 
@@ -192,6 +146,21 @@ The project highlights three major business opportunities:
 
 ---
 
+## Repository Structure
+
+```text
+sql/                     -> 18 MySQL scripts, run in order (load, quality checks, keys, data model)
+notebooks/               -> 01 data quality, 02 feature engineering + EDA + hypothesis tests
+powerbi/                 -> Power BI project (Olis_360.pbip) and DAX measures list
+dashboards/screenshots/  -> dashboard screenshots
+assets/charts/           -> README charts (built by notebook 02)
+report/                  -> 2-page executive summary + full project report (PDF)
+data/                    -> how to download the dataset (data is not stored here)
+requirements.txt         -> Python packages
+```
+
+---
+
 ## Data Source & License
 
 - **Dataset:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle) – about 100k anonymized orders from 2016–2018.
@@ -202,21 +171,7 @@ This is an independent portfolio project, not affiliated with or endorsed by Oli
 
 ---
 
-## Repository Structure
-
-```text
-sql/                     -> 18 MySQL scripts, run in order (load, quality checks, keys, data model)
-notebooks/               -> 01 data quality, 02 feature engineering + EDA + hypothesis tests
-powerbi/                 -> Power BI project (Olis_360.pbip: report + semantic model)
-dashboards/screenshots/  -> Power BI dashboard screenshots
-assets/charts/           -> README charts (built by notebook 02)
-report/                  -> final project report (PDF)
-data/                    -> how to download the dataset (data is not stored here)
-requirements.txt         -> Python packages
-```
-
----
-
 ## Author
 
 **Ramy Safwat** – Business Analyst
+[GitHub](https://github.com/RamySafwatBusinessAnalyst)

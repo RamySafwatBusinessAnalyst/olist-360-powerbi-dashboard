@@ -580,7 +580,7 @@ table Dax_Measures
 			        cohort_retention[cohort_index] IN {1,2,3}
 			    )
 			RETURN
-			DIVIDE(Num, Den)
+			DIVIDE(Num, Den) / 3
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f9d9c2a7-7227-4fac-af7b-e552846fbba6
 
