@@ -23,11 +23,11 @@
                       "Entity": "Dax_Measures"
                     }
                   },
-                  "Property": "Churn M1 %"
+                  "Property": "No Repeat M1 %"
                 }
               },
-              "queryRef": "Dax_Measures.Churn M1 %",
-              "nativeQueryRef": "Churn M1 %"
+              "queryRef": "Dax_Measures.No Repeat M1 %",
+              "nativeQueryRef": "No Repeat M1 %"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "Dax_Measures"
                   }
                 },
-                "Property": "Churn M1 %"
+                "Property": "No Repeat M1 %"
               }
             },
             "direction": "Descending"
