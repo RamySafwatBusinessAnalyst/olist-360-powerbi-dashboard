@@ -48,14 +48,6 @@
       }
     ]
   },
-  "publicCustomVisuals": [
-    "kpifree51D0292A0438427096AC459B59FEF2DE",
-    "kpiTicker492C9305B9464241B52382527F977DE1",
-    "zebraBiCards2C860CFAA9944091B75F0DBD117F20FA",
-    "smallMultipleLineChart6FA6C19AAE3840AFB9CD11A23CA7D7C7",
-    "PBI_CV_7B952816_A48F_49B4_9E13_15E3BB2C0337",
-    "powerKPI462CE5C2666F4EC8A8BDD7E5587320A3"
-  ],
   "resourcePackages": [
     {
       "name": "SharedResources",
