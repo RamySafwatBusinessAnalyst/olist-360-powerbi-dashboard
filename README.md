@@ -142,21 +142,34 @@ Built in Power BI with page navigation, slicers (period, state, category, segmen
    pip install -r requirements.txt
    ```
    Then run `notebooks/01_data_quality.ipynb` and `notebooks/02_feature_engineering_eda.ipynb` from top to bottom ([details](notebooks/README.md)).
-4. **Power BI:** open `powerbi/Olis_360.pbip` in Power BI Desktop, set the **ProjectFolder** parameter to your data folder, and click **Refresh**.
+4. **Power BI:** open `powerbi/Olist_360.pbip` in Power BI Desktop, set the **ProjectFolder** parameter to your data folder, and click **Refresh**.
 
 ---
 
 ## Repository Structure
 
 ```text
-sql/                     -> 18 MySQL scripts, run in order (load, quality checks, keys, data model)
-notebooks/               -> 01 data quality, 02 feature engineering + EDA + hypothesis tests
-powerbi/                 -> Power BI project (Olis_360.pbip) and DAX measures list
-dashboards/screenshots/  -> dashboard screenshots
-assets/charts/           -> README charts (built by notebook 02)
-report/                  -> 2-page executive summary + full project report (PDF)
-data/                    -> how to download the dataset (data is not stored here)
-requirements.txt         -> Python packages
+olist-360-powerbi-dashboard/
+├── README.md
+├── LICENSE                      MIT license (code and documentation)
+├── DATA_NOTICE.md               dataset license and attribution (CC BY-NC-SA 4.0)
+├── requirements.txt             pinned Python packages
+├── sql/                         18 MySQL scripts, run in order + README (run order)
+├── notebooks/
+│   ├── 01_data_quality.ipynb
+│   ├── 02_feature_engineering_eda.ipynb
+│   └── README.md                inputs, outputs and run order
+├── powerbi/
+│   ├── Olist_360.pbip           open this file in Power BI Desktop
+│   ├── Olist_360.Report/        report definition (PBIR)
+│   ├── Olist_360.SemanticModel/ data model and DAX measures (TMDL)
+│   └── measures.md              list of all DAX measures
+├── dashboards/screenshots/      one image per dashboard page
+├── assets/charts/               README charts (built by notebook 02)
+├── report/
+│   ├── executive-summary.pdf    2-page summary for managers
+│   └── project-report.pdf       full project report
+└── data/README.md               how to download the dataset (data is not stored here)
 ```
 
 ---
