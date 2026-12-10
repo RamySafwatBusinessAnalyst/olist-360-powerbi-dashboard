@@ -16,6 +16,23 @@ EDA by time, geography, category, delivery, customer segment, cohort and basket;
 
 Both notebooks run top to bottom without errors (last full run: Python 3.12, packages in `requirements.txt`).
 
+## Building the inputs without MySQL
+
+If you only want to run the notebooks, you can skip MySQL. [`00_build_core_tables.py`](00_build_core_tables.py)
+applies the same rules as the SQL scripts (ISO dates, review surrogate key, `unknown` category,
+missing translations, coordinates rounded like `DECIMAL(10,7)`, rows sorted by primary key):
+
+```bash
+# from the repository root, with the 9 Kaggle CSV files in data/raw/
+python notebooks/00_build_core_tables.py data/raw notebooks
+```
+
+Both notebooks then give the same results as the committed outputs (only one duplicate count in notebook 1
+differs by 4 rows, because MySQL and pandas round coordinates slightly differently).
+
+Do not open and re-save the CSV files in Excel: Excel changes the date format and drops the time of day,
+which changes the late-delivery and cohort results.
+
 ## Exporting the MySQL tables
 
 In MySQL Workbench: right-click each table → *Table Data Export Wizard* → CSV, and save it in this folder
