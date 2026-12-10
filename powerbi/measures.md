@@ -14,7 +14,7 @@ KPI definitions used across the README, report and dashboard are in [docs/kpi_de
 | `Total Revenue` | Gross merchandise value (GMV): customer payments including freight, for all orders except cancelled and unavailable ones (R$) | R$ #,0.00 |
 | `Product Revenue` | Item prices only, without freight, same order scope as Total Revenue (R$) | R$ #,0.00 |
 | `Freight Revenue` | Freight charged to customers, same order scope as Total Revenue (R$) | R$ #,0.00 |
-| `Total Orders` | Number of distinct orders | 0 |
+| `Total Orders` | Number of distinct orders | #,0 |
 | `AOV` | Average order value = revenue ÷ orders, for the orders in the current filter (R$) | R$ #,0.00 |
 | `Revenue Growth % (Auto)` | Growth vs the previous month, quarter or year; adapts to the level shown in the chart | 0.00% |
 | `Revenue Moving Avg (Auto)` | Moving average of revenue (3 months, 2 quarters or 2 years, depending on the level shown) | R$ #,0.00 |
@@ -757,13 +757,13 @@ VAR Rate =
         SUM ( cohort_retention[active_customers] ),
         SUM ( cohort_retention[cohort_size] )
     )
+VAR CohortStart = SELECTEDVALUE ( cohort_retention[cohort_period] )
+VAR MonthIndex = SELECTEDVALUE ( cohort_retention[cohort_index] )
+-- SELECTEDVALUE returns blank on totals, so the check only runs on single cells.
 VAR IsUnobserved =
-    HASONEVALUE ( cohort_retention[cohort_period] )
-        && HASONEVALUE ( cohort_retention[cohort_index] )
-        && EDATE (
-            VALUES ( cohort_retention[cohort_period] ),
-            VALUES ( cohort_retention[cohort_index] )
-        ) > [Last Complete Month]
+    NOT ISBLANK ( CohortStart )
+        && NOT ISBLANK ( MonthIndex )
+        && EDATE ( CohortStart, MonthIndex ) > [Last Complete Month]
 RETURN
     IF ( IsUnobserved, BLANK (), Rate )
 ```

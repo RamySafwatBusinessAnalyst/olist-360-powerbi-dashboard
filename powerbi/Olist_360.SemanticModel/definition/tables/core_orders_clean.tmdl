@@ -177,9 +177,11 @@ table core_orders_clean
 				let
 				    Source = Csv.Document(File.Contents(ProjectFolder & "clean_exports\core_orders_clean.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type date}, {"order_approved_at", type date}, {"order_delivered_carrier_date", type date}, {"order_delivered_customer_date", type date}, {"order_estimated_delivery_date", type date}, {"dq_delivered_missing_approved_at", type logical}, {"dq_delivered_missing_carrier_date", type logical}, {"dq_delivered_missing_customer_date", type logical}, {"dq_delivered_any_missing_critical_date", type logical}, {"dq_purchase_after_approval", type logical}, {"dq_approval_after_carrier", type logical}, {"dq_carrier_after_customer", type logical}, {"dq_purchase_after_customer_delivery", type logical}, {"dq_purchase_after_estimated_delivery", type logical}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_approved_at", type datetime}, {"order_delivered_carrier_date", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}, {"dq_delivered_missing_approved_at", type logical}, {"dq_delivered_missing_carrier_date", type logical}, {"dq_delivered_missing_customer_date", type logical}, {"dq_delivered_any_missing_critical_date", type logical}, {"dq_purchase_after_approval", type logical}, {"dq_approval_after_carrier", type logical}, {"dq_carrier_after_customer", type logical}, {"dq_purchase_after_customer_delivery", type logical}, {"dq_purchase_after_estimated_delivery", type logical}}),
+				    // The CSV holds full timestamps: read them as datetime, then keep the date part.
+				    #"Date Only" = Table.TransformColumnTypes(#"Changed Type",{{"order_purchase_timestamp", type date}, {"order_approved_at", type date}, {"order_delivered_carrier_date", type date}, {"order_delivered_customer_date", type date}, {"order_estimated_delivery_date", type date}})
 				in
-				    #"Changed Type"
+				    #"Date Only"
 
 	annotation PBI_ResultType = Table
 
