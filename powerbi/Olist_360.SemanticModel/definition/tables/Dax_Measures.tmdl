@@ -32,11 +32,11 @@ table Dax_Measures
 			IF(
 			    ISBLANK(Prev),
 			    BLANK(),
-			    DIVIDE([Total Revenue] - Prev, Prev)
+			    DIVIDE([Category_Revenue] - Prev, Prev)
 			)
 			
 			```
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
 		displayFolder: 2. Category
 		lineageTag: aba2914a-5b2f-424b-8570-33703cf52079
 
@@ -55,7 +55,7 @@ table Dax_Measures
 			)
 			
 			```
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
 		displayFolder: 2. Category
 		lineageTag: ab8523eb-8254-4c88-9440-921af2a6e0e6
 
@@ -154,7 +154,7 @@ table Dax_Measures
 			        Prev
 			    )
 			)
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
 		displayFolder: 2. Category
 		lineageTag: 631ec6c0-9b58-43a8-8c6a-19655f9197c0
 
@@ -280,7 +280,7 @@ table Dax_Measures
 			        Prev
 			    )
 			)
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
 		displayFolder: 2. Category
 		lineageTag: 80e99677-8d0b-4964-bc29-48c474e76b49
 
@@ -574,6 +574,158 @@ table Dax_Measures
 		formatString: #,0
 		displayFolder: 3. Delivery & Satisfaction
 		lineageTag: c349977a-a403-49e5-8873-c84b62fd45f2
+
+	/// Change in average order value vs the previous month
+	measure 'AOV MoM %' = ```
+			VAR Prev = [AOV Prev Month]
+			RETURN
+			    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( [AOV] - Prev, Prev ) )
+			```
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: 1. Sales
+		lineageTag: 7968fc92-ee0e-4f41-8562-4abaf43066e0
+
+	/// Change in average order value vs the same period last year
+	measure 'AOV YoY %' = ```
+			VAR Prev = [AOV Prev Year]
+			RETURN
+			    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( [AOV] - Prev, Prev ) )
+			```
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: 1. Sales
+		lineageTag: edebe33f-392a-4faf-8c3b-4fdb058155c0
+
+	/// Change in late orders vs the previous month
+	measure 'Late Orders MoM %' = ```
+			VAR Prev = [Late Orders Prev Month]
+			RETURN
+			    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( [Late Orders] - Prev, Prev ) )
+			```
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: 3. Delivery & Satisfaction
+		lineageTag: 40bd2a3c-9db1-4922-b8e6-ca691bd7b01e
+
+	/// Change in late orders vs the same period last year
+	measure 'Late Orders YoY %' = ```
+			VAR Prev = [Late Orders Prev Year]
+			RETURN
+			    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( [Late Orders] - Prev, Prev ) )
+			```
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: 3. Delivery & Satisfaction
+		lineageTag: 0051b865-7c8e-4baa-8cfc-a67e66826d53
+
+	/// Font colour for the 'Category_Revenue MoM %' label on the KPI cards: green = better, red = worse, grey = no change or no data
+	measure 'Colour Revenue MoM' = ```
+			VAR Change = [Category_Revenue MoM %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+			        Change > 0, "#1E7B34",
+			        "#C62828"
+			    )
+			```
+		displayFolder: 6. Card colours
+		lineageTag: 041c8dc4-a065-4fb6-8af9-fc9d5c7c0805
+
+	/// Font colour for the 'Category Revenue YoY %' label on the KPI cards: green = better, red = worse, grey = no change or no data
+	measure 'Colour Revenue YoY' = ```
+			VAR Change = [Category Revenue YoY %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+			        Change > 0, "#1E7B34",
+			        "#C62828"
+			    )
+			```
+		displayFolder: 6. Card colours
+		lineageTag: a085b523-d67a-4bcb-9e6b-aeb705f5ac08
+
+	/// Font colour for the 'Category Orders MoM %' label on the KPI cards: green = better, red = worse, grey = no change or no data
+	measure 'Colour Orders MoM' = ```
+			VAR Change = [Category Orders MoM %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+			        Change > 0, "#1E7B34",
+			        "#C62828"
+			    )
+			```
+		displayFolder: 6. Card colours
+		lineageTag: e8e7f379-1760-49b9-bb59-892ff1c238b7
+
+	/// Font colour for the 'Category Orders YoY %' label on the KPI cards: green = better, red = worse, grey = no change or no data
+	measure 'Colour Orders YoY' = ```
+			VAR Change = [Category Orders YoY %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+			        Change > 0, "#1E7B34",
+			        "#C62828"
+			    )
+			```
+		displayFolder: 6. Card colours
+		lineageTag: bb46c8df-e384-4c45-91da-e42212189be0
+
+	/// Font colour for the 'AOV MoM %' label on the KPI cards: green = better, red = worse, grey = no change or no data
+	measure 'Colour AOV MoM' = ```
+			VAR Change = [AOV MoM %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+			        Change > 0, "#1E7B34",
+			        "#C62828"
+			    )
+			```
+		displayFolder: 6. Card colours
+		lineageTag: 44c83df3-0be3-4187-93b2-43ad849cab3f
+
+	/// Font colour for the 'AOV YoY %' label on the KPI cards: green = better, red = worse, grey = no change or no data
+	measure 'Colour AOV YoY' = ```
+			VAR Change = [AOV YoY %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+			        Change > 0, "#1E7B34",
+			        "#C62828"
+			    )
+			```
+		displayFolder: 6. Card colours
+		lineageTag: c6961201-05a8-4a01-b1dd-e01d92a96852
+
+	/// Font colour for the 'Late Orders MoM %' label on the KPI cards: green = better, red = worse, grey = no change or no data
+	measure 'Colour Late Orders MoM' = ```
+			VAR Change = [Late Orders MoM %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+			        Change > 0, "#C62828",
+			        "#1E7B34"
+			    )
+			```
+		displayFolder: 6. Card colours
+		lineageTag: 38c8d2fa-c6fa-403e-8487-a3cde2c28bd6
+
+	/// Font colour for the 'Late Orders YoY %' label on the KPI cards: green = better, red = worse, grey = no change or no data
+	measure 'Colour Late Orders YoY' = ```
+			VAR Change = [Late Orders YoY %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+			        Change > 0, "#C62828",
+			        "#1E7B34"
+			    )
+			```
+		displayFolder: 6. Card colours
+		lineageTag: 24308273-da82-4e7b-bdef-a03c7493323c
 
 	/// Number of new customers in the selected cohorts
 	measure 'Total Cohort Size' =
