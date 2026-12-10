@@ -6,14 +6,19 @@ It finds what drives revenue, why customers leave unhappy, and what to fix first
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
+[![Executive summary](https://img.shields.io/badge/Executive%20summary-PDF-6A3FD6)](report/executive-summary.pdf)
+[![Slides](https://img.shields.io/badge/Slides-10%20pages-6A3FD6)](report/olist-360-deck.pdf)
 
 | 99,441 orders | 96,096 customers | R$ 15.7M revenue (GMV) | 18 SQL scripts | 6 hypothesis tests | 8 dashboard pages |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 
 ![Executive Overview dashboard](dashboards/screenshots/executive-overview.png)
 
-**Short on time?** Read the [2-page executive summary (PDF)](report/executive-summary.pdf).
+**Short on time?** Read the [2-page executive summary (PDF)](report/executive-summary.pdf) or flip through the [10-slide deck](report/olist-360-deck.pdf).
+
+**Contents:** [Key Results](#key-results) · [Business Problem](#business-problem) · [How It Works](#how-it-works) · [Key Insights](#key-insights) · [Recommendations](#top-3-recommendations) · [Dashboard](#dashboard) · [Skills](#skills-demonstrated) · [Limitations](#limitations-and-next-steps) · [Reproduce](#how-to-reproduce) · [Structure](#repository-structure) · [Data & License](#data-source--license) · [Author](#about-the-author)
 
 ---
 
@@ -53,6 +58,9 @@ flowchart LR
     E --> F
 ```
 
+<details>
+<summary><b>What happens in each step</b></summary>
+
 | Step | What happens | Where |
 |---|---|---|
 | 1. SQL | Load the CSV files, check data quality, build clean tables with real dates, add primary and foreign keys | [`sql/`](sql/README.md) |
@@ -61,11 +69,13 @@ flowchart LR
 | 4. Dashboard | Data model, 50 DAX measures ([list](powerbi/measures.md)), 8 interactive pages | [`powerbi/`](powerbi/) |
 | 5. Report | 2-page executive summary and full write-up of findings | [`report/`](report/) |
 
+</details>
+
 ---
 
 ## Key Insights
 
-Each insight follows the pattern **number → what it means → action**.
+Each insight follows the pattern **number → what it means → action**. Every KPI is defined once in [docs/kpi_definitions.md](docs/kpi_definitions.md) (for example, late rate = late ÷ delivered orders).
 
 | # | Number | What it means | Action |
 |---|--------|---------------|--------|
@@ -109,7 +119,10 @@ Each insight follows the pattern **number → what it means → action**.
 
 ## Dashboard
 
-Built in Power BI with page navigation, slicers (period, state, category, segment), month/quarter/year comparisons and drill-downs.
+Built in Power BI with page navigation, slicers (period, state, category, segment), month/quarter/year comparisons and drill-downs. All 8 pages are also in one [PDF export](dashboards/olist-360-dashboard.pdf).
+
+<details>
+<summary><b>Show all 8 dashboard pages</b></summary>
 
 | | |
 |---|---|
@@ -117,6 +130,8 @@ Built in Power BI with page navigation, slicers (period, state, category, segmen
 | **Geography**<br/><img src="dashboards/screenshots/geography.png" alt="Geography" width="100%"> | **Category**<br/><img src="dashboards/screenshots/category.png" alt="Category" width="100%"> |
 | **Delivery & Satisfaction**<br/><img src="dashboards/screenshots/delivery.png" alt="Delivery & Satisfaction" width="100%"> | **Customers / RFM**<br/><img src="dashboards/screenshots/customers-rfm.png" alt="Customers / RFM" width="100%"> |
 | **Cohort Retention**<br/><img src="dashboards/screenshots/cohort-retention.png" alt="Cohort Retention" width="100%"> | **Basket & Cross-Sell**<br/><img src="dashboards/screenshots/basket-cross-sell.png" alt="Basket & Cross-Sell" width="100%"> |
+
+</details>
 
 ---
 
@@ -133,10 +148,23 @@ Built in Power BI with page navigation, slicers (period, state, category, segmen
 
 ---
 
+## Limitations and Next Steps
+
+- **Associations, not causes.** The regression controls for state, category, freight and basket size, but late delivery is not randomly assigned. An A/B test (recommendation 2) is the way to confirm the effect on repeat purchases.
+- **Short, partial window.** Data runs from Sep 2016 to Aug 2018; 2016 has only 3 sparse months. Growth is compared like for like (Jan–Aug), and cohort retention only counts cohorts that can be observed.
+- **No cost or margin data.** Revenue is what customers paid (GMV, incl. freight), not Olist's commission or profit, so the impact estimates are revenue, not profit.
+- **Anonymised customers.** `customer_unique_id` is the best available customer key; the same person with two accounts would count twice.
+- **Next:** a late-delivery risk model using only information known at purchase, seller–customer distance from the geolocation data, and topic analysis of 1–2★ review text.
+
+---
+
 ## How to Reproduce
 
+<details>
+<summary><b>Step-by-step instructions</b></summary>
+
 1. **Get the data:** download the 9 CSV files from Kaggle into `data/raw/` ([instructions](data/README.md)).
-2. **SQL:** run `sql/01_…` to `sql/18_…` in order in MySQL 8 ([run order](sql/README.md)), then export the `core_` and `ref_` tables to CSV into `notebooks/`.
+2. **SQL:** run `sql/01_…` to `sql/18_…` in order in MySQL 8 ([run order](sql/README.md)), then export the `core_` and `ref_` tables to CSV into `notebooks/`. *No MySQL?* Run `python notebooks/00_build_core_tables.py data/raw notebooks` instead; it applies the same rules ([details](notebooks/README.md#building-the-inputs-without-mysql)).
 3. **Python:** install Python 3.12 and the packages:
    ```bash
    pip install -r requirements.txt
@@ -144,9 +172,14 @@ Built in Power BI with page navigation, slicers (period, state, category, segmen
    Then run `notebooks/01_data_quality.ipynb` and `notebooks/02_feature_engineering_eda.ipynb` from top to bottom ([details](notebooks/README.md)).
 4. **Power BI:** open `powerbi/Olist_360.pbip` in Power BI Desktop, set the **ProjectFolder** parameter to the repository's `notebooks\` folder and click **Refresh**. The report reads the notebook outputs directly ([details](notebooks/README.md#refreshing-the-power-bi-report)).
 
+</details>
+
 ---
 
 ## Repository Structure
+
+<details>
+<summary><b>Show the folder tree</b></summary>
 
 ```text
 olist-360-powerbi-dashboard/
@@ -164,13 +197,20 @@ olist-360-powerbi-dashboard/
 │   ├── Olist_360.Report/        report definition (PBIR)
 │   ├── Olist_360.SemanticModel/ data model and DAX measures (TMDL)
 │   └── measures.md              list of all DAX measures
-├── dashboards/screenshots/      one image per dashboard page
+├── docs/kpi_definitions.md      one definition per KPI + impact assumptions
+├── dashboards/
+│   ├── screenshots/             one image per dashboard page (2,400 px)
+│   └── olist-360-dashboard.pdf  all 8 pages exported from Power BI
 ├── assets/charts/               README charts (built by notebook 02)
+├── assets/brand/                social preview image
 ├── report/
 │   ├── executive-summary.pdf    2-page summary for managers
+│   ├── olist-360-deck.pptx/.pdf 10-slide presentation
 │   └── project-report.pdf       full project report
 └── data/README.md               how to download the dataset (data is not stored here)
 ```
+
+</details>
 
 ---
 
@@ -184,7 +224,12 @@ This is an independent portfolio project, not affiliated with or endorsed by Oli
 
 ---
 
-## Author
+## About the Author
 
-**Ramy Safwat** – Business Analyst
-[GitHub](https://github.com/RamySafwatBusinessAnalyst)
+**Ramy Safwat** – Business Analyst (MBA). This project is part of my data analytics portfolio.
+
+- LinkedIn: [Ramy-Safwat-MBA-BusinessAnalyst](https://www.linkedin.com/in/Ramy-Safwat-MBA-BusinessAnalyst)
+- Portfolio: [datascienceportfol.io/PortfolioGallery](https://datascienceportfol.io/PortfolioGallery)
+- GitHub: [RamySafwatBusinessAnalyst](https://github.com/RamySafwatBusinessAnalyst) – see also [RavenStack churn analysis](https://github.com/RamySafwatBusinessAnalyst/Ravenstack-churn-analysis)
+
+Feedback on this project is welcome through LinkedIn or a GitHub issue.
