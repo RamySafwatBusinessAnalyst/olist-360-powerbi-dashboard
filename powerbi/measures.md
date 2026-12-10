@@ -1,89 +1,126 @@
 # DAX Measures
 
-All **45 measures** of the Power BI model (table `Dax_Measures` in [`Olist_360.SemanticModel`](Olist_360.SemanticModel/)).
+All **50 measures** of the Power BI model (table `Dax_Measures` in [`Olist_360.SemanticModel`](Olist_360.SemanticModel/)).
 Generated from the model files, so the DAX below is exactly what the report uses.
+
+KPI definitions used across the README, report and dashboard are in [docs/kpi_definitions.md](../docs/kpi_definitions.md).
 
 ## Overview
 
-### Core KPIs
+### 1. Sales
 
 | Measure | What it shows | Format |
 |---|---|---|
-| `Total Revenue` | Sum of payments per order (R$) | R$ 0.00 |
+| `Total Revenue` | Gross merchandise value (GMV): customer payments including freight, for all orders except cancelled and unavailable ones (R$) | R$ #,0.00 |
+| `Product Revenue` | Item prices only, without freight, same order scope as Total Revenue (R$) | R$ #,0.00 |
+| `Freight Revenue` | Freight charged to customers, same order scope as Total Revenue (R$) | R$ #,0.00 |
 | `Total Orders` | Number of distinct orders | 0 |
-| `AOV` | Average order value = revenue ÷ orders | R$ 0.00 |
-| `Revenue Growth % (Auto)` | Growth vs the previous month, quarter or year – adapts to the level shown in the chart | 0.00% |
-| `Revenue Moving Avg (Auto)` | Moving average of revenue (3 months / 2 quarters / 2 years, depending on level) | R$ 0.00 |
-| `AOV Prev Month` | AOV in the previous month | R$ 0.00 |
-| `AOV Prev Year` | AOV in the same period last year | R$ 0.00 |
+| `AOV` | Average order value = revenue ÷ orders, for the orders in the current filter (R$) | R$ #,0.00 |
+| `Revenue Growth % (Auto)` | Growth vs the previous month, quarter or year; adapts to the level shown in the chart | 0.00% |
+| `Revenue Moving Avg (Auto)` | Moving average of revenue (3 months, 2 quarters or 2 years, depending on the level shown) | R$ #,0.00 |
+| `AOV Prev Month` | AOV in the previous month | R$ #,0.00 |
+| `AOV Prev Year` | AOV in the same period last year | R$ #,0.00 |
 
-### Category performance
+### 2. Category
 
 | Measure | What it shows | Format |
 |---|---|---|
-| `Category_Revenue` | Revenue of the orders that contain the selected categories | R$ 0.00 |
+| `Category_Revenue` | Revenue of the orders that contain the selected categories | R$ #,0.00 |
 | `Category_Orders` | Orders that contain the selected categories | 0 |
 | `Category Rank` | Rank of each category by revenue | 0 |
-| `Cumulative Category Revenue` | Running total of revenue from the top category down (Pareto) | R$ 0.00 |
+| `Cumulative Category Revenue` | Running total of revenue from the top category down (Pareto) | R$ #,0.00 |
 | `Cumulative Revenue %` | Running share of revenue (Pareto curve) | 0.00% |
-| `Category Revenue Prev Month` | Category revenue in the previous month | R$ 0.00 |
-| `Category Revenue Prev Year` | Category revenue in the same period last year | R$ 0.00 |
-| `Category_Revenue MoM %` | Month-over-month revenue change | 0.00% |
-| `Category Revenue YoY %` | Year-over-year revenue change | 0.00% |
-| `Category_Revenue YTD` | Revenue year to date | R$ 0.00 |
-| `Category_Revenue Prev Quarter` | Category revenue in the previous quarter | R$ 0.00 |
-| `Category_Revenue QoQ %` | Quarter-over-quarter revenue change | 0.00% |
-| `Category_Revenue QTD` | Revenue quarter to date | R$ 0.00 |
-| `Category_Revenue QTD Prev Year` | Quarter-to-date revenue in the same quarter last year | R$ 0.00 |
-| `Category_Revenue QTD YoY %` | Quarter-to-date change vs last year | 0.00% |
+| `Category Revenue Prev Month` | Category revenue in the previous month | R$ #,0.00 |
+| `Category Revenue Prev Year` | Category revenue in the same period last year | R$ #,0.00 |
+| `Category_Revenue MoM %` | Month-over-month change in category revenue | 0.00% |
+| `Category Revenue YoY %` | Year-over-year change in category revenue | 0.00% |
+| `Category_Revenue YTD` | Category revenue year to date | R$ #,0.00 |
+| `Category_Revenue Prev Quarter` | Category revenue in the previous quarter | R$ #,0.00 |
+| `Category_Revenue QoQ %` | Quarter-over-quarter change in category revenue | 0.00% |
+| `Category_Revenue QTD` | Category revenue quarter to date | R$ #,0.00 |
+| `Category_Revenue QTD Prev Year` | Quarter-to-date category revenue in the same quarter last year | R$ #,0.00 |
+| `Category_Revenue QTD YoY %` | Quarter-to-date change in category revenue vs last year | 0.00% |
 | `Category Orders Prev Month` | Category orders in the previous month | 0 |
 | `Category Orders Prev Year` | Category orders in the same period last year | 0 |
-| `Category Orders MoM %` | Month-over-month change in orders | 0.00% |
-| `Category Orders YoY %` | Year-over-year change in orders | 0.00% |
-| `Category Orders YTD` | Orders year to date | 0 |
+| `Category Orders MoM %` | Month-over-month change in category orders | 0.00% |
+| `Category Orders YoY %` | Year-over-year change in category orders | 0.00% |
+| `Category Orders YTD` | Category orders year to date | 0 |
 
-### Delivery & satisfaction
+### 3. Delivery & Satisfaction
 
 | Measure | What it shows | Format |
 |---|---|---|
-| `Late Delivery Rate` | Share of orders delivered after the promised date | 0.00% |
-| `On-Time Rate` | 1 − late delivery rate | 0.00% |
-| `Late Orders` | Number of late orders | 0 |
-| `On Time Orders` | Number of orders delivered on or before the promised date | 0 |
-| `Late Orders Prev Month` | Late orders in the previous month | 0 |
-| `Late Orders Prev Year` | Late orders in the same period last year | 0 |
+| `Delivered Orders` | Orders with status delivered; the denominator of the late delivery rate | #,0 |
+| `Late Orders` | Delivered orders that arrived after the estimated delivery date | #,0 |
+| `On Time Orders` | Delivered orders that arrived on or before the estimated delivery date | #,0 |
+| `Late Delivery Rate` | Late orders ÷ delivered orders | 0.00% |
+| `On-Time Rate` | On-time orders ÷ delivered orders | 0.00% |
+| `Late Orders Prev Month` | Late orders in the previous month | #,0 |
+| `Late Orders Prev Year` | Late orders in the same period last year | #,0 |
 | `Late Delivery Prev Month` | Late delivery rate in the previous month | 0.00% |
 | `Late Delivery Prev Year` | Late delivery rate in the same period last year | 0.00% |
-| `Late Delivery MoM %` | Month-over-month change in the late rate | 0.00% |
-| `Late Delivery YoY %` | Year-over-year change in the late rate | 0.00% |
-| `Avg Review Score (Order Level)` | Average review score, each order counted once | 0.00 |
+| `Late Delivery MoM %` | Month-over-month change in the late delivery rate | 0.00% |
+| `Late Delivery YoY %` | Year-over-year change in the late delivery rate | 0.00% |
+| `Avg Review Score (Order Level)` | Average review score (1 to 5), each order counted once | 0.00 |
 
-### Cohort retention
+### 4. Cohort Retention
 
 | Measure | What it shows | Format |
 |---|---|---|
+| `Last Complete Month` | Last month with complete order data (August 2018); later cohort months are not observed yet | yyyy-mm |
 | `Total Cohort Size` | Number of new customers in the selected cohorts | #,0 |
-| `Retention Rate %` | Active customers ÷ cohort size (used in the heatmap) | 0.00% |
-| `Retention M1 %` | Share of customers who buy again 1 month after their first order | 0.00% |
-| `Retention M3 %` | Share who buy again in month 3 | 0.00% |
+| `Retention Rate %` | Share of a cohort that bought again in a given month (heatmap); months after the last complete month are blank | 0.00% |
+| `Retention M1 %` | Share of new customers who buy again 1 month after their first order; only cohorts that can be observed for 1 month | 0.00% |
+| `Retention M2 %` | Share of new customers who buy again in month 2; only cohorts that can be observed for 2 months | 0.00% |
+| `Retention M3 %` | Share of new customers who buy again in month 3; only cohorts that can be observed for 3 months | 0.00% |
 | `Avg Retention (M1-M3)` | Average of the month 1, 2 and 3 retention rates | 0.00% |
-| `Churn M1 %` | 1 − Retention M1 % | 0.00% |
+| `No Repeat M1 %` | 1 − Retention M1 %: share of new customers with no repeat purchase in month 1 (a marketplace has no contract end, so this is not churn) | 0.00% |
 
-### Basket & cross-sell
+### 5. Basket
 
 | Measure | What it shows | Format |
 |---|---|---|
-| `CrossSell Score` | Rule strength = lift × confidence × support (higher = better bundle candidate) | 0.000 |
+| `CrossSell Score` | Rule strength = lift × confidence × support of the selected category pair (higher = better bundle candidate) | 0.000 |
 
 ## DAX code
 
-### Core KPIs
+### 1. Sales
 
 <details>
 <summary><code>Total Revenue</code></summary>
 
 ```dax
-SUM ( orders_features[payment_revenue] )
+-- Gross merchandise value (GMV): what customers paid, including freight,
+-- for all orders except cancelled and unavailable ones
+CALCULATE (
+    SUM ( orders_features[payment_revenue] ),
+    NOT orders_features[order_status] IN { "canceled", "unavailable" }
+)
+```
+
+</details>
+
+<details>
+<summary><code>Product Revenue</code></summary>
+
+```dax
+-- Item prices only (no freight), same order scope as Total Revenue
+CALCULATE (
+    SUM ( orders_features[order_items_total_price] ),
+    NOT orders_features[order_status] IN { "canceled", "unavailable" }
+)
+```
+
+</details>
+
+<details>
+<summary><code>Freight Revenue</code></summary>
+
+```dax
+CALCULATE (
+    SUM ( orders_features[order_items_total_freight] ),
+    NOT orders_features[order_status] IN { "canceled", "unavailable" }
+)
 ```
 
 </details>
@@ -230,7 +267,7 @@ IF( ISBLANK(Prev), BLANK(), Prev )
 
 </details>
 
-### Category performance
+### 2. Category
 
 <details>
 <summary><code>Category_Revenue</code></summary>
@@ -553,25 +590,16 @@ IF(
 
 </details>
 
-### Delivery & satisfaction
+### 3. Delivery & Satisfaction
 
 <details>
-<summary><code>Late Delivery Rate</code></summary>
+<summary><code>Delivered Orders</code></summary>
 
 ```dax
-DIVIDE (
-    CALCULATE ( [Total Orders], orders_features[is_late_delivery] = TRUE() ),
-    [Total Orders]
+CALCULATE (
+    [Total Orders],
+    orders_features[order_status] = "delivered"
 )
-```
-
-</details>
-
-<details>
-<summary><code>On-Time Rate</code></summary>
-
-```dax
-1 - [Late Delivery Rate]
 ```
 
 </details>
@@ -580,9 +608,10 @@ DIVIDE (
 <summary><code>Late Orders</code></summary>
 
 ```dax
-CALCULATE(
+CALCULATE (
     [Total Orders],
-    orders_features[is_late_delivery] = TRUE()
+    orders_features[order_status] = "delivered",
+    orders_features[is_late_delivery] = TRUE ()
 )
 ```
 
@@ -592,10 +621,26 @@ CALCULATE(
 <summary><code>On Time Orders</code></summary>
 
 ```dax
-CALCULATE(
-    [Total Orders],
-    orders_features[is_late_delivery] = FALSE()
-)
+[Delivered Orders] - [Late Orders]
+```
+
+</details>
+
+<details>
+<summary><code>Late Delivery Rate</code></summary>
+
+```dax
+-- Late orders as a share of DELIVERED orders (cancelled or undelivered orders cannot be late)
+DIVIDE ( [Late Orders], [Delivered Orders] )
+```
+
+</details>
+
+<details>
+<summary><code>On-Time Rate</code></summary>
+
+```dax
+DIVIDE ( [On Time Orders], [Delivered Orders] )
 ```
 
 </details>
@@ -604,13 +649,7 @@ CALCULATE(
 <summary><code>Late Orders Prev Month</code></summary>
 
 ```dax
-CALCULATE(
-    CALCULATE(
-        [Total Orders],
-        orders_features[is_late_delivery] = TRUE()
-    ),
-    DATEADD( Calendar[Date], -1, MONTH )
-)
+CALCULATE ( [Late Orders], DATEADD ( Calendar[Date], -1, MONTH ) )
 ```
 
 </details>
@@ -619,13 +658,7 @@ CALCULATE(
 <summary><code>Late Orders Prev Year</code></summary>
 
 ```dax
-CALCULATE(
-    CALCULATE(
-        [Total Orders],
-        orders_features[is_late_delivery] = TRUE()
-    ),
-    DATEADD( Calendar[Date], -1, YEAR )
-)
+CALCULATE ( [Late Orders], DATEADD ( Calendar[Date], -1, YEAR ) )
 ```
 
 </details>
@@ -688,7 +721,18 @@ AVERAGEX(
 
 </details>
 
-### Cohort retention
+### 4. Cohort Retention
+
+<details>
+<summary><code>Last Complete Month</code></summary>
+
+```dax
+-- Order data after August 2018 is only a handful of test orders (Sep: 16, Oct: 4),
+-- so August 2018 is the last month that can be observed in full.
+DATE ( 2018, 8, 1 )
+```
+
+</details>
 
 <details>
 <summary><code>Total Cohort Size</code></summary>
@@ -706,10 +750,22 @@ SUMX(
 <summary><code>Retention Rate %</code></summary>
 
 ```dax
-DIVIDE (
-    SUM ( cohort_retention[active_customers] ),
-    SUM ( cohort_retention[cohort_size] )
-)
+-- Share of the cohort that bought again in a given month index.
+-- Cells after the last complete month are left blank (not observed yet).
+VAR Rate =
+    DIVIDE (
+        SUM ( cohort_retention[active_customers] ),
+        SUM ( cohort_retention[cohort_size] )
+    )
+VAR IsUnobserved =
+    HASONEVALUE ( cohort_retention[cohort_period] )
+        && HASONEVALUE ( cohort_retention[cohort_index] )
+        && EDATE (
+            VALUES ( cohort_retention[cohort_period] ),
+            VALUES ( cohort_retention[cohort_index] )
+        ) > [Last Complete Month]
+RETURN
+    IF ( IsUnobserved, BLANK (), Rate )
 ```
 
 </details>
@@ -718,20 +774,70 @@ DIVIDE (
 <summary><code>Retention M1 %</code></summary>
 
 ```dax
-VAR Den =
-    CALCULATE(
-        SUM(cohort_retention[cohort_size]),
-        REMOVEFILTERS(cohort_retention[cohort_index]),
-        cohort_retention[cohort_index] = 0
+-- Share of each cohort that bought again in month 1 after the first purchase.
+-- Only cohorts whose month 1 falls on or before the last complete month are counted,
+-- so recent cohorts that cannot be observed yet do not pull the rate down.
+VAR LastMonth = [Last Complete Month]
+VAR EligibleCohorts =
+    FILTER (
+        CALCULATETABLE (
+            VALUES ( cohort_retention[cohort_period] ),
+            REMOVEFILTERS ( cohort_retention[cohort_index] )
+        ),
+        EDATE ( cohort_retention[cohort_period], 1 ) <= LastMonth
     )
-VAR Num =
-    CALCULATE(
-        SUM(cohort_retention[active_customers]),
-        REMOVEFILTERS(cohort_retention[cohort_index]),
-        cohort_retention[cohort_index] = 1
+VAR CohortCustomers =
+    CALCULATE (
+        SUM ( cohort_retention[cohort_size] ),
+        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+        cohort_retention[cohort_index] = 0,
+        KEEPFILTERS ( EligibleCohorts )
+    )
+VAR ReturningCustomers =
+    CALCULATE (
+        SUM ( cohort_retention[active_customers] ),
+        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+        cohort_retention[cohort_index] = 1,
+        KEEPFILTERS ( EligibleCohorts )
     )
 RETURN
-DIVIDE(Num, Den)
+    DIVIDE ( ReturningCustomers, CohortCustomers )
+```
+
+</details>
+
+<details>
+<summary><code>Retention M2 %</code></summary>
+
+```dax
+-- Share of each cohort that bought again in month 2 after the first purchase.
+-- Only cohorts whose month 2 falls on or before the last complete month are counted,
+-- so recent cohorts that cannot be observed yet do not pull the rate down.
+VAR LastMonth = [Last Complete Month]
+VAR EligibleCohorts =
+    FILTER (
+        CALCULATETABLE (
+            VALUES ( cohort_retention[cohort_period] ),
+            REMOVEFILTERS ( cohort_retention[cohort_index] )
+        ),
+        EDATE ( cohort_retention[cohort_period], 2 ) <= LastMonth
+    )
+VAR CohortCustomers =
+    CALCULATE (
+        SUM ( cohort_retention[cohort_size] ),
+        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+        cohort_retention[cohort_index] = 0,
+        KEEPFILTERS ( EligibleCohorts )
+    )
+VAR ReturningCustomers =
+    CALCULATE (
+        SUM ( cohort_retention[active_customers] ),
+        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+        cohort_retention[cohort_index] = 2,
+        KEEPFILTERS ( EligibleCohorts )
+    )
+RETURN
+    DIVIDE ( ReturningCustomers, CohortCustomers )
 ```
 
 </details>
@@ -740,20 +846,34 @@ DIVIDE(Num, Den)
 <summary><code>Retention M3 %</code></summary>
 
 ```dax
-VAR Den =
-    CALCULATE(
-        SUM(cohort_retention[cohort_size]),
-        REMOVEFILTERS(cohort_retention[cohort_index]),
-        cohort_retention[cohort_index] = 0
+-- Share of each cohort that bought again in month 3 after the first purchase.
+-- Only cohorts whose month 3 falls on or before the last complete month are counted,
+-- so recent cohorts that cannot be observed yet do not pull the rate down.
+VAR LastMonth = [Last Complete Month]
+VAR EligibleCohorts =
+    FILTER (
+        CALCULATETABLE (
+            VALUES ( cohort_retention[cohort_period] ),
+            REMOVEFILTERS ( cohort_retention[cohort_index] )
+        ),
+        EDATE ( cohort_retention[cohort_period], 3 ) <= LastMonth
     )
-VAR Num =
-    CALCULATE(
-        SUM(cohort_retention[active_customers]),
-        REMOVEFILTERS(cohort_retention[cohort_index]),
-        cohort_retention[cohort_index] = 3
+VAR CohortCustomers =
+    CALCULATE (
+        SUM ( cohort_retention[cohort_size] ),
+        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+        cohort_retention[cohort_index] = 0,
+        KEEPFILTERS ( EligibleCohorts )
+    )
+VAR ReturningCustomers =
+    CALCULATE (
+        SUM ( cohort_retention[active_customers] ),
+        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+        cohort_retention[cohort_index] = 3,
+        KEEPFILTERS ( EligibleCohorts )
     )
 RETURN
-DIVIDE(Num, Den)
+    DIVIDE ( ReturningCustomers, CohortCustomers )
 ```
 
 </details>
@@ -762,34 +882,26 @@ DIVIDE(Num, Den)
 <summary><code>Avg Retention (M1-M3)</code></summary>
 
 ```dax
-VAR Den =
-    CALCULATE(
-        SUM(cohort_retention[cohort_size]),
-        REMOVEFILTERS(cohort_retention[cohort_index]),
-        cohort_retention[cohort_index] = 0
-    )
-VAR Num =
-    CALCULATE(
-        SUM(cohort_retention[active_customers]),
-        REMOVEFILTERS(cohort_retention[cohort_index]),
-        cohort_retention[cohort_index] IN {1,2,3}
-    )
-RETURN
-DIVIDE(Num, Den) / 3
+AVERAGEX (
+    { [Retention M1 %], [Retention M2 %], [Retention M3 %] },
+    [Value]
+)
 ```
 
 </details>
 
 <details>
-<summary><code>Churn M1 %</code></summary>
+<summary><code>No Repeat M1 %</code></summary>
 
 ```dax
+-- Share of each cohort that did NOT buy again in month 1.
+-- A marketplace has no contract end, so this is "no repeat purchase yet", not churn.
 1 - [Retention M1 %]
 ```
 
 </details>
 
-### Basket & cross-sell
+### 5. Basket
 
 <details>
 <summary><code>CrossSell Score</code></summary>

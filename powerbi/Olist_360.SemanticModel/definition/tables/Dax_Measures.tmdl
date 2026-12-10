@@ -6,17 +6,15 @@ table Dax_Measures
 		lineageTag: d03f1e3f-bbfe-4f83-bfd0-3398f7671847
 
 	measure 'Late Delivery Rate' = ```
-			
-			DIVIDE (
-			    CALCULATE ( [Total Orders], orders_features[is_late_delivery] = TRUE() ),
-			    [Total Orders]
-			)
-			
+			-- Late orders as a share of DELIVERED orders (cancelled or undelivered orders cannot be late)
+			DIVIDE ( [Late Orders], [Delivered Orders] )
 			```
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: fa96ee1e-9122-4e47-a6cc-be63ea4e8f1d
 
-	measure 'On-Time Rate' = 1 - [Late Delivery Rate]
+	measure 'On-Time Rate' = ```
+			DIVIDE ( [On Time Orders], [Delivered Orders] )
+			```
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: bec2c2e5-ec68-48e3-b707-63ba27366d1e
 
@@ -205,9 +203,14 @@ table Dax_Measures
 		formatString: 0
 		lineageTag: d8b91fe4-657f-408e-8499-189e055466c8
 
-	measure 'Total Revenue' =
-			
-			SUM ( orders_features[payment_revenue] )
+	measure 'Total Revenue' = ```
+			-- Gross merchandise value (GMV): what customers paid, including freight,
+			-- for all orders except cancelled and unavailable ones
+			CALCULATE (
+			    SUM ( orders_features[payment_revenue] ),
+			    NOT orders_features[order_status] IN { "canceled", "unavailable" }
+			)
+			```
 		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
 		lineageTag: ae9cb378-564c-411a-9111-da85e6f8df52
 
@@ -458,23 +461,19 @@ table Dax_Measures
 		lineageTag: 10af48b2-940f-4c1f-ad64-2f6406aa4ac4
 
 	measure 'Late Orders' = ```
-			
-			CALCULATE(
+			CALCULATE (
 			    [Total Orders],
-			    orders_features[is_late_delivery] = TRUE()
+			    orders_features[order_status] = "delivered",
+			    orders_features[is_late_delivery] = TRUE ()
 			)
-			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 3d7b656e-9430-4986-86bc-f9cc0b8911cf
 
-	measure 'On Time Orders' =
-			
-			CALCULATE(
-			    [Total Orders],
-			    orders_features[is_late_delivery] = FALSE()
-			)
-		formatString: 0
+	measure 'On Time Orders' = ```
+			[Delivered Orders] - [Late Orders]
+			```
+		formatString: #,0
 		lineageTag: 1fd079cc-d9c2-4dfb-b135-6a09193e5b20
 
 	measure 'Avg Review Score (Order Level)' = ```
@@ -489,29 +488,15 @@ table Dax_Measures
 		lineageTag: 818f9ab1-ae9f-4251-b4fb-79f5de11d3c3
 
 	measure 'Late Orders Prev Month' = ```
-			
-			CALCULATE(
-			    CALCULATE(
-			        [Total Orders],
-			        orders_features[is_late_delivery] = TRUE()
-			    ),
-			    DATEADD( Calendar[Date], -1, MONTH )
-			)
-			
+			CALCULATE ( [Late Orders], DATEADD ( Calendar[Date], -1, MONTH ) )
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 689f2617-105c-48f1-b89c-64e354de5498
 
-	measure 'Late Orders Prev Year' =
-			
-			CALCULATE(
-			    CALCULATE(
-			        [Total Orders],
-			        orders_features[is_late_delivery] = TRUE()
-			    ),
-			    DATEADD( Calendar[Date], -1, YEAR )
-			)
-		formatString: 0
+	measure 'Late Orders Prev Year' = ```
+			CALCULATE ( [Late Orders], DATEADD ( Calendar[Date], -1, YEAR ) )
+			```
+		formatString: #,0
 		lineageTag: c349977a-a403-49e5-8873-c84b62fd45f2
 
 	measure 'Total Cohort Size' =
@@ -524,79 +509,107 @@ table Dax_Measures
 		lineageTag: bf7929f5-6053-4db8-9d52-fb6046b176ed
 
 	measure 'Retention M1 %' = ```
-			
-			VAR Den =
-			    CALCULATE(
-			        SUM(cohort_retention[cohort_size]),
-			        REMOVEFILTERS(cohort_retention[cohort_index]),
-			        cohort_retention[cohort_index] = 0
+			-- Share of each cohort that bought again in month 1 after the first purchase.
+			-- Only cohorts whose month 1 falls on or before the last complete month are counted,
+			-- so recent cohorts that cannot be observed yet do not pull the rate down.
+			VAR LastMonth = [Last Complete Month]
+			VAR EligibleCohorts =
+			    FILTER (
+			        CALCULATETABLE (
+			            VALUES ( cohort_retention[cohort_period] ),
+			            REMOVEFILTERS ( cohort_retention[cohort_index] )
+			        ),
+			        EDATE ( cohort_retention[cohort_period], 1 ) <= LastMonth
 			    )
-			VAR Num =
-			    CALCULATE(
-			        SUM(cohort_retention[active_customers]),
-			        REMOVEFILTERS(cohort_retention[cohort_index]),
-			        cohort_retention[cohort_index] = 1
+			VAR CohortCustomers =
+			    CALCULATE (
+			        SUM ( cohort_retention[cohort_size] ),
+			        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+			        cohort_retention[cohort_index] = 0,
+			        KEEPFILTERS ( EligibleCohorts )
+			    )
+			VAR ReturningCustomers =
+			    CALCULATE (
+			        SUM ( cohort_retention[active_customers] ),
+			        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+			        cohort_retention[cohort_index] = 1,
+			        KEEPFILTERS ( EligibleCohorts )
 			    )
 			RETURN
-			DIVIDE(Num, Den)
-			
+			    DIVIDE ( ReturningCustomers, CohortCustomers )
 			```
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 3e9b935f-32b2-4ef4-85d7-9a2f58c1d0a0
 
 	measure 'Retention M3 %' = ```
-			
-			VAR Den =
-			    CALCULATE(
-			        SUM(cohort_retention[cohort_size]),
-			        REMOVEFILTERS(cohort_retention[cohort_index]),
-			        cohort_retention[cohort_index] = 0
+			-- Share of each cohort that bought again in month 3 after the first purchase.
+			-- Only cohorts whose month 3 falls on or before the last complete month are counted,
+			-- so recent cohorts that cannot be observed yet do not pull the rate down.
+			VAR LastMonth = [Last Complete Month]
+			VAR EligibleCohorts =
+			    FILTER (
+			        CALCULATETABLE (
+			            VALUES ( cohort_retention[cohort_period] ),
+			            REMOVEFILTERS ( cohort_retention[cohort_index] )
+			        ),
+			        EDATE ( cohort_retention[cohort_period], 3 ) <= LastMonth
 			    )
-			VAR Num =
-			    CALCULATE(
-			        SUM(cohort_retention[active_customers]),
-			        REMOVEFILTERS(cohort_retention[cohort_index]),
-			        cohort_retention[cohort_index] = 3
+			VAR CohortCustomers =
+			    CALCULATE (
+			        SUM ( cohort_retention[cohort_size] ),
+			        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+			        cohort_retention[cohort_index] = 0,
+			        KEEPFILTERS ( EligibleCohorts )
+			    )
+			VAR ReturningCustomers =
+			    CALCULATE (
+			        SUM ( cohort_retention[active_customers] ),
+			        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+			        cohort_retention[cohort_index] = 3,
+			        KEEPFILTERS ( EligibleCohorts )
 			    )
 			RETURN
-			DIVIDE(Num, Den)
-			
+			    DIVIDE ( ReturningCustomers, CohortCustomers )
 			```
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 317d0bf5-b333-4537-87f8-504c8890fd45
 
-	measure 'Avg Retention (M1-M3)' =
-			
-			VAR Den =
-			    CALCULATE(
-			        SUM(cohort_retention[cohort_size]),
-			        REMOVEFILTERS(cohort_retention[cohort_index]),
-			        cohort_retention[cohort_index] = 0
-			    )
-			VAR Num =
-			    CALCULATE(
-			        SUM(cohort_retention[active_customers]),
-			        REMOVEFILTERS(cohort_retention[cohort_index]),
-			        cohort_retention[cohort_index] IN {1,2,3}
-			    )
-			RETURN
-			DIVIDE(Num, Den) / 3
+	measure 'Avg Retention (M1-M3)' = ```
+			AVERAGEX (
+			    { [Retention M1 %], [Retention M2 %], [Retention M3 %] },
+			    [Value]
+			)
+			```
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f9d9c2a7-7227-4fac-af7b-e552846fbba6
 
-	measure 'Churn M1 %' =
-			
+	measure 'No Repeat M1 %' = ```
+			-- Share of each cohort that did NOT buy again in month 1.
+			-- A marketplace has no contract end, so this is "no repeat purchase yet", not churn.
 			1 - [Retention M1 %]
+			```
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: a9650d98-10ca-40c6-ac84-96177324ec04
 
 	/// Share of the cohort still active at a given month index; totals are weighted averages instead of summed percentages
-	measure 'Retention Rate %' =
-			
-			DIVIDE (
-			    SUM ( cohort_retention[active_customers] ),
-			    SUM ( cohort_retention[cohort_size] )
-			)
+	measure 'Retention Rate %' = ```
+			-- Share of the cohort that bought again in a given month index.
+			-- Cells after the last complete month are left blank (not observed yet).
+			VAR Rate =
+			    DIVIDE (
+			        SUM ( cohort_retention[active_customers] ),
+			        SUM ( cohort_retention[cohort_size] )
+			    )
+			VAR IsUnobserved =
+			    HASONEVALUE ( cohort_retention[cohort_period] )
+			        && HASONEVALUE ( cohort_retention[cohort_index] )
+			        && EDATE (
+			            VALUES ( cohort_retention[cohort_period] ),
+			            VALUES ( cohort_retention[cohort_index] )
+			        ) > [Last Complete Month]
+			RETURN
+			    IF ( IsUnobserved, BLANK (), Rate )
+			```
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Cohort
 		lineageTag: 1fa12f3e-894c-4256-a392-7fd3ac2a79be
@@ -612,6 +625,75 @@ table Dax_Measures
 			```
 		formatString: 0.000
 		lineageTag: c5ff8e1a-4f3f-4c3d-98b2-f2b49054b70b
+
+	measure 'Delivered Orders' = ```
+			CALCULATE (
+			    [Total Orders],
+			    orders_features[order_status] = "delivered"
+			)
+			```
+		formatString: #,0
+		lineageTag: bebd9154-24c6-4205-a16c-1ffdfde00e9e
+
+	measure 'Last Complete Month' = ```
+			-- Order data after August 2018 is only a handful of test orders (Sep: 16, Oct: 4),
+			-- so August 2018 is the last month that can be observed in full.
+			DATE ( 2018, 8, 1 )
+			```
+		formatString: yyyy-mm
+		lineageTag: 07f84289-e6c2-45ae-9790-dbfe963f1f81
+
+	measure 'Product Revenue' = ```
+			-- Item prices only (no freight), same order scope as Total Revenue
+			CALCULATE (
+			    SUM ( orders_features[order_items_total_price] ),
+			    NOT orders_features[order_status] IN { "canceled", "unavailable" }
+			)
+			```
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
+		lineageTag: 6868c796-d623-44bc-801b-a3d06dea8b0b
+
+	measure 'Freight Revenue' = ```
+			CALCULATE (
+			    SUM ( orders_features[order_items_total_freight] ),
+			    NOT orders_features[order_status] IN { "canceled", "unavailable" }
+			)
+			```
+		formatString: \R\$ #,0.00;(\R\$ #,0.00);\R\$ #,0.00
+		lineageTag: 1b9989bf-1cec-4b79-9cfd-793993a74986
+
+	measure 'Retention M2 %' = ```
+			-- Share of each cohort that bought again in month 2 after the first purchase.
+			-- Only cohorts whose month 2 falls on or before the last complete month are counted,
+			-- so recent cohorts that cannot be observed yet do not pull the rate down.
+			VAR LastMonth = [Last Complete Month]
+			VAR EligibleCohorts =
+			    FILTER (
+			        CALCULATETABLE (
+			            VALUES ( cohort_retention[cohort_period] ),
+			            REMOVEFILTERS ( cohort_retention[cohort_index] )
+			        ),
+			        EDATE ( cohort_retention[cohort_period], 2 ) <= LastMonth
+			    )
+			VAR CohortCustomers =
+			    CALCULATE (
+			        SUM ( cohort_retention[cohort_size] ),
+			        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+			        cohort_retention[cohort_index] = 0,
+			        KEEPFILTERS ( EligibleCohorts )
+			    )
+			VAR ReturningCustomers =
+			    CALCULATE (
+			        SUM ( cohort_retention[active_customers] ),
+			        REMOVEFILTERS ( cohort_retention[cohort_index] ),
+			        cohort_retention[cohort_index] = 2,
+			        KEEPFILTERS ( EligibleCohorts )
+			    )
+			RETURN
+			    DIVIDE ( ReturningCustomers, CohortCustomers )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9231e29d-71a7-4a49-a08b-2c01877f7f9b
 
 	column Dummy
 		isHidden
