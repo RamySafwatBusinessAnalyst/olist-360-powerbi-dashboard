@@ -1,6 +1,6 @@
 # DAX Measures
 
-All **45 measures** of the Power BI model (table `Dax_Measures` in [`Olis_360.SemanticModel`](Olis_360.SemanticModel/)).
+All **45 measures** of the Power BI model (table `Dax_Measures` in [`Olist_360.SemanticModel`](Olist_360.SemanticModel/)).
 Generated from the model files, so the DAX below is exactly what the report uses.
 
 ## Overview
