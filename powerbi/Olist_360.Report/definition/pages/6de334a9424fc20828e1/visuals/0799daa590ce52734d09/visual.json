@@ -131,7 +131,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category_A'"
+                  "Value": "'Category A'"
                 }
               }
             },

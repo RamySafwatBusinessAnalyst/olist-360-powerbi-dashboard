@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segments'"
+                  "Value": "'Segment'"
                 }
               }
             },

@@ -1,7 +1,7 @@
 # DAX Measures
 
 All **50 measures** of the Power BI model (table `Dax_Measures` in [`Olist_360.SemanticModel`](Olist_360.SemanticModel/)).
-Generated from the model files, so the DAX below is exactly what the report uses.
+Generated from the model files, so the DAX below is exactly what the report uses. Each measure has the same description and display folder in the model (visible in Power BI Desktop when you hover over a measure).
 
 KPI definitions used across the README, report and dashboard are in [docs/kpi_definitions.md](../docs/kpi_definitions.md).
 

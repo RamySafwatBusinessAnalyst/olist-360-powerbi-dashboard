@@ -66,7 +66,7 @@ table core_payments_clean
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectFolder & "Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\core_payments_clean.xls"),[Delimiter=","]),
+				    Source = Csv.Document(File.Contents(ProjectFolder & "clean_exports\core_payments_clean.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"payment_sequential", Int64.Type}, {"payment_type", type text}, {"payment_installments", Int64.Type}, {"payment_value", type number}, {"dq_payment_value_non_positive", type logical}, {"dq_payment_installments_non_positive", type logical}})
 				in

@@ -49,11 +49,6 @@ table core_reviews_clean
 		summarizeBy: none
 		sourceColumn: review_creation_date
 
-		variation Variation
-			isDefault
-			relationship: 0996decc-6a4e-40c2-a573-760c9e91d017
-			defaultHierarchy: LocalDateTable_f7e2248e-2a3e-4afc-a10d-1e21fcdcb04e.'Date Hierarchy'
-
 		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
@@ -68,11 +63,6 @@ table core_reviews_clean
 		lineageTag: da2df01c-d500-4670-ae13-e0ce017b55c3
 		summarizeBy: none
 		sourceColumn: review_answer_timestamp
-
-		variation Variation
-			isDefault
-			relationship: 8fb69c8c-903b-4155-847e-9655fc239214
-			defaultHierarchy: LocalDateTable_3cf8504c-b2c3-47b9-8376-4b4be8296b11.'Date Hierarchy'
 
 		changedProperty = DataType
 
@@ -132,7 +122,7 @@ table core_reviews_clean
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectFolder & "Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\core_reviews_clean.xls"),[Delimiter=","]),
+				    Source = Csv.Document(File.Contents(ProjectFolder & "clean_exports\core_reviews_clean.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"review_id", type text}, {"order_id", type text}, {"review_score", Int64.Type}, {"review_comment_title", type text}, {"review_comment_message", type text}, {"review_creation_date", type datetime}, {"review_answer_timestamp", type datetime}, {"review_row_id", Int64.Type}, {"has_review_comment_title", type logical}, {"has_review_comment_message", type logical}, {"has_any_review_text", type logical}, {"dq_review_creation_after_answer", type logical}})
 				in

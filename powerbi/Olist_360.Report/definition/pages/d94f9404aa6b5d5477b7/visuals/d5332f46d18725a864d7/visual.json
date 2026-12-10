@@ -68,8 +68,8 @@
                 }
               },
               "queryRef": "Min(order_items_category_features.order_id)",
-              "nativeQueryRef": "No. Of  Orders",
-              "displayName": "No. Of  Orders"
+              "nativeQueryRef": "Orders",
+              "displayName": "Orders"
             },
             {
               "field": {

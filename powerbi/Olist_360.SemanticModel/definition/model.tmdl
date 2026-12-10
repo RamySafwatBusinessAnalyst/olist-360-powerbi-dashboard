@@ -6,61 +6,31 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["ProjectFolder","customer_features","ref_category_translation","Geo_Customer","results_table","results_table_2","results_table_3","results_table_4","results_table_5","orders_features","order_items_category_features","cohort_retention","strong_basket_rules","core_customers_clean","core_order_items_clean","core_orders_clean","core_payments_clean","core_products_clean","core_reviews_clean","core_sellers_clean","ref_category_translation_clean","basket_features","Geo_Seller"]
+annotation PBI_QueryOrder = ["ProjectFolder","customer_features","ref_category_translation","Geo_Customer","orders_features","order_items_category_features","cohort_retention","strong_basket_rules","core_customers_clean","core_order_items_clean","core_orders_clean","core_payments_clean","core_products_clean","core_reviews_clean","core_sellers_clean","ref_category_translation_clean","basket_features","Geo_Seller"]
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table DateTableTemplate_2d7a479c-7667-45f3-a4b5-c788fe41395c
 ref table customer_features
-ref table LocalDateTable_0fb8a026-912e-4b9c-9b70-2d337b99554f
-ref table LocalDateTable_4f13fb81-1a28-4dfc-b736-eff24410e202
-ref table LocalDateTable_8c2b385d-991c-4514-b3f3-f79441b23281
 ref table ref_category_translation
 ref table Geo_Customer
-ref table results_table
-ref table results_table_2
-ref table results_table_3
-ref table results_table_4
-ref table results_table_5
 ref table orders_features
-ref table LocalDateTable_f1a017b4-5b45-462c-aba8-ac2f46349f64
-ref table LocalDateTable_521c502d-b1bf-4cf2-accf-5e54b4b48962
-ref table LocalDateTable_84dcedd8-f179-4b7c-89f2-6a990e59d191
-ref table LocalDateTable_b4b3e1de-edc4-4dc0-9081-ed23d6796bb1
-ref table LocalDateTable_c6003803-9af6-431e-9cc7-78cb4497cc22
-ref table LocalDateTable_4aa19375-2d58-4b94-88ad-0525f0e9a5d3
-ref table LocalDateTable_b3019bd7-09dd-41f0-a172-bd48ca0906bc
 ref table order_items_category_features
-ref table LocalDateTable_c836d7df-9533-455d-ae43-513900a9c903
 ref table cohort_retention
-ref table LocalDateTable_eace87ce-e38f-4a56-bac8-afe4d414eac0
 ref table strong_basket_rules
 ref table core_customers_clean
 ref table core_order_items_clean
-ref table LocalDateTable_5ce30d94-b29f-407e-bd79-72fcd5fa12aa
 ref table core_orders_clean
-ref table LocalDateTable_902f3239-37be-4bb4-b901-a8f99d58072c
-ref table LocalDateTable_4f1a53ae-f871-446b-a070-abf8b2219f9a
-ref table LocalDateTable_16774a8c-2ed9-4850-a226-af713a2fbd77
-ref table LocalDateTable_6402691a-f3d3-45c2-91a1-3007ae30f75a
-ref table LocalDateTable_bbb79e30-8630-4c2e-82a7-5ffe93a24476
 ref table core_payments_clean
 ref table core_products_clean
 ref table core_reviews_clean
-ref table LocalDateTable_f7e2248e-2a3e-4afc-a10d-1e21fcdcb04e
-ref table LocalDateTable_3cf8504c-b2c3-47b9-8376-4b4be8296b11
 ref table core_sellers_clean
 ref table ref_category_translation_clean
 ref table basket_features
 ref table Geo_Seller
 ref table Calendar
-ref table LocalDateTable_f93d2a4c-96ea-46e1-a51a-8ea8d67768fd
-ref table LocalDateTable_1271ffd8-c208-47a8-bf11-aa35a7e31b21
 ref table Dax_Measures
-ref table LocalDateTable_3d00da99-9f78-410e-8c99-9e706094bbc4
-ref table LocalDateTable_91b7ea05-87a7-458d-a4a6-a3bbeca0161c
 
 ref cultureInfo en-US
 

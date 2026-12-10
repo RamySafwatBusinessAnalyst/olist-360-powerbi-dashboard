@@ -21,12 +21,13 @@ table ref_category_translation
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectFolder & "Data_Processed\Python_Output\2. Output _EDA\Raw_clean Python_output)\ref_category_translation.xls"),[Delimiter=","]),
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi_exports\raw_clean\ref_category_translation.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}}),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_category_name", type text}, {"product_category_name_english", type text}})
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_category_name", type text}, {"product_category_name_english", type text}}),
+				    #"Clean Category Names" = Table.TransformColumns(#"Changed Type1", {{"product_category_name_english", each if _ = null then null else Text.Proper(Text.Replace(_, "_", " ")), type text}})
 				in
-				    #"Changed Type1"
+				    #"Clean Category Names"
 
 	annotation PBI_ResultType = Table
 

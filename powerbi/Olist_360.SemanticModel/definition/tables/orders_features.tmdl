@@ -32,11 +32,6 @@ table orders_features
 		summarizeBy: none
 		sourceColumn: order_purchase_timestamp
 
-		variation Variation
-			isDefault
-			relationship: bc62b15d-bad5-4073-a7c3-81d6dd236de1
-			defaultHierarchy: LocalDateTable_f1a017b4-5b45-462c-aba8-ac2f46349f64.'Date Hierarchy'
-
 		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
@@ -51,11 +46,6 @@ table orders_features
 		lineageTag: 311f86fc-fc86-40f0-a70e-82793778f6d3
 		summarizeBy: none
 		sourceColumn: order_approved_at
-
-		variation Variation
-			isDefault
-			relationship: defc7401-a80f-498e-aa96-a0cef66cd233
-			defaultHierarchy: LocalDateTable_521c502d-b1bf-4cf2-accf-5e54b4b48962.'Date Hierarchy'
 
 		changedProperty = DataType
 
@@ -72,11 +62,6 @@ table orders_features
 		summarizeBy: none
 		sourceColumn: order_delivered_carrier_date
 
-		variation Variation
-			isDefault
-			relationship: 68fc294e-fdea-4e15-bfda-8c8a6887b1fa
-			defaultHierarchy: LocalDateTable_84dcedd8-f179-4b7c-89f2-6a990e59d191.'Date Hierarchy'
-
 		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
@@ -92,11 +77,6 @@ table orders_features
 		summarizeBy: none
 		sourceColumn: order_delivered_customer_date
 
-		variation Variation
-			isDefault
-			relationship: e40462b2-4f7e-41e2-94de-d2f562a33390
-			defaultHierarchy: LocalDateTable_b4b3e1de-edc4-4dc0-9081-ed23d6796bb1.'Date Hierarchy'
-
 		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
@@ -111,11 +91,6 @@ table orders_features
 		lineageTag: 8a20ada8-9641-4b4b-8cac-8347183c9350
 		summarizeBy: none
 		sourceColumn: order_estimated_delivery_date
-
-		variation Variation
-			isDefault
-			relationship: 7cc98554-8750-409e-87a7-1efa13050ec0
-			defaultHierarchy: LocalDateTable_c6003803-9af6-431e-9cc7-78cb4497cc22.'Date Hierarchy'
 
 		changedProperty = DataType
 
@@ -386,11 +361,6 @@ table orders_features
 		summarizeBy: none
 		sourceColumn: purchase_year_month
 
-		variation Variation
-			isDefault
-			relationship: 82f6e064-0bd5-4a27-8fb7-05fdbbc0101c
-			defaultHierarchy: LocalDateTable_4aa19375-2d58-4b94-88ad-0525f0e9a5d3.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -458,11 +428,6 @@ table orders_features
 		summarizeBy: none
 		sourceColumn: cohort_month
 
-		variation Variation
-			isDefault
-			relationship: ebd080de-8000-42f7-8088-95faf27e8d74
-			defaultHierarchy: LocalDateTable_b3019bd7-09dd-41f0-a172-bd48ca0906bc.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -488,11 +453,6 @@ table orders_features
 		lineageTag: d78b266e-180d-4490-8459-ab5fe94785fc
 		summarizeBy: none
 
-		variation Variation
-			isDefault
-			relationship: b04fd2ad-c46f-4072-b202-e2aabcd7532b
-			defaultHierarchy: LocalDateTable_1271ffd8-c208-47a8-bf11-aa35a7e31b21.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -517,7 +477,7 @@ table orders_features
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectFolder & "Data_Processed\Python_Output\2. Output _EDA\Feature_metrics(Python_output)\orders_features.xls"),[Delimiter=","]),
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi_exports\features_metrics\orders_features.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_approved_at", type datetime}, {"order_delivered_carrier_date", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}, {"dq_delivered_missing_approved_at", type logical}, {"dq_delivered_missing_carrier_date", type logical}, {"dq_delivered_missing_customer_date", type logical}, {"dq_delivered_any_missing_critical_date", type logical}, {"dq_purchase_after_approval", type logical}, {"dq_approval_after_carrier", type logical}, {"dq_carrier_after_customer", type logical}, {"dq_purchase_after_customer_delivery", type logical}, {"dq_purchase_after_estimated_delivery", type logical}, {"order_items_total_price", type number}, {"order_items_total_freight", type number}, {"order_items_total_value", type number}, {"basket_size", Int64.Type}, {"unique_products_count", Int64.Type}, {"unique_sellers_count", Int64.Type}, {"payment_revenue", type number}, {"payment_rows_count", Int64.Type}, {"max_payment_installments", Int64.Type}, {"payment_types_count", Int64.Type}, {"customer_unique_id", type text}, {"customer_city", type text}, {"customer_state", type text}, {"has_geolocation_match", type logical}, {"purchase_date", type date}, {"purchase_year", Int64.Type}, {"purchase_month", Int64.Type}, {"purchase_quarter", Int64.Type}, {"purchase_weekday", type text}, {"purchase_year_month", type date}, {"item_based_revenue", type number}, {"payment_vs_item_revenue_diff", type number}, {"delivery_days", Int64.Type}, {"estimated_delivery_days", Int64.Type}, {"delivery_delay_days", Int64.Type}, {"is_late_delivery", type logical}, {"cohort_month", type date}, {"is_repeat_customer", type logical}})
 				in
