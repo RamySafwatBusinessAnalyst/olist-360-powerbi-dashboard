@@ -119,7 +119,7 @@ Each insight follows the pattern **number → what it means → action**. Every 
 
 ## Dashboard
 
-Built in Power BI with page navigation, slicers (period, state, category, segment), month/quarter/year comparisons and drill-downs.
+Built in Power BI with page navigation, slicers (period, state, category, segment), month/quarter/year comparisons and drill-downs. All 8 pages are also in one [PDF export](dashboards/olist-360-dashboard.pdf).
 
 <details>
 <summary><b>Show all 8 dashboard pages</b></summary>
@@ -198,7 +198,9 @@ olist-360-powerbi-dashboard/
 │   ├── Olist_360.SemanticModel/ data model and DAX measures (TMDL)
 │   └── measures.md              list of all DAX measures
 ├── docs/kpi_definitions.md      one definition per KPI + impact assumptions
-├── dashboards/screenshots/      one image per dashboard page
+├── dashboards/
+│   ├── screenshots/             one image per dashboard page (2,400 px)
+│   └── olist-360-dashboard.pdf  all 8 pages exported from Power BI
 ├── assets/charts/               README charts (built by notebook 02)
 ├── assets/brand/                social preview image
 ├── report/
