@@ -263,7 +263,7 @@ table Dax_Measures
 			)
 			
 			```
-		formatString: 0
+		formatString: #,0
 		displayFolder: 1. Sales
 		lineageTag: 47a299fc-1834-41d1-b22f-3afdaa751f9d
 
@@ -686,13 +686,13 @@ table Dax_Measures
 			        SUM ( cohort_retention[active_customers] ),
 			        SUM ( cohort_retention[cohort_size] )
 			    )
+			VAR CohortStart = SELECTEDVALUE ( cohort_retention[cohort_period] )
+			VAR MonthIndex = SELECTEDVALUE ( cohort_retention[cohort_index] )
+			-- SELECTEDVALUE returns blank on totals, so the check only runs on single cells.
 			VAR IsUnobserved =
-			    HASONEVALUE ( cohort_retention[cohort_period] )
-			        && HASONEVALUE ( cohort_retention[cohort_index] )
-			        && EDATE (
-			            VALUES ( cohort_retention[cohort_period] ),
-			            VALUES ( cohort_retention[cohort_index] )
-			        ) > [Last Complete Month]
+			    NOT ISBLANK ( CohortStart )
+			        && NOT ISBLANK ( MonthIndex )
+			        && EDATE ( CohortStart, MonthIndex ) > [Last Complete Month]
 			RETURN
 			    IF ( IsUnobserved, BLANK (), Rate )
 			```
