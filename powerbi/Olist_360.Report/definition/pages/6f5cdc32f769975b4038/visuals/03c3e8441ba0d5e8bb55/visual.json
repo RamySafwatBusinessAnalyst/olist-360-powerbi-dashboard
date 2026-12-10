@@ -213,7 +213,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Time_Period'"
+                  "Value": "'Period'"
                 }
               }
             },

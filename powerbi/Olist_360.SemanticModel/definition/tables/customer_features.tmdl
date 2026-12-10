@@ -16,11 +16,6 @@ table customer_features
 		summarizeBy: none
 		sourceColumn: first_purchase_date
 
-		variation Variation
-			isDefault
-			relationship: 04accae3-9445-43a8-b375-83f7d5da6f2b
-			defaultHierarchy: LocalDateTable_0fb8a026-912e-4b9c-9b70-2d337b99554f.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -31,11 +26,6 @@ table customer_features
 		lineageTag: c17f2f72-69f8-4a70-aac3-bced5fdce605
 		summarizeBy: none
 		sourceColumn: last_purchase_date
-
-		variation Variation
-			isDefault
-			relationship: b3c9bb23-1e76-4fc4-a655-bb1771b73950
-			defaultHierarchy: LocalDateTable_4f13fb81-1a28-4dfc-b736-eff24410e202.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -110,11 +100,6 @@ table customer_features
 		lineageTag: 3bcf0ee3-2f6c-4f9b-8a95-b4c2439c2dbe
 		summarizeBy: none
 		sourceColumn: cohort_month
-
-		variation Variation
-			isDefault
-			relationship: 02ac1fe9-1496-4659-8c09-5a679ec7f2ba
-			defaultHierarchy: LocalDateTable_8c2b385d-991c-4514-b3f3-f79441b23281.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -206,7 +191,7 @@ table customer_features
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectFolder & "Data_Processed\Python_Output\2. Output _EDA\Feature_metrics(Python_output)\customer_features.xls"),[Delimiter=","]),
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi_exports\features_metrics\customer_features.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_unique_id", type text}, {"first_purchase_date", type datetime}, {"last_purchase_date", type datetime}, {"total_orders", Int64.Type}, {"total_revenue", type number}, {"average_order_value", type number}, {"customer_state", type text}, {"customer_city", type text}, {"is_repeat_customer", type logical}, {"customer_tenure_days", Int64.Type}, {"cohort_month", type date}, {"recency", Int64.Type}, {"frequency", Int64.Type}, {"monetary", type number}, {"recency_score", Int64.Type}, {"frequency_score", Int64.Type}, {"monetary_score", Int64.Type}, {"rfm_score", Int64.Type}, {"rfm_total_score", Int64.Type}, {"rfm_segment", type text}})
 				in

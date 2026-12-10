@@ -417,7 +417,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales Trend'"
+                  "Value": "'Sales Trend (2016 and 2018 are partial years)'"
                 }
               }
             },

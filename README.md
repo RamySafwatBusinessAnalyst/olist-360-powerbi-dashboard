@@ -48,7 +48,7 @@ flowchart LR
     A["Kaggle<br/>9 CSV files"] --> B[("MySQL 8<br/>raw → core / ref tables<br/>quality checks, keys<br/>18 SQL scripts")]
     B --> C["Python – notebook 01<br/>data quality<br/>(flags, not deletes)"]
     C --> D["Python – notebook 02<br/>features, EDA,<br/>6 hypothesis tests"]
-    D --> E["Power BI<br/>data model, 45 DAX measures,<br/>8 dashboard pages"]
+    D --> E["Power BI<br/>data model, 50 DAX measures,<br/>8 dashboard pages"]
     D --> F["Insights &<br/>recommendations"]
     E --> F
 ```
@@ -58,7 +58,7 @@ flowchart LR
 | 1. SQL | Load the CSV files, check data quality, build clean tables with real dates, add primary and foreign keys | [`sql/`](sql/README.md) |
 | 2. Data quality | Check dates, missing values, duplicates, links between tables and business rules; flag problems | [`01_data_quality.ipynb`](notebooks/01_data_quality.ipynb) |
 | 3. Analysis | Order, customer, RFM, cohort and basket features; EDA; 6 hypothesis tests with effect sizes and robustness checks | [`02_feature_engineering_eda.ipynb`](notebooks/02_feature_engineering_eda.ipynb) |
-| 4. Dashboard | Data model, 45 DAX measures ([list](powerbi/measures.md)), 8 interactive pages | [`powerbi/`](powerbi/) |
+| 4. Dashboard | Data model, 50 DAX measures ([list](powerbi/measures.md)), 8 interactive pages | [`powerbi/`](powerbi/) |
 | 5. Report | 2-page executive summary and full write-up of findings | [`report/`](report/) |
 
 ---
@@ -129,7 +129,7 @@ Built in Power BI with page navigation, slicers (period, state, category, segmen
 | Data quality | Missing values, duplicates, orphan records, date and numeric business rules – issues flagged and documented |
 | Statistics | Mann–Whitney U, Kruskal–Wallis, chi-square, effect sizes (Cliff's delta, Cramér's V), regression with controls |
 | Analytics | RFM segmentation, cohort retention, market-basket analysis (support, confidence, lift) |
-| Power BI | Data modelling, 45 DAX measures (time intelligence, Pareto, cohorts), interactive design |
+| Power BI | Data modelling, 50 DAX measures (time intelligence, Pareto, cohorts), interactive design |
 
 ---
 
@@ -142,7 +142,7 @@ Built in Power BI with page navigation, slicers (period, state, category, segmen
    pip install -r requirements.txt
    ```
    Then run `notebooks/01_data_quality.ipynb` and `notebooks/02_feature_engineering_eda.ipynb` from top to bottom ([details](notebooks/README.md)).
-4. **Power BI:** open `powerbi/Olist_360.pbip` in Power BI Desktop, set the **ProjectFolder** parameter to your data folder, and click **Refresh**.
+4. **Power BI:** open `powerbi/Olist_360.pbip` in Power BI Desktop, set the **ProjectFolder** parameter to the repository's `notebooks\` folder and click **Refresh**. The report reads the notebook outputs directly ([details](notebooks/README.md#refreshing-the-power-bi-report)).
 
 ---
 

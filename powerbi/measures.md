@@ -1,7 +1,7 @@
 # DAX Measures
 
-All **50 measures** of the Power BI model (table `Dax_Measures` in [`Olist_360.SemanticModel`](Olist_360.SemanticModel/)).
-Generated from the model files, so the DAX below is exactly what the report uses.
+All **62 measures** of the Power BI model (table `Dax_Measures` in [`Olist_360.SemanticModel`](Olist_360.SemanticModel/)).
+Generated from the model files, so the DAX below is exactly what the report uses. Each measure has the same description and display folder in the model (visible in Power BI Desktop when you hover over a measure).
 
 KPI definitions used across the README, report and dashboard are in [docs/kpi_definitions.md](../docs/kpi_definitions.md).
 
@@ -14,26 +14,28 @@ KPI definitions used across the README, report and dashboard are in [docs/kpi_de
 | `Total Revenue` | Gross merchandise value (GMV): customer payments including freight, for all orders except cancelled and unavailable ones (R$) | R$ #,0.00 |
 | `Product Revenue` | Item prices only, without freight, same order scope as Total Revenue (R$) | R$ #,0.00 |
 | `Freight Revenue` | Freight charged to customers, same order scope as Total Revenue (R$) | R$ #,0.00 |
-| `Total Orders` | Number of distinct orders | 0 |
+| `Total Orders` | Number of distinct orders | #,0 |
 | `AOV` | Average order value = revenue ÷ orders, for the orders in the current filter (R$) | R$ #,0.00 |
 | `Revenue Growth % (Auto)` | Growth vs the previous month, quarter or year; adapts to the level shown in the chart | 0.00% |
 | `Revenue Moving Avg (Auto)` | Moving average of revenue (3 months, 2 quarters or 2 years, depending on the level shown) | R$ #,0.00 |
 | `AOV Prev Month` | AOV in the previous month | R$ #,0.00 |
 | `AOV Prev Year` | AOV in the same period last year | R$ #,0.00 |
+| `AOV MoM %` | Change in average order value vs the previous month | ▲ 0.0%;▼ 0.0% |
+| `AOV YoY %` | Change in average order value vs the same period last year | ▲ 0.0%;▼ 0.0% |
 
 ### 2. Category
 
 | Measure | What it shows | Format |
 |---|---|---|
 | `Category_Revenue` | Revenue of the orders that contain the selected categories | R$ #,0.00 |
-| `Category_Orders` | Orders that contain the selected categories | 0 |
+| `Category_Orders` | Orders that contain the selected categories | #,0 |
 | `Category Rank` | Rank of each category by revenue | 0 |
 | `Cumulative Category Revenue` | Running total of revenue from the top category down (Pareto) | R$ #,0.00 |
 | `Cumulative Revenue %` | Running share of revenue (Pareto curve) | 0.00% |
 | `Category Revenue Prev Month` | Category revenue in the previous month | R$ #,0.00 |
 | `Category Revenue Prev Year` | Category revenue in the same period last year | R$ #,0.00 |
-| `Category_Revenue MoM %` | Month-over-month change in category revenue | 0.00% |
-| `Category Revenue YoY %` | Year-over-year change in category revenue | 0.00% |
+| `Category_Revenue MoM %` | Month-over-month change in category revenue | ▲ 0.0%;▼ 0.0% |
+| `Category Revenue YoY %` | Year-over-year change in category revenue | ▲ 0.0%;▼ 0.0% |
 | `Category_Revenue YTD` | Category revenue year to date | R$ #,0.00 |
 | `Category_Revenue Prev Quarter` | Category revenue in the previous quarter | R$ #,0.00 |
 | `Category_Revenue QoQ %` | Quarter-over-quarter change in category revenue | 0.00% |
@@ -42,8 +44,8 @@ KPI definitions used across the README, report and dashboard are in [docs/kpi_de
 | `Category_Revenue QTD YoY %` | Quarter-to-date change in category revenue vs last year | 0.00% |
 | `Category Orders Prev Month` | Category orders in the previous month | 0 |
 | `Category Orders Prev Year` | Category orders in the same period last year | 0 |
-| `Category Orders MoM %` | Month-over-month change in category orders | 0.00% |
-| `Category Orders YoY %` | Year-over-year change in category orders | 0.00% |
+| `Category Orders MoM %` | Month-over-month change in category orders | ▲ 0.0%;▼ 0.0% |
+| `Category Orders YoY %` | Year-over-year change in category orders | ▲ 0.0%;▼ 0.0% |
 | `Category Orders YTD` | Category orders year to date | 0 |
 
 ### 3. Delivery & Satisfaction
@@ -57,6 +59,8 @@ KPI definitions used across the README, report and dashboard are in [docs/kpi_de
 | `On-Time Rate` | On-time orders ÷ delivered orders | 0.00% |
 | `Late Orders Prev Month` | Late orders in the previous month | #,0 |
 | `Late Orders Prev Year` | Late orders in the same period last year | #,0 |
+| `Late Orders MoM %` | Change in late orders vs the previous month | ▲ 0.0%;▼ 0.0% |
+| `Late Orders YoY %` | Change in late orders vs the same period last year | ▲ 0.0%;▼ 0.0% |
 | `Late Delivery Prev Month` | Late delivery rate in the previous month | 0.00% |
 | `Late Delivery Prev Year` | Late delivery rate in the same period last year | 0.00% |
 | `Late Delivery MoM %` | Month-over-month change in the late delivery rate | 0.00% |
@@ -81,6 +85,21 @@ KPI definitions used across the README, report and dashboard are in [docs/kpi_de
 | Measure | What it shows | Format |
 |---|---|---|
 | `CrossSell Score` | Rule strength = lift × confidence × support of the selected category pair (higher = better bundle candidate) | 0.000 |
+
+### 6. Card colours
+
+Font colours for the "vs prior month" and "vs prior year" labels on the KPI cards: green = better, red = worse, grey = no change or no data. For late orders, a fall is green.
+
+| Measure | Colours the label of |
+|---|---|
+| `Colour Revenue MoM` | `Category_Revenue MoM %` |
+| `Colour Revenue YoY` | `Category Revenue YoY %` |
+| `Colour Orders MoM` | `Category Orders MoM %` |
+| `Colour Orders YoY` | `Category Orders YoY %` |
+| `Colour AOV MoM` | `AOV MoM %` |
+| `Colour AOV YoY` | `AOV YoY %` |
+| `Colour Late Orders MoM` | `Late Orders MoM %` |
+| `Colour Late Orders YoY` | `Late Orders YoY %` |
 
 ## DAX code
 
@@ -267,6 +286,28 @@ IF( ISBLANK(Prev), BLANK(), Prev )
 
 </details>
 
+<details>
+<summary><code>AOV MoM %</code></summary>
+
+```dax
+VAR Prev = [AOV Prev Month]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( [AOV] - Prev, Prev ) )
+```
+
+</details>
+
+<details>
+<summary><code>AOV YoY %</code></summary>
+
+```dax
+VAR Prev = [AOV Prev Year]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( [AOV] - Prev, Prev ) )
+```
+
+</details>
+
 ### 2. Category
 
 <details>
@@ -397,7 +438,7 @@ RETURN
 IF(
     ISBLANK(Prev),
     BLANK(),
-    DIVIDE([Total Revenue] - Prev, Prev)
+    DIVIDE([Category_Revenue] - Prev, Prev)
 )
 ```
 
@@ -664,6 +705,28 @@ CALCULATE ( [Late Orders], DATEADD ( Calendar[Date], -1, YEAR ) )
 </details>
 
 <details>
+<summary><code>Late Orders MoM %</code></summary>
+
+```dax
+VAR Prev = [Late Orders Prev Month]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( [Late Orders] - Prev, Prev ) )
+```
+
+</details>
+
+<details>
+<summary><code>Late Orders YoY %</code></summary>
+
+```dax
+VAR Prev = [Late Orders Prev Year]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( [Late Orders] - Prev, Prev ) )
+```
+
+</details>
+
+<details>
 <summary><code>Late Delivery Prev Month</code></summary>
 
 ```dax
@@ -757,13 +820,13 @@ VAR Rate =
         SUM ( cohort_retention[active_customers] ),
         SUM ( cohort_retention[cohort_size] )
     )
+VAR CohortStart = SELECTEDVALUE ( cohort_retention[cohort_period] )
+VAR MonthIndex = SELECTEDVALUE ( cohort_retention[cohort_index] )
+-- SELECTEDVALUE returns blank on totals, so the check only runs on single cells.
 VAR IsUnobserved =
-    HASONEVALUE ( cohort_retention[cohort_period] )
-        && HASONEVALUE ( cohort_retention[cohort_index] )
-        && EDATE (
-            VALUES ( cohort_retention[cohort_period] ),
-            VALUES ( cohort_retention[cohort_index] )
-        ) > [Last Complete Month]
+    NOT ISBLANK ( CohortStart )
+        && NOT ISBLANK ( MonthIndex )
+        && EDATE ( CohortStart, MonthIndex ) > [Last Complete Month]
 RETURN
     IF ( IsUnobserved, BLANK (), Rate )
 ```
@@ -912,6 +975,136 @@ VAR ConfVal = MAX(strong_basket_rules[confidence_A_to_B])
 VAR SuppVal = MAX(strong_basket_rules[support])
 RETURN
 LiftVal * ConfVal * SuppVal
+```
+
+</details>
+
+### 6. Card colours
+
+<details>
+<summary><code>Colour Revenue MoM</code></summary>
+
+```dax
+VAR Change = [Category_Revenue MoM %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+        Change > 0, "#1E7B34",
+        "#C62828"
+    )
+```
+
+</details>
+
+<details>
+<summary><code>Colour Revenue YoY</code></summary>
+
+```dax
+VAR Change = [Category Revenue YoY %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+        Change > 0, "#1E7B34",
+        "#C62828"
+    )
+```
+
+</details>
+
+<details>
+<summary><code>Colour Orders MoM</code></summary>
+
+```dax
+VAR Change = [Category Orders MoM %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+        Change > 0, "#1E7B34",
+        "#C62828"
+    )
+```
+
+</details>
+
+<details>
+<summary><code>Colour Orders YoY</code></summary>
+
+```dax
+VAR Change = [Category Orders YoY %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+        Change > 0, "#1E7B34",
+        "#C62828"
+    )
+```
+
+</details>
+
+<details>
+<summary><code>Colour AOV MoM</code></summary>
+
+```dax
+VAR Change = [AOV MoM %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+        Change > 0, "#1E7B34",
+        "#C62828"
+    )
+```
+
+</details>
+
+<details>
+<summary><code>Colour AOV YoY</code></summary>
+
+```dax
+VAR Change = [AOV YoY %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+        Change > 0, "#1E7B34",
+        "#C62828"
+    )
+```
+
+</details>
+
+<details>
+<summary><code>Colour Late Orders MoM</code></summary>
+
+```dax
+VAR Change = [Late Orders MoM %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+        Change > 0, "#C62828",
+        "#1E7B34"
+    )
+```
+
+</details>
+
+<details>
+<summary><code>Colour Late Orders YoY</code></summary>
+
+```dax
+VAR Change = [Late Orders YoY %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Change ) || Change = 0, "#6B6B6B",
+        Change > 0, "#C62828",
+        "#1E7B34"
+    )
 ```
 
 </details>

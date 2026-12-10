@@ -41,14 +41,12 @@ with the table name (for example `core_orders.csv`). Tables: `core_customers`, `
 
 ## Refreshing the Power BI report
 
-The report reads its files from the folder in the **ProjectFolder** parameter (default `C:\olist-360\`).
-The files are plain CSV saved with an `.xls` extension. To refresh the report with new notebook outputs,
-copy them into these sub-folders and change the extension to `.xls`:
+The report reads the notebook outputs directly, as plain `.csv` files, from the folder in the **ProjectFolder** parameter.
+Set ProjectFolder to this `notebooks\` folder (default `C:\olist-360-powerbi-dashboard\notebooks\`, ending with a backslash), then click **Refresh**.
+Nothing has to be copied or renamed.
 
-| Folder under ProjectFolder | Copy from |
+| Power BI tables | File read |
 |---|---|
-| `Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\` | `clean_exports\*_clean.csv` (8 core/ref tables) |
-| `Python\EDA\Feature_metrics(Python_output)\` | `powerbi_exports\features_metrics\basket_features.csv` |
-| `Data_Processed\Python_Output\2. Output _EDA\Feature_metrics(Python_output)\` | `powerbi_exports\features_metrics\` – `cohort_retention`, `customer_features`, `order_items_category_features`, `orders_features`, `strong_basket_rules` |
-| `Data_Processed\Python_Output\2. Output _EDA\Raw_clean Python_output)\` | `powerbi_exports\raw_clean\` – `ref_category_translation`, `ref_geolocation_zip` |
-| `Data_Processed\Python_Output\2. Output _EDA\Results_Validation(python_output)\` | `powerbi_exports\results_validation\results_table*.csv` |
+| `core_*_clean`, `ref_category_translation_clean` | `clean_exports\<table>.csv` (notebook 01) |
+| `orders_features`, `customer_features`, `order_items_category_features`, `basket_features`, `cohort_retention`, `strong_basket_rules` | `powerbi_exports\features_metrics\<table>.csv` (notebook 02) |
+| `ref_category_translation`, `Geo_Customer`, `Geo_Seller` | `powerbi_exports\raw_clean\ref_category_translation.csv` and `ref_geolocation_zip.csv` (notebook 02) |

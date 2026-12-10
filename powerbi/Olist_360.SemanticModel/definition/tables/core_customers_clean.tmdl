@@ -58,7 +58,7 @@ table core_customers_clean
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectFolder & "Python\Data Quality Assesment\Output_of_Data_assessment&Preparation\core_customers_clean.xls"),[Delimiter=","]),
+				    Source = Csv.Document(File.Contents(ProjectFolder & "clean_exports\core_customers_clean.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", Int64.Type}, {"customer_city", type text}, {"customer_state", type text}, {"has_geolocation_match", type logical}})
 				in

@@ -1,17 +1,14 @@
 table Calendar
+	dataCategory: Time
 	lineageTag: 55fa6a77-bac8-4192-bc61-672575936e2a
 
 	column Date
-		formatString: mm/dd/yyyy
+		isKey
+		formatString: yyyy-mm-dd
 		lineageTag: 9956db9c-70d9-4303-adf7-6b6f502ffcda
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
-
-		variation Variation
-			isDefault
-			relationship: 9ecc8c37-9e16-48bc-8cd6-9f6420a74bcc
-			defaultHierarchy: LocalDateTable_f93d2a4c-96ea-46e1-a51a-8ea8d67768fd.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -83,11 +80,6 @@ table Calendar
 		lineageTag: e9407fda-fea4-4e28-93cf-7a633feb23ed
 		summarizeBy: none
 
-		variation Variation
-			isDefault
-			relationship: 4f852884-6fb5-4241-9290-8330f6d98336
-			defaultHierarchy: LocalDateTable_3d00da99-9f78-410e-8c99-9e706094bbc4.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column Quarter_Start =
@@ -96,11 +88,6 @@ table Calendar
 		formatString: General Date
 		lineageTag: b3a9d2a5-776f-4ff0-95a2-3ff9ed4817d7
 		summarizeBy: none
-
-		variation Variation
-			isDefault
-			relationship: 9747f95d-2fe2-436d-b0bf-a4b10e69dd94
-			defaultHierarchy: LocalDateTable_91b7ea05-87a7-458d-a4a6-a3bbeca0161c.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

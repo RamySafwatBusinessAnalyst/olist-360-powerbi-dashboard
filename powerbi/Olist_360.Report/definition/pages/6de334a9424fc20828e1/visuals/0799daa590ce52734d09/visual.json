@@ -111,7 +111,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'bed_bath_table'"
+                                "Value": "'Bed Bath Table'"
                               }
                             }
                           ]
@@ -131,7 +131,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category_A'"
+                  "Value": "'Category A'"
                 }
               }
             },

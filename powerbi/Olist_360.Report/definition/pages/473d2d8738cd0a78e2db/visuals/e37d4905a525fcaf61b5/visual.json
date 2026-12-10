@@ -173,20 +173,6 @@
       "valueAxis": [
         {
           "properties": {
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "-50000D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1500000D"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -236,6 +222,20 @@
                       "Percent": 0.6
                     }
                   }
+                }
+              }
+            },
+            "axisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "'log'"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

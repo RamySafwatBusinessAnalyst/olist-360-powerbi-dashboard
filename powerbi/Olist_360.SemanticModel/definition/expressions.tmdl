@@ -1,4 +1,4 @@
-expression ProjectFolder = "C:\olist-360\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression ProjectFolder = "C:\olist-360-powerbi-dashboard\notebooks\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 8415bee1-c208-4492-8c4e-811cd72b63b6
 
 	annotation PBI_ResultType = Text
