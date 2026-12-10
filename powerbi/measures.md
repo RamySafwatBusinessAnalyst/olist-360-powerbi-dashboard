@@ -26,7 +26,7 @@ KPI definitions used across the README, report and dashboard are in [docs/kpi_de
 | Measure | What it shows | Format |
 |---|---|---|
 | `Category_Revenue` | Revenue of the orders that contain the selected categories | R$ #,0.00 |
-| `Category_Orders` | Orders that contain the selected categories | 0 |
+| `Category_Orders` | Orders that contain the selected categories | #,0 |
 | `Category Rank` | Rank of each category by revenue | 0 |
 | `Cumulative Category Revenue` | Running total of revenue from the top category down (Pareto) | R$ #,0.00 |
 | `Cumulative Revenue %` | Running share of revenue (Pareto curve) | 0.00% |

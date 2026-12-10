@@ -233,7 +233,7 @@ table Dax_Measures
 			    BLANK(),
 			    Result
 			)
-		formatString: 0
+		formatString: #,0
 		displayFolder: 2. Category
 		lineageTag: d8b91fe4-657f-408e-8499-189e055466c8
 
